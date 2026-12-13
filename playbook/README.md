@@ -9,6 +9,7 @@ An illustrated reference for planning model railway turnouts, crossovers and jun
 | [Turnout geometry](turnout-geometry.md) | Identify the rails, toe, heel, fine point and actual nose. Read a designation, find the right radius and separate hand from facing. |
 | [Configurations and crossovers](configurations.md) | Compare ordinary, curved, spaced opposing and scissors crossovers. Trace legal moves, reverse curves and shared track. |
 | [Modelling adaptations](modelling-adaptations.md) | Choose regular, generic, curviform or parallel crossing geometry. Fit curved or Y-shaped formations and check what can be built. |
+| [Worked Maryport XO3 comparison](maryport-xo3-worked-example.md) | Compare regular and curviform yard-side vees against an exact, fixed layout reference. |
 | [Layout planning worksheet](planning-worksheet.md) | Record fixed alignment, required movements, candidate templates and the checks that decide between them. |
 
 ## Use it on a layout

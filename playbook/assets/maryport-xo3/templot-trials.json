@@ -1,0 +1,83 @@
+{
+  "curviform": {
+    "angle_at_tvjp_deg": 10.27,
+    "angle_at_txp_deg": 10.16,
+    "equivalent_straight_actual_lead_mm": 221.33,
+    "equivalent_straight_crossing_entry_mm": null,
+    "equivalent_straight_turnout_centreline_radius_mm": 1527.22,
+    "equivalent_straight_virtual_lead_mm": 219.57,
+    "info_readback_sha256": "dc64d45d8325ac3231dd87fc35cc3c3b49acabc26f5ddce73659d73b498262f5",
+    "resultant_switch_centreline_radius_mm_approx": -1674,
+    "resultant_turnout_centreline_radius_mm": -2786.28,
+    "smallest_template_radius_mm": 993.53,
+    "yard_toe_placement": {
+      "centreline_radius_at_peg_mm": -993.53,
+      "info_readback_sha256": "382c3bdde84b0f3848297a244ee3dbea10416e4ff58c7444ab937f4ae0198660",
+      "peg_k_deg": -24.7,
+      "peg_to_notch_k_deg": 0.0,
+      "peg_to_notch_xy_mm": [
+        0.0,
+        0.0
+      ],
+      "peg_xy_mm": [
+        896.0,
+        357.74
+      ],
+      "radial_centre_xy_mm": [
+        1311.13,
+        1260.38
+      ]
+    }
+  },
+  "regular": {
+    "angle_at_tvjp_deg": 8.13,
+    "angle_at_txp_deg": 8.13,
+    "equivalent_straight_actual_lead_mm": 213.11,
+    "equivalent_straight_crossing_entry_mm": 18.2,
+    "equivalent_straight_turnout_centreline_radius_mm": 1224.18,
+    "equivalent_straight_virtual_lead_mm": 211.34,
+    "info_readback_sha256": "941661e5e10f065aaaac0132ce31900f100eb03b9fa321b72bd7204e05334b12",
+    "resultant_switch_centreline_radius_mm_approx": -1674,
+    "resultant_turnout_centreline_radius_mm": -5026.66,
+    "smallest_template_radius_mm": 993.53,
+    "yard_toe_placement": {
+      "centreline_radius_at_peg_mm": -993.53,
+      "info_readback_sha256": "efafe09afd9f138f93e179df9275a384e45949d9bffbebad475f3ff3621755ac",
+      "peg_k_deg": -24.7,
+      "peg_to_notch_k_deg": 0.0,
+      "peg_to_notch_xy_mm": [
+        0.0,
+        0.0
+      ],
+      "peg_xy_mm": [
+        896.0,
+        357.74
+      ],
+      "radial_centre_xy_mm": [
+        1311.13,
+        1260.38
+      ]
+    }
+  },
+  "settings": {
+    "crossing_number_ram": 7,
+    "flangeway_mm": 1.3,
+    "gauge_mm": 16.5,
+    "hand": "right",
+    "host_centreline_radius_mm": -993.53,
+    "platform": "Windows executable run in isolated Wine under Linux",
+    "rail": "bullhead, vertical rail head",
+    "scale_mm_per_ft": 4,
+    "scope": "Native constant-radius yard-side trials placed at the frozen R13 toe.",
+    "switch": "REA semi-curved B, unjoggled",
+    "template_gauge": "00-BF",
+    "template_overall_length_before_curving_mm": 800,
+    "timbering": "square-on",
+    "toe_peg_heading_deg": 0,
+    "toe_peg_local_mm": [
+      0,
+      32.25
+    ],
+    "version": "Templot5 5.62.a development build"
+  }
+}

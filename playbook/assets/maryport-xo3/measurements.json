@@ -1,0 +1,111 @@
+{
+  "curviform_like": {
+    "curvature_rule": "Constant continuation of the initial nominal branch curvature.",
+    "distance_from_r13_cut_mm": 0.00514633,
+    "eastbound_curvature_per_mm": 0.00142797887,
+    "eastbound_heading_deg": -14.90403054,
+    "heading_minus_r13_cut_deg": -0.02809905,
+    "point_mm": [
+      1120.09518058,
+      270.95069876
+    ],
+    "radius_mm": 700.290474
+  },
+  "equal_length_mm": 25.998162347,
+  "frozen_main_cut": {
+    "eastbound_curvature_per_mm": 0.0,
+    "eastbound_heading_deg": -8.13010235,
+    "point_mm": [
+      1198.82939602,
+      255.00231946
+    ],
+    "radius_mm": null
+  },
+  "frozen_yard_cut": {
+    "eastbound_curvature_per_mm": 0.00143062734,
+    "eastbound_heading_deg": -14.87593149,
+    "point_mm": [
+      1120.09655137,
+      270.95565917
+    ],
+    "radius_mm": 698.99405
+  },
+  "gauge_mm": 16.5,
+  "layout_sha256": "8e3cad0d317b4cbb1bae9f123be0cea06c26ff3f27d83420d024dca546027f6f",
+  "main_toe_mm": [
+    1436.0,
+    235.0
+  ],
+  "native_constant_host_seed_check": {
+    "heading_miss_deg": -3.389546091,
+    "length_to_paired_host_station_mm": 213.221714625,
+    "position_miss_mm": 4.234487515,
+    "result": {
+      "eastbound_curvature_per_mm": 0.00100651213,
+      "eastbound_heading_deg": -12.40160105,
+      "point_mm": [
+        1097.75669039,
+        290.03722288
+      ],
+      "radius_mm": 993.53
+    },
+    "scope": "Rigid toe alignment of the detached native trials' common host radius.",
+    "templot_main_road_radius_mm": -993.53
+  },
+  "nominal_gauge_line_intersection_mm": [
+    1097.51787958,
+    285.99041285
+  ],
+  "nominal_local_intersection_angle_deg": 8.01907146,
+  "nominal_local_intersection_equivalent_ram": 7.098225,
+  "paired_branch_station": {
+    "eastbound_curvature_per_mm": 0.00142797887,
+    "eastbound_heading_deg": -17.03112642,
+    "point_mm": [
+      1095.10152732,
+      278.10221015
+    ],
+    "radius_mm": 700.290474
+  },
+  "paired_host_station": {
+    "eastbound_curvature_per_mm": 0.00149655174,
+    "eastbound_heading_deg": -9.01205495,
+    "point_mm": [
+      1098.8101783,
+      294.13856994
+    ],
+    "radius_mm": 668.202758
+  },
+  "regular_like": {
+    "curvature_rule": "Rigidly displaced and rotated yard host curvature over the interval.",
+    "distance_from_r13_cut_mm": 0.01555325,
+    "eastbound_curvature_per_mm": 0.00146036595,
+    "eastbound_heading_deg": -14.82169369,
+    "heading_minus_r13_cut_deg": 0.0542378,
+    "point_mm": [
+      1120.10075157,
+      270.97063455
+    ],
+    "radius_mm": 684.759872
+  },
+  "scope": "Local centreline continuations only, with eastbound headings.",
+  "seam03_on_xo3": {
+    "eastbound_curvature_per_mm": 0.00078380353,
+    "eastbound_heading_deg": -3.78811099,
+    "point_mm": [
+      1335.0,
+      239.27339598
+    ],
+    "radius_mm": 1275.829923
+  },
+  "source_member_sha256": "0ed68f0a7b67b9c3ce41b051d12b2e7370d41ba569e63efe3b6b4451189b5840",
+  "yard_toe": {
+    "eastbound_curvature_per_mm": 0.00100650808,
+    "eastbound_heading_deg": -24.6978622,
+    "point_mm": [
+      896.0,
+      357.73885016
+    ],
+    "radius_mm": 993.533998
+  }
+}
