@@ -1,6 +1,6 @@
 # Maryport XO3 — regular and curviform comparison
 
-Compare two yard-side V-crossing forms over the same accepted Maryport R13 plan. Keep the straight **UP** host, the curved **GOODS-SIDING** host, both switch-toe datums, the Up-side trial template, the neighbouring tracks and the board seam fixed. A shift to either host or toe would answer a different design question.
+Compare two yard-side V-crossing forms over the same accepted Maryport R13 plan. Keep the straight **UP** host, the curved **GOODS-SIDING** host, both switch-toe datums, the Up-side trial template, and the neighbouring tracks fixed. The board seam is a drawing reference for this raised-track build. A shift to either host or toe would answer a different design question.
 
 The follow-up tests both native turnouts against the entire fixed crossover. [Full Maryport XO3 fit](maryport-xo3-full-fit.md)
 
@@ -15,10 +15,10 @@ Maryport uses OO, 4 mm/ft and 16.5 mm nominal track gauge. The figures below are
 | Up-side switch toe | X 1436.000, Y 235.000, on the straight Up host. The facing movement towards XO3 heads west at 180°. |
 | Yard-side switch toe | X 896.000, Y 357.739, on the curved goods-siding host. The source-derived facing heading is −24.697862° and the local host radius is about 993.534 mm. Facing from the deeper goods siding, the headshunt and crossover both lead east and south. |
 | Nominal branch cut targets | Up side (1198.829, 255.002), yard side (1120.097, 270.956). Their eastbound headings are −8.130102° and −14.875931° respectively. |
-| SEAM-03 | X 1335.000. The accepted XO3 centreline crosses it at Y 239.273, inside the nominal Up-side turnout footprint. |
+| SEAM-03 reference | X 1335.000. The accepted XO3 centreline crosses it at Y 239.273, inside the nominal Up-side turnout footprint. |
 | Nominal XO3 curvature | The accepted cubic changes no curvature sign along XO3. Its sampled analytic minimum radius is 652.239 mm. The conservative continuous radius bound is 605.007 mm for XO3 itself. |
 
-The archived alignment used B7-derived cut targets and smoothed nominal switch paths. A trial **REA B-7** specifies a B-size semi-curved switch and a 1:7 crossing. Treat it as an illustrative starting size, with the crossing-angle convention recorded. Native switch blades, crossing and check rails, timbering, swept stock clearance and the joint at SEAM-03 remain to be verified. [Measured R13 junctions and seam](https://github.com/Richard-Gnitnub/Railway-Track-Planner/blob/bd877d20edea00c30bf7376a8cf3f73f5450845a/docs/evidence/maryport-r13/README.md#junctions) · [Accepted nominal curvature evidence](https://github.com/Richard-Gnitnub/Railway-Track-Planner/blob/bd877d20edea00c30bf7376a8cf3f73f5450845a/layouts/maryport/historical-xo3/verification.json) · [Turnout size terminology](turnout-geometry.md)
+The archived alignment used B7-derived cut targets and smoothed nominal switch paths. A trial **REA B-7** specifies a B-size semi-curved switch and a 1:7 crossing. Treat it as an illustrative starting size, with the crossing-angle convention recorded. Native switch blades, crossing and check rails, timbering and swept stock clearance remain to be verified. [Measured R13 junctions and seam](https://github.com/Richard-Gnitnub/Railway-Track-Planner/blob/bd877d20edea00c30bf7376a8cf3f73f5450845a/docs/evidence/maryport-r13/README.md#junctions) · [Accepted nominal curvature evidence](https://github.com/Richard-Gnitnub/Railway-Track-Planner/blob/bd877d20edea00c30bf7376a8cf3f73f5450845a/layouts/maryport/historical-xo3/verification.json) · [Turnout size terminology](turnout-geometry.md)
 
 At XO3-YARD, a train arriving from XO3 can enter the deeper goods siding. Reaching the headshunt then requires a separate reversal beyond the turnout. Use that same leg assignment in both fitted trials. [R13 operating model](https://github.com/Richard-Gnitnub/Railway-Track-Planner/blob/bd877d20edea00c30bf7376a8cf3f73f5450845a/layouts/maryport/operations.md)
 
@@ -73,7 +73,7 @@ For coordinate readback, use Templot's **DXF / STL file export** to export the s
 | Host and toe alignment | Toe coordinate and directed tangent error. Measure the largest departure of the through template from its fixed host over the same interval in both files. |
 | Branch mating | At the frozen cut or agreed comparison station, record along-track and cross-track position residuals in mm and the directed tangent mismatch in degrees. Use the same station in both trials and distinguish an endpoint difference from a nearest-point distance. |
 | Crossing and short reverse | Locate the fine point and rail-joint positions separately. Follow the turnout road and proposed connector from the approach to the far host. Record signed curvature, the smallest radius, and the station and length of any opposite-sign section. Include the neighbourhood where the vee changes form and any short connector added to close a mismatch. Use analytic track where available and report sampling resolution when checking an export. |
-| SEAM-03 and margins | Map where the trial rail faces, switches, crossing assemblies and timbers meet the fixed seam. Record how a rail joint and clearance would be achieved, plus any changes to the gap at XO1 and the 280 mm retained headshunt subsection. |
+| Margins | Check the gap at XO1 and the 280 mm retained headshunt subsection. Use SEAM-03 as a coordinate reference for the raised-track build. |
 | Repeatability and stock | Keep the common DXF and BGS3, seed BOX, each trial BOX, version, same-frame screenshots and numeric readback. Use stock and wheel/track checks with the actual intended vehicles and standards. |
 
 Choose a candidate only after the fixed-interface checks and the complete route agree. If either form needs a different switch size, a moved toe or a reworked connector to pass, record that as a separate trial with its own change scope.

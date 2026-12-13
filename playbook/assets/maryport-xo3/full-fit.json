@@ -1,6 +1,10 @@
 {
   "accepted_layout_sha256": "8e3cad0d317b4cbb1bae9f123be0cea06c26ff3f27d83420d024dca546027f6f",
   "accepted_archive_member_sha256": "0ed68f0a7b67b9c3ce41b051d12b2e7370d41ba569e63efe3b6b4451189b5840",
+  "build": {
+    "track_support": "Raised above the baseboards",
+    "seam03_fit_constraint": false
+  },
   "software": "Templot5 5.62.a, Windows under an isolated Wine session",
   "measurement": {
     "dxf_coordinate_increment_mm": 0.01,
