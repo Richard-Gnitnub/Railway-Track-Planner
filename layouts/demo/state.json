@@ -1,0 +1,6 @@
+{
+  "acceptance": "decisions/synthetic-reference.json",
+  "accepted": "revisions/R01.json",
+  "layout_id": "r01-demo",
+  "schema": 1
+}

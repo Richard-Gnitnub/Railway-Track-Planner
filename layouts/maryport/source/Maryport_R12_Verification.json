@@ -1,0 +1,97 @@
+{
+  "revision": "R12",
+  "status": "PASS \u2013 geometry and nominal clearance checks",
+  "locked_R11_fields": [
+    "body_gap_static_mm",
+    "buffer_centres_mm",
+    "curvature_pass_radius_mm",
+    "curve_from",
+    "fascia",
+    "fascia_follow_replacement",
+    "fascia_rework",
+    "full_parallel_option_straight_mm",
+    "gap_125mm_into_curve_mm",
+    "gap_south_curve_start_mm",
+    "gauge_mm",
+    "headshunt",
+    "headshunt_easement_mm",
+    "headshunt_minimum_radius_mm",
+    "headshunt_start",
+    "infill_corner",
+    "inner",
+    "keypoints",
+    "lead_controls",
+    "main_toe",
+    "min_radius_mm",
+    "module_gap_mm",
+    "native_rail_paths",
+    "native_timber_outlines",
+    "origin",
+    "original_corner",
+    "original_fascia",
+    "outer",
+    "platform",
+    "platform_berth",
+    "r10_fascia",
+    "room_mm",
+    "shelter",
+    "south_fillet_join_degrees",
+    "start",
+    "station",
+    "train",
+    "units",
+    "usable_headshunt_mm",
+    "usable_headshunt_path",
+    "usable_straight_mm",
+    "xo1",
+    "xo2",
+    "xo3",
+    "xo3_display",
+    "xo3_native",
+    "yard",
+    "yard_tangent_and_headshunt",
+    "yard_toe"
+  ],
+  "locked_R11_metric_count": 32,
+  "removed_seams": [
+    [
+      [
+        1750.0,
+        2890.0
+      ],
+      [
+        1750.0,
+        3340.0
+      ]
+    ]
+  ],
+  "metrics": {
+    "up_centreline_length_mm": 833.09,
+    "down_centreline_length_mm": 881.832,
+    "sampled_deck_width_range_mm": [
+      118.5,
+      129.909
+    ],
+    "minimum_nominal_door_sweep_to_fixed_board_mm": 55.82,
+    "sampled_mk3_lip_clearance_mm": {
+      "inner": 4.13,
+      "outer": 4.115
+    },
+    "mk3_pose_step_mm": 0.75,
+    "mk3_nominal_body_width_mm": 36.0,
+    "mk3_nominal_body_length_mm": 308.548,
+    "mk3_bogie_centres_mm": 213.836,
+    "fixed_board_cutback_area_m2": 0.41766,
+    "removable_deck_area_m2": 0.10621
+  },
+  "qualification": [
+    "Door sweep uses a 760 mm radius and the concept hinge x range of 1660\u20131690 mm.",
+    "Coach distances are sampled plan clearances for a nominal rectangular Mk3 body.",
+    "The doorway has a dedicated removable deck and 3 mm thick side lips.",
+    "Before cutting, measure the hinge, trim, door furniture and full leaf swing in the room. Confirm lip height, fitted stock clearance and the mechanical and electrical joints on the bench."
+  ],
+  "input_sha256": {
+    "Maryport_R11_Geometry.json": "0ff026acfcaa64e3dc2ba2d1913ff6926bd2e89c272d78061eb03d8c68b27c86",
+    "Maryport_NE_Lift_Out_Approved.json": "6631ca0abdc346bc5d9e8f59314ee3f6df8ecabeeec54550e3987a00dfa6f45f"
+  }
+}

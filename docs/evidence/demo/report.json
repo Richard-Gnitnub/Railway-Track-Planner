@@ -1,0 +1,21 @@
+{
+  "alternatives_examined": 25,
+  "authorised_elements": [
+    "XO3"
+  ],
+  "baseline_revision": "R01",
+  "baseline_sha256": "c3fcb1eac6fec3d5c8a30d7885e1a2645292b79843291844c7eba949aa492831",
+  "candidate_revision": "R01-XO3-01",
+  "candidate_separation_mm": 3.1535329954589315,
+  "candidate_sha256": "f23937d8320d0f3ef7d8405194945e927be100502c390dbec3b7ea7d09c66a2f",
+  "changed": [
+    "XO3"
+  ],
+  "fixed_reference": "XO1",
+  "original_separation_mm": 59.42286340599469,
+  "radius_mm": 660.0,
+  "rejected_by": {
+    "does not improve longitudinal separation": 4
+  },
+  "status": "candidate"
+}

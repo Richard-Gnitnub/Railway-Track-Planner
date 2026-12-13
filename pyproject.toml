@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "railway-track-planner"
+version = "0.1.0"
+description = "Deterministic model railway alignment, route and regression planning"
+requires-python = ">=3.12"
+dependencies = ["pillow==12.2.0"]
+
+[project.scripts]
+railway-plan = "railway_track_planner.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP"]
+
+[tool.setuptools.package-data]
+railway_track_planner = ["viewer.html"]

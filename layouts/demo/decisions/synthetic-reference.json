@@ -1,0 +1,8 @@
+{
+  "authority": "version-controlled synthetic fixture",
+  "decision": "accept",
+  "evidence": "Engineering test datum; no real layout or owner design approval implied.",
+  "layout_id": "r01-demo",
+  "revision": "R01",
+  "sha256": "c3fcb1eac6fec3d5c8a30d7885e1a2645292b79843291844c7eba949aa492831"
+}

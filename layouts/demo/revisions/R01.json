@@ -1,0 +1,375 @@
+{
+  "connections": [
+    [
+      "MAIN.b",
+      "XO3.a"
+    ],
+    [
+      "PLATFORM-TRACK.a",
+      "XO3.b"
+    ]
+  ],
+  "elements": [
+    {
+      "adjustable": false,
+      "crossing_rad": null,
+      "handedness": "",
+      "id": "HEADSHUNT-TRACK",
+      "kind": "siding",
+      "label": "HEADSHUNT-TRACK",
+      "ports": [
+        {
+          "heading": 3.141592653589793,
+          "id": "HEADSHUNT-TRACK.a",
+          "x": 15.0,
+          "y": 0.0
+        },
+        {
+          "heading": 0.0,
+          "id": "HEADSHUNT-TRACK.b",
+          "x": 215.0,
+          "y": 0.0
+        }
+      ],
+      "routes": [
+        {
+          "allow_reverse": true,
+          "curves": [
+            {
+              "kind": "line",
+              "length": 200.0,
+              "start": {
+                "heading": 0.0,
+                "x": 15.0,
+                "y": 0.0
+              }
+            }
+          ],
+          "entry": "HEADSHUNT-TRACK.a",
+          "exit": "HEADSHUNT-TRACK.b",
+          "id": "HEADSHUNT-TRACK.route"
+        }
+      ],
+      "toe": ""
+    },
+    {
+      "adjustable": false,
+      "crossing_rad": null,
+      "handedness": "",
+      "id": "MAIN",
+      "kind": "plain",
+      "label": "MAIN",
+      "ports": [
+        {
+          "heading": 3.141592653589793,
+          "id": "MAIN.a",
+          "x": 15.0,
+          "y": 100.0
+        },
+        {
+          "heading": 0.0,
+          "id": "MAIN.b",
+          "x": 100.0,
+          "y": 100.0
+        }
+      ],
+      "routes": [
+        {
+          "allow_reverse": true,
+          "curves": [
+            {
+              "kind": "line",
+              "length": 85.0,
+              "start": {
+                "heading": 0.0,
+                "x": 15.0,
+                "y": 100.0
+              }
+            }
+          ],
+          "entry": "MAIN.a",
+          "exit": "MAIN.b",
+          "id": "MAIN.route"
+        }
+      ],
+      "toe": ""
+    },
+    {
+      "adjustable": false,
+      "crossing_rad": null,
+      "handedness": "",
+      "id": "PLATFORM-TRACK",
+      "kind": "plain",
+      "label": "PLATFORM-TRACK",
+      "ports": [
+        {
+          "heading": 3.665191429188092,
+          "id": "PLATFORM-TRACK.a",
+          "x": 753.1088913245535,
+          "y": 275.0
+        },
+        {
+          "heading": 0.5235987755982988,
+          "id": "PLATFORM-TRACK.b",
+          "x": 969.6152422706632,
+          "y": 400.0
+        }
+      ],
+      "routes": [
+        {
+          "allow_reverse": true,
+          "curves": [
+            {
+              "kind": "line",
+              "length": 250.0,
+              "start": {
+                "heading": 0.5235987755982988,
+                "x": 753.1088913245535,
+                "y": 275.0
+              }
+            }
+          ],
+          "entry": "PLATFORM-TRACK.a",
+          "exit": "PLATFORM-TRACK.b",
+          "id": "PLATFORM-TRACK.route"
+        }
+      ],
+      "toe": ""
+    },
+    {
+      "adjustable": false,
+      "crossing_rad": null,
+      "handedness": "",
+      "id": "SIDING-TRACK",
+      "kind": "siding",
+      "label": "SIDING-TRACK",
+      "ports": [
+        {
+          "heading": 3.141592653589793,
+          "id": "SIDING-TRACK.a",
+          "x": 15.0,
+          "y": 48.0
+        },
+        {
+          "heading": 0.0,
+          "id": "SIDING-TRACK.b",
+          "x": 215.0,
+          "y": 48.0
+        }
+      ],
+      "routes": [
+        {
+          "allow_reverse": true,
+          "curves": [
+            {
+              "kind": "line",
+              "length": 200.0,
+              "start": {
+                "heading": 0.0,
+                "x": 15.0,
+                "y": 48.0
+              }
+            }
+          ],
+          "entry": "SIDING-TRACK.a",
+          "exit": "SIDING-TRACK.b",
+          "id": "SIDING-TRACK.route"
+        }
+      ],
+      "toe": ""
+    },
+    {
+      "adjustable": true,
+      "crossing_rad": null,
+      "handedness": "left",
+      "id": "XO3",
+      "kind": "crossover",
+      "label": "XO3",
+      "ports": [
+        {
+          "heading": 3.141592653589793,
+          "id": "XO3.a",
+          "x": 100.0,
+          "y": 100.0
+        },
+        {
+          "heading": 0.5235987755982988,
+          "id": "XO3.b",
+          "x": 753.1088913245535,
+          "y": 275.0
+        }
+      ],
+      "routes": [
+        {
+          "allow_reverse": false,
+          "curves": [
+            {
+              "kind": "line",
+              "length": 229.4228634059947,
+              "start": {
+                "heading": 0.0,
+                "x": 100.0,
+                "y": 100.0
+              }
+            },
+            {
+              "kind": "arc",
+              "length": 235.61944901923448,
+              "signed_curvature": 0.0022222222222222222,
+              "start": {
+                "heading": 0.0,
+                "x": 329.4228634059947,
+                "y": 100.0
+              }
+            },
+            {
+              "kind": "line",
+              "length": 229.42286340599486,
+              "start": {
+                "heading": 0.5235987755982988,
+                "x": 554.4228634059947,
+                "y": 160.2885682970026
+              }
+            }
+          ],
+          "entry": "XO3.a",
+          "exit": "XO3.b",
+          "id": "XO3.route"
+        }
+      ],
+      "toe": ""
+    }
+  ],
+  "features": [
+    {
+      "adjustable": false,
+      "id": "P1",
+      "kind": "platform",
+      "label": "Platform 1",
+      "points": [],
+      "route": "PLATFORM-TRACK.route",
+      "usable_mm": [
+        18.0,
+        238.0
+      ]
+    },
+    {
+      "adjustable": false,
+      "id": "ROOM",
+      "kind": "room",
+      "label": "Room",
+      "points": [
+        [
+          0.0,
+          -25.0
+        ],
+        [
+          1020.0,
+          -25.0
+        ],
+        [
+          1020.0,
+          450.0
+        ],
+        [
+          0.0,
+          450.0
+        ]
+      ],
+      "route": "",
+      "usable_mm": []
+    },
+    {
+      "adjustable": false,
+      "id": "SEAM-1",
+      "kind": "seam",
+      "label": "Board seam",
+      "points": [
+        [
+          520.0,
+          -25.0
+        ],
+        [
+          520.0,
+          450.0
+        ]
+      ],
+      "route": "",
+      "usable_mm": []
+    },
+    {
+      "adjustable": false,
+      "id": "SIDING",
+      "kind": "siding",
+      "label": "Siding clearance limits",
+      "points": [],
+      "route": "SIDING-TRACK.route",
+      "usable_mm": [
+        8.0,
+        188.0
+      ]
+    },
+    {
+      "adjustable": false,
+      "id": "XO1",
+      "kind": "reference",
+      "label": "XO1 datum",
+      "points": [
+        [
+          270.0,
+          100.0
+        ]
+      ],
+      "route": "",
+      "usable_mm": []
+    }
+  ],
+  "id": "r01-demo",
+  "intent": "Synthetic nominal crossover approach and platform arrival",
+  "movements": [
+    {
+      "id": "ARRIVAL",
+      "kind": "passenger arrival",
+      "no_reverse": true,
+      "steps": [
+        {
+          "forward": true,
+          "route": "MAIN.route"
+        },
+        {
+          "forward": true,
+          "route": "XO3.route"
+        },
+        {
+          "forward": true,
+          "route": "PLATFORM-TRACK.route"
+        }
+      ],
+      "stop": "P1",
+      "train_mm": 180.0
+    }
+  ],
+  "profile": {
+    "gauge_mm": 16.5,
+    "id": "OO",
+    "scale_ratio": 76.2
+  },
+  "revision": "R01",
+  "rules": {
+    "curvature_per_mm": 1e-08,
+    "endpoint_mm": 0.002,
+    "min_radius_mm": 420.0,
+    "reverse_min_straight_mm": 20.0,
+    "sample_step_mm": 12.0,
+    "tangent_rad": 0.0001
+  },
+  "schema": 1,
+  "spacing": [
+    {
+      "first": "SIDING-TRACK.route",
+      "id": "YARD-SPACING",
+      "minimum_mm": 48.0,
+      "second": "HEADSHUNT-TRACK.route"
+    }
+  ]
+}

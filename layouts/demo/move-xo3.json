@@ -1,0 +1,10 @@
+{
+  "baseline_sha256": "c3fcb1eac6fec3d5c8a30d7885e1a2645292b79843291844c7eba949aa492831",
+  "element": "XO3",
+  "max_radius_mm": 660.0,
+  "min_radius_mm": 420.0,
+  "reference": "XO1",
+  "revision": "R01-XO3-01",
+  "route": "XO3.route",
+  "step_mm": 10.0
+}
