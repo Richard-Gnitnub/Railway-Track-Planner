@@ -1,0 +1,242 @@
+{
+  "archive_sha256": "e3da7e6596061200170d8a5077188a2ecd6c94664d6c55fc49f242c823bfb189",
+  "centreline_tolerance_mm": 0.01,
+  "door": {
+    "sweep_over_fixed_board_mm2": 0.0,
+    "sweep_to_fixed_board_closest_points_mm": [
+      [
+        2301.643965,
+        2888.906752
+      ],
+      [
+        2346.660019,
+        2855.899616
+      ]
+    ],
+    "sweep_to_fixed_board_mm": 55.820391,
+    "tracks": [
+      {
+        "installed_overlap_limits_mm": [
+          [
+            1660.0,
+            3105.0
+          ],
+          [
+            2325.092349,
+            2922.570395
+          ]
+        ],
+        "installed_overlap_mm": 709.843422,
+        "removed_fixed_centreline_clearance_mm": 60.0,
+        "removed_overlap_mm": 0.0,
+        "track": "Up"
+      },
+      {
+        "installed_overlap_limits_mm": [
+          [
+            1660.0,
+            3157.5
+          ],
+          [
+            2358.351275,
+            2978.197334
+          ]
+        ],
+        "installed_overlap_mm": 741.136977,
+        "removed_fixed_centreline_clearance_mm": 60.0,
+        "removed_overlap_mm": 0.0,
+        "track": "Down"
+      }
+    ]
+  },
+  "door_source_fields_unchanged_from_r12": [
+    "inner",
+    "outer",
+    "ne_lift_out",
+    "fixed_tracks",
+    "fixed_baseboard_outline"
+  ],
+  "junctions": [
+    {
+      "exact_contact_points_mm": [
+        [
+          388.897531,
+          560.037519
+        ],
+        [
+          388.897531,
+          2779.962481
+        ],
+        [
+          388.944795,
+          559.959172
+        ],
+        [
+          388.944795,
+          2780.040828
+        ]
+      ],
+      "minimum_sampled_path_separation_mm": 0.0,
+      "reported_pair": "DOWN.route/PLATFORM-LINE.route",
+      "toes": [
+        {
+          "branch_endpoint_to_host_mm": 0.00102,
+          "farthest_near_contact_from_toe_along_branch_mm": 0.662478,
+          "name": "T1",
+          "sampled_chord_axis_difference_rad": 0.253280498,
+          "source_datum_mm": [
+            388.8681,
+            560.08433
+          ]
+        },
+        {
+          "branch_endpoint_to_host_mm": 0.00102,
+          "farthest_near_contact_from_toe_along_branch_mm": 0.662478,
+          "name": "T2",
+          "sampled_chord_axis_difference_rad": 0.253280498,
+          "source_datum_mm": [
+            388.8681,
+            2779.91567
+          ]
+        }
+      ]
+    },
+    {
+      "exact_contact_points_mm": [
+        [
+          412.441102,
+          523.560304
+        ]
+      ],
+      "minimum_sampled_path_separation_mm": 0.0,
+      "reported_pair": "DOWN.route/XO1.route",
+      "toes": [
+        {
+          "branch_endpoint_to_host_mm": 0.00379,
+          "farthest_near_contact_from_toe_along_branch_mm": 0.519857,
+          "name": "XO1 Down",
+          "sampled_chord_axis_difference_rad": 0.026529983,
+          "source_datum_mm": [
+            412.35735,
+            523.67607
+          ]
+        }
+      ]
+    },
+    {
+      "exact_contact_points_mm": [
+        [
+          412.441102,
+          2816.439696
+        ]
+      ],
+      "minimum_sampled_path_separation_mm": 0.0,
+      "reported_pair": "DOWN.route/XO2.route",
+      "toes": [
+        {
+          "branch_endpoint_to_host_mm": 0.00379,
+          "farthest_near_contact_from_toe_along_branch_mm": 0.519857,
+          "name": "XO2 Down",
+          "sampled_chord_axis_difference_rad": 0.026529983,
+          "source_datum_mm": [
+            412.35735,
+            2816.32393
+          ]
+        }
+      ]
+    },
+    {
+      "exact_contact_points_mm": [],
+      "minimum_sampled_path_separation_mm": 0.000205,
+      "reported_pair": "GOODS-SIDING.route/XO3.route",
+      "toes": [
+        {
+          "branch_endpoint_to_host_mm": 0.001033,
+          "farthest_near_contact_from_toe_along_branch_mm": 6.870266,
+          "name": "XO3 yard",
+          "sampled_chord_axis_difference_rad": 0.000209854,
+          "source_datum_mm": [
+            896.0,
+            357.73885
+          ]
+        }
+      ]
+    },
+    {
+      "exact_contact_points_mm": [
+        [
+          1092.197018,
+          235.0
+        ]
+      ],
+      "minimum_sampled_path_separation_mm": 0.0,
+      "reported_pair": "UP.route/XO1.route",
+      "toes": [
+        {
+          "branch_endpoint_to_host_mm": 0.0,
+          "farthest_near_contact_from_toe_along_branch_mm": 0.312316,
+          "name": "XO1 Up",
+          "sampled_chord_axis_difference_rad": 0.032023902,
+          "source_datum_mm": [
+            1092.19702,
+            235.0
+          ]
+        }
+      ]
+    },
+    {
+      "exact_contact_points_mm": [
+        [
+          1092.197018,
+          3105.0
+        ]
+      ],
+      "minimum_sampled_path_separation_mm": 0.0,
+      "reported_pair": "UP.route/XO2.route",
+      "toes": [
+        {
+          "branch_endpoint_to_host_mm": 0.0,
+          "farthest_near_contact_from_toe_along_branch_mm": 0.312316,
+          "name": "XO2 Up",
+          "sampled_chord_axis_difference_rad": 0.032024225,
+          "source_datum_mm": [
+            1092.19702,
+            3105.0
+          ]
+        }
+      ]
+    },
+    {
+      "exact_contact_points_mm": [
+        [
+          1436.0,
+          235.0
+        ]
+      ],
+      "minimum_sampled_path_separation_mm": 0.0,
+      "reported_pair": "UP.route/XO3.route",
+      "toes": [
+        {
+          "branch_endpoint_to_host_mm": 0.0,
+          "farthest_near_contact_from_toe_along_branch_mm": 5.334531,
+          "name": "XO3 Up",
+          "sampled_chord_axis_difference_rad": 2.0415e-05,
+          "source_datum_mm": [
+            1436.0,
+            235.0
+          ]
+        }
+      ]
+    }
+  ],
+  "layout_sha256": "8e3cad0d317b4cbb1bae9f123be0cea06c26ff3f27d83420d024dca546027f6f",
+  "source_member_sha256": "0ed68f0a7b67b9c3ce41b051d12b2e7370d41ba569e63efe3b6b4451189b5840",
+  "xo3_nominal_main_host_x_limits_mm": [
+    1145.496003166711,
+    1457.666666666667
+  ],
+  "xo3_seam03_contact_mm": [
+    1335.0,
+    239.273401
+  ]
+}

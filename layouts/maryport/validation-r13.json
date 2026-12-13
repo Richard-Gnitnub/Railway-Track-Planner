@@ -1,0 +1,115 @@
+{
+  "findings": [
+    {
+      "detail": "conflicts with NE-DOOR-SWING",
+      "rule": "CLR-002",
+      "severity": "mandatory",
+      "subject": "DOWN.route"
+    },
+    {
+      "detail": "conflicts with NE-DOOR-SWING",
+      "rule": "CLR-002",
+      "severity": "mandatory",
+      "subject": "UP.route"
+    },
+    {
+      "detail": "unintended intersection",
+      "rule": "GEO-006",
+      "severity": "mandatory",
+      "subject": "DOWN.route/PLATFORM-LINE.route"
+    },
+    {
+      "detail": "unintended intersection",
+      "rule": "GEO-006",
+      "severity": "mandatory",
+      "subject": "DOWN.route/XO1.route"
+    },
+    {
+      "detail": "unintended intersection",
+      "rule": "GEO-006",
+      "severity": "mandatory",
+      "subject": "DOWN.route/XO2.route"
+    },
+    {
+      "detail": "unintended intersection",
+      "rule": "GEO-006",
+      "severity": "mandatory",
+      "subject": "GOODS-SIDING.route/XO3.route"
+    },
+    {
+      "detail": "unintended intersection",
+      "rule": "GEO-006",
+      "severity": "mandatory",
+      "subject": "UP.route/XO1.route"
+    },
+    {
+      "detail": "unintended intersection",
+      "rule": "GEO-006",
+      "severity": "mandatory",
+      "subject": "UP.route/XO2.route"
+    },
+    {
+      "detail": "unintended intersection",
+      "rule": "GEO-006",
+      "severity": "mandatory",
+      "subject": "UP.route/XO3.route"
+    },
+    {
+      "detail": "curvature unverified on sampled source",
+      "rule": "GEO-009",
+      "severity": "advisory",
+      "subject": "DOWN.route"
+    },
+    {
+      "detail": "curvature unverified on sampled source",
+      "rule": "GEO-009",
+      "severity": "advisory",
+      "subject": "GOODS-SIDING.route"
+    },
+    {
+      "detail": "curvature unverified on sampled source",
+      "rule": "GEO-009",
+      "severity": "advisory",
+      "subject": "HEADSHUNT.route"
+    },
+    {
+      "detail": "curvature unverified on sampled source",
+      "rule": "GEO-009",
+      "severity": "advisory",
+      "subject": "PLATFORM-LINE.route"
+    },
+    {
+      "detail": "curvature unverified on sampled source",
+      "rule": "GEO-009",
+      "severity": "advisory",
+      "subject": "UP.route"
+    },
+    {
+      "detail": "curvature unverified on sampled source",
+      "rule": "GEO-009",
+      "severity": "advisory",
+      "subject": "XO1.route"
+    },
+    {
+      "detail": "curvature unverified on sampled source",
+      "rule": "GEO-009",
+      "severity": "advisory",
+      "subject": "XO2.route"
+    },
+    {
+      "detail": "curvature unverified on sampled source",
+      "rule": "GEO-009",
+      "severity": "advisory",
+      "subject": "XO3.route"
+    },
+    {
+      "detail": "curvature unverified on sampled source",
+      "rule": "GEO-009",
+      "severity": "advisory",
+      "subject": "YARD-TANGENT.route"
+    }
+  ],
+  "layout": "maryport",
+  "revision": "R13",
+  "source_sha256": "8e3cad0d317b4cbb1bae9f123be0cea06c26ff3f27d83420d024dca546027f6f"
+}

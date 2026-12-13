@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Track plan viewer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #e8edeb;
+      --ink: #1c2d2b;
+      --rule: #bfcac5;
+      --panel: #fbfcfb;
+      --accent: #a74714;
+      --adjustable: #146e62;
+      --changed: #684784;
+      --locked: #344b46;
+      font: 15px/1.45 system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { background: var(--page); color: var(--ink); margin: 0; }
+    header { background: #213631; color: #fff; padding: 1rem clamp(1rem, 4vw, 2.5rem); }
+    h1 { font-size: 1.32rem; margin: 0; letter-spacing: .01em; }
+    main { max-width: 112rem; margin: auto; padding: 1rem clamp(.75rem, 3vw, 2.5rem); }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.15rem; }
+    .controls { display: flex; gap: .3rem; align-items: center; }
+    button, select {
+      background: var(--panel); border: 1px solid var(--rule); border-radius: .25rem;
+      color: inherit; font: inherit; min-height: 2.25rem; padding: .3rem .65rem;
+    }
+    button { cursor: pointer; }
+    button:hover { border-color: #537b70; }
+    :focus-visible { outline: 2px solid #146e62; outline-offset: 2px; }
+    fieldset { display: flex; flex-wrap: wrap; gap: .25rem .85rem; border: 0; margin: 0; padding: 0; }
+    fieldset[hidden], [data-layer][hidden] { display: none !important; }
+    input { accent-color: #376c5f; }
+    #status-key { display: flex; gap: .7rem; color: #394d49; }
+    #status-key:empty { display: none; }
+    #status-key span::before {
+      border-top: .2rem solid var(--swatch); content: ""; display: inline-block;
+      vertical-align: middle; width: 1rem; margin-right: .3rem;
+    }
+    #selection { min-height: 1.45em; margin: .6rem 0; color: #394d49; }
+    #panels { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 35rem), 1fr)); }
+    .panel { background: var(--panel); border: 1px solid var(--rule); border-radius: .35rem; min-width: 0; }
+    h2 { border-bottom: 1px solid var(--rule); font-size: .95rem; margin: 0; padding: .5rem .75rem; }
+    .drawing { height: clamp(22rem, 61vh, 60rem); overflow: hidden; }
+    .drawing svg {
+      display: block; width: 100%; height: 100%; touch-action: none;
+      cursor: grab; user-select: none;
+    }
+    .drawing svg.dragging, .drawing svg.dragging [data-id] { cursor: grabbing; }
+    .drawing [data-id] { cursor: pointer; }
+    [data-layer="track"] :is(path, line, polyline)[data-status="locked" i],
+    [data-layer="track"] [data-status="locked" i] :is(path, line, polyline) { stroke: var(--locked); }
+    [data-layer="track"] :is(path, line, polyline)[data-status="adjustable" i],
+    [data-layer="track"] [data-status="adjustable" i] :is(path, line, polyline) { stroke: var(--adjustable); }
+    [data-layer="track"] :is(path, line, polyline):is([data-status="changed" i], [data-changed="true"]),
+    [data-layer="track"] [data-status="changed" i] :is(path, line, polyline) { stroke: var(--changed); }
+    .drawing :is(path, line, polyline, polygon, circle, rect, ellipse).selected,
+    .drawing .selected :is(path, line, polyline, polygon, circle, rect, ellipse) {
+      stroke: var(--accent) !important;
+      stroke-width: 4px !important;
+      vector-effect: non-scaling-stroke;
+    }
+    .drawing text.selected, .drawing .selected text { fill: var(--accent) !important; font-weight: 700; }
+    .hint { color: #435954; margin: .7rem 0 0; font-size: .87rem; }
+  </style>
+</head>
+<body>
+  <header><h1>Track plan viewer</h1></header>
+  <main>
+    <div class="toolbar">
+      <div class="controls" role="group" aria-label="Drawing navigation">
+        <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+        <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+        <button id="reset" type="button">Fit drawing</button>
+      </div>
+      <div class="controls">
+        <label for="track-id">Element</label>
+        <select id="track-id"><option value="">Select an element</option></select>
+      </div>
+      <fieldset id="layers" aria-label="Drawing layers" hidden></fieldset>
+      <div id="status-key" aria-label="Track status key"></div>
+    </div>
+    <p id="selection" role="status">Select a labelled element to inspect it.</p>
+    <div id="panels">
+      <!-- DRAWINGS -->
+    </div>
+    <p class="hint">Drag to pan. Scroll to zoom. With the drawing focused, use arrow keys and + or −.</p>
+  </main>
+  <script>
+    const panels = Array.from(document.querySelectorAll(".panel"));
+    const drawings = panels.map(panel => panel.querySelector(".drawing > svg"));
+    const elementPicker = document.querySelector("#track-id");
+    const selection = document.querySelector("#selection");
+    const layers = document.querySelector("#layers");
+    const statusKey = document.querySelector("#status-key");
+    const layerNames = new Map([
+      ["track", "Track"], ["labels", "Labels"], ["room", "Room"],
+      ["baseboard", "Baseboard"], ["features", "Features"], ["route", "Routes"],
+      ["dimensions", "Dimensions"], ["diagnostics", "Diagnostics"],
+    ]);
+    const initial = Array.from(drawings[0].getAttribute("viewBox").trim().split(/\s+/), Number);
+    let view = [...initial];
+    let drag = null;
+
+    function showView() {
+      drawings.forEach(drawing => drawing.setAttribute("viewBox", view.join(" ")));
+    }
+
+    function zoom(factor, point = [view[0] + view[2] / 2, view[1] + view[3] / 2]) {
+      const width = view[2] * factor;
+      if (width < initial[2] / 64 || width > initial[2] * 8) return;
+      view = [
+        point[0] + (view[0] - point[0]) * factor,
+        point[1] + (view[1] - point[1]) * factor,
+        width,
+        view[3] * factor,
+      ];
+      showView();
+    }
+
+    function move(horizontal, vertical) {
+      view[0] += horizontal;
+      view[1] += vertical;
+      showView();
+    }
+
+    function modelPoint(drawing, clientX, clientY) {
+      return new DOMPoint(clientX, clientY).matrixTransform(drawing.getScreenCTM().inverse());
+    }
+
+    function trackSelection(id) {
+      elementPicker.value = id;
+      const descriptions = [];
+      panels.forEach(panel => {
+        let status = "";
+        let changed = false;
+        const name = panel.querySelector("h2").textContent;
+        const elements = panel.querySelectorAll("[data-id]");
+        let found = false;
+        elements.forEach(element => {
+          const selected = id !== "" && element.dataset.id === id;
+          element.classList.toggle("selected", selected);
+          if (selected) {
+            found = true;
+            status = element.dataset.status || status;
+            changed ||= element.dataset.changed === "true";
+          }
+        });
+        if (!id) return;
+        const details = found ? [status, changed && "changed"].filter(Boolean).join(", ") : "absent";
+        descriptions.push(details ? name + " — " + details : name);
+      });
+      selection.textContent = id
+        ? id + " · " + descriptions.join(" · ")
+        : "Select a labelled element to inspect it.";
+    }
+
+    const ids = new Set(Array.from(document.querySelectorAll("[data-id]"), element => element.dataset.id));
+    Array.from(ids).sort().forEach(id => elementPicker.add(new Option(id, id)));
+    elementPicker.addEventListener("change", () => trackSelection(elementPicker.value));
+
+    const statuses = new Set(Array.from(
+      document.querySelectorAll('[data-layer="track"] [data-status]'),
+      element => element.dataset.status.toLowerCase(),
+    ));
+    if (document.querySelector('[data-layer="track"] [data-changed="true"]')) statuses.add("changed");
+    for (const status of ["locked", "adjustable", "changed"]) {
+      if (!statuses.has(status)) continue;
+      const key = document.createElement("span");
+      key.style.setProperty("--swatch", "var(--" + status + ")");
+      key.textContent = status[0].toUpperCase() + status.slice(1);
+      statusKey.append(key);
+    }
+
+    for (const [id, name] of layerNames) {
+      const elements = Array.from(document.querySelectorAll('[data-layer="' + id + '"]'));
+      if (elements.length === 0) continue;
+      for (const element of elements) {
+        if (element.getAttribute("visibility") === "hidden") {
+          element.setAttribute("hidden", "");
+          element.removeAttribute("visibility");
+        }
+      }
+      const label = document.createElement("label");
+      const toggle = document.createElement("input");
+      toggle.type = "checkbox";
+      toggle.checked = elements.some(element => !element.hasAttribute("hidden"));
+      toggle.addEventListener("change", () => {
+        elements.forEach(element => element.toggleAttribute("hidden", !toggle.checked));
+      });
+      label.append(toggle, " " + name);
+      layers.append(label);
+      layers.hidden = false;
+    }
+
+    for (const drawing of drawings) {
+      drawing.addEventListener("wheel", event => {
+        if (event.deltaY === 0) return;
+        event.preventDefault();
+        const point = modelPoint(drawing, event.clientX, event.clientY);
+        zoom(event.deltaY > 0 ? 1.15 : 1 / 1.15, [point.x, point.y]);
+      }, {passive: false});
+      drawing.parentElement.addEventListener("keydown", event => {
+        const actions = {
+          "+": () => zoom(.8),
+          "=": () => zoom(.8),
+          "-": () => zoom(1.25),
+          "−": () => zoom(1.25),
+          ArrowLeft: () => move(-view[2] * .08, 0),
+          ArrowRight: () => move(view[2] * .08, 0),
+          ArrowUp: () => move(0, -view[3] * .08),
+          ArrowDown: () => move(0, view[3] * .08),
+        };
+        const action = Object.hasOwn(actions, event.key) && actions[event.key];
+        if (action) {
+          event.preventDefault();
+          action();
+        }
+      });
+      drawing.addEventListener("pointerdown", event => {
+        if (!event.isPrimary || event.button !== 0) return;
+        drawing.parentElement.focus({preventScroll: true});
+        drag = {
+          id: event.pointerId,
+          drawing,
+          x: event.clientX,
+          y: event.clientY,
+          element: event.target.closest("[data-id]"),
+          moved: false,
+        };
+        drawing.setPointerCapture(event.pointerId);
+      });
+      drawing.addEventListener("pointermove", event => {
+        if (drag?.drawing !== drawing || drag.id !== event.pointerId) return;
+        if (!drag.moved && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 4) return;
+        drag.moved = true;
+        drawing.classList.add("dragging");
+        const previous = modelPoint(drawing, drag.x, drag.y);
+        const current = modelPoint(drawing, event.clientX, event.clientY);
+        move(previous.x - current.x, previous.y - current.y);
+        drag.x = event.clientX;
+        drag.y = event.clientY;
+      });
+      function endDrag(event) {
+        if (drag?.drawing !== drawing || drag.id !== event.pointerId) return;
+        if (event.type === "pointerup" && !drag.moved) trackSelection(drag.element?.dataset.id || "");
+        drawing.classList.remove("dragging");
+        drag = null;
+      }
+      drawing.addEventListener("pointerup", endDrag);
+      drawing.addEventListener("pointercancel", endDrag);
+      drawing.addEventListener("lostpointercapture", endDrag);
+    }
+
+    document.querySelector("#zoom-in").addEventListener("click", () => zoom(.8));
+    document.querySelector("#zoom-out").addEventListener("click", () => zoom(1.25));
+    document.querySelector("#reset").addEventListener("click", () => {
+      view = [...initial];
+      showView();
+    });
+  </script>
+</body>
+</html>

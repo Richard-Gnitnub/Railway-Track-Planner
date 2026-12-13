@@ -1,0 +1,29 @@
+{
+    "baseline_measurements": {
+        "down_insert_sampled_mm": 881.832067075821,
+        "drawn_vehicle_body_total_mm": 1133.0,
+        "headshunt_usable_mm": 279.9999989151076,
+        "platform_usable_mm": 1249.9998226370262,
+        "source_reference_train_mm": 1173.644,
+        "up_insert_sampled_mm": 833.0904377593116,
+        "xo3_sampled_length_mm": 547.1091603124114,
+        "xo3_sampled_signed_curvature_per_mm": [
+            -0.0007727338909524948,
+            0.0007727338909509944
+        ]
+    },
+    "layout": "maryport",
+    "source_checks": {
+        "headshunt_280_mm": true,
+        "platform_1250_mm": true,
+        "reference_train_fits_platform": true,
+        "straight_main_centres_south_52_5_mm": true,
+        "xo3_reversal_in_source": true,
+        "xo3_toe_vertices_match": true
+    },
+    "source_files_sha256": {
+        "Maryport_R12_Geometry.json": "7db794c362545901b1f979b10460d85e18f66aba1d809f22c9527d43a0403f71",
+        "Maryport_R12_Verification.json": "4e7d26016866aaf08691b1c1d3475d28c929ad64f1d30eaa4cedc1579665dac0"
+    },
+    "source_revision": "R12"
+}

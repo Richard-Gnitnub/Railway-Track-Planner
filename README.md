@@ -1,2 +1,77 @@
-# Railway-Track-Planner
-Deterministic model railway track planning and regression checks
+# Railway Track Planner
+
+Railway Track Planner keeps a model railway’s accepted geometry in version-controlled data. A local edit pins the accepted revision, changes only the declared scope, checks the result, and generates a candidate with evidence for review.
+
+## Project progress
+
+| Workstream | Status | Evidence and next milestone |
+| --- | --- | --- |
+| Local editing and regression | Verified | The synthetic edit reproduces from the accepted hash and preserves fixed geometry. [Before/after evidence](docs/evidence/demo/README.md) |
+| Maryport R13 | Accepted nominal alignment | The source hash resolves to R13. The historical XO3 replay reproduced the geometry and report byte-for-byte. [Accepted state](layouts/maryport/state.json) · [Replay](layouts/maryport/historical-xo3/README.md) |
+| Maryport turnout and lift-out operation | Modelled on R13 | Eight turnout toes connect explicit routes. Both main lines cross the fitted insert with the door closed. Removing the insert blocks both spans and clears the nominal door sweep. [Review](docs/evidence/maryport-r13/README.md) |
+| Barrow R17 | Native source verified | Approved FreeCAD source and independent constraints retained. Planner port mapping remains open. [Barrow source](layouts/barrow/README.md) |
+| Playbooks and skills | Available | Five planning playbooks and eight project skills. [Playbooks](docs/playbooks/README.md) · [Maryport skills review](docs/skills-review.md) |
+
+## Maryport R13 nominal operation
+
+![Full Maryport R13 track plan and close-ups marking eight intentional turnout toes](docs/evidence/maryport-r13/junction-review.png)
+
+The eight turnout toes define common, normal and branch legs. The permitted leg pairs are common–normal and common–branch. At XO3-YARD, the common leg leads into the goods siding. Moves between the headshunt and crossover require separate traversals via that leg. The seven historical junction flags map to these toes. [Turnout evidence](docs/evidence/maryport-r13/README.md#junctions)
+
+![Eight turnout symbols oriented by the source, with their common, normal and branch legs labelled](docs/evidence/maryport-r13/turnout-topology.png)
+
+![Matched-scale lift-out plans showing both fitted rail spans and their door-sweep clashes, then both disconnected spans with the deck removed](docs/evidence/maryport-r13/door-sweep-review.png)
+
+| Lift-out state | Routes over the doorway | Door |
+| --- | --- | --- |
+| Deck fitted | Up and Down spans available with the door closed | An attempted opening clashes with the deck, 709.843 mm of Up track and 741.137 mm of Down track. |
+| Deck removed | Up and Down spans blocked | The nominal sweep clears both fixed tracks. |
+
+Lift the deck clear of its locating pins and stow it before opening the door. The modelled fixed-board clearance is 55.820 mm in plan. Native structural CAD gives 31.950 mm to the west bearing. [Door review and model limits](docs/evidence/maryport-r13/README.md#north-east-door)
+
+Query the two operating states after setup.
+
+```bash
+.venv/bin/railway-plan maryport layouts/maryport/state.json --lift-out fitted --door closed
+.venv/bin/railway-plan maryport layouts/maryport/state.json --lift-out removed --door open
+```
+
+Use `--lift-out fitted --door open` to report the attempted-opening clashes. To query an individual insert span, add `--from-port NE-UP.east.deck --to-port NE-UP.west.deck` or use the corresponding `NE-DOWN` ports. [Maryport operating model](layouts/maryport/operations.md)
+
+## Run locally
+
+Open this directory in PyCharm. The shared **Planner validate demo** and **Planner regression** configurations use `.venv/bin/python`. Select that interpreter for project indexing if PyCharm prompts.
+
+```bash
+./scripts/setup.sh
+./scripts/check.sh
+.venv/bin/railway-plan demo --output build/first-demo
+```
+
+Open `build/first-demo/full-comparison.html` or `local-comparison.html` in a browser. Both views use a common model-space frame across revisions. The output includes before and candidate SVG and PNG drawings, canonical JSON, and a change report. [Recorded example](docs/evidence/demo/report.json)
+
+## Propose a local change
+
+```bash
+.venv/bin/railway-plan translate layouts/demo/state.json \
+  'Move XO3 closer to XO1 without introducing reverse curvature.' \
+  --revision R01-XO3-01 --min-radius 420 --max-radius 660 --step 10
+.venv/bin/railway-plan propose layouts/demo/state.json layouts/demo/move-xo3.json \
+  --output build/proposed
+.venv/bin/railway-plan route build/proposed/candidate.json ARRIVAL
+.venv/bin/railway-plan recover layouts/demo/state.json
+```
+
+The translator accepts the demonstrated form, stable IDs and explicit search limits. The typed request can also be authored directly. The solver currently refits a nominal line–arc–line route between fixed tangent ports. It examines a bounded radius grid and minimises longitudinal distance from its entry curve tangent point to a fixed datum. It validates affected operational paths for reverse curvature. Turnout handedness changes and detailed pointwork remain separate development items.
+
+Use `profiles` to list nominal OO, EM and P4 profiles.
+Use `path LAYOUT FROM_PORT TO_PORT` to find a shortest connected traversal for review.
+For any canonical layout, use `validate LAYOUT`, `export LAYOUT DRAWING.svg`, `export LAYOUT DRAWING.png`, `verify-export LAYOUT DRAWING`, or `view LAYOUT VIEWER.html`. Add `--movement ID` to a drawing command to display one route. Use `compare BASELINE CANDIDATE --allow ELEMENT` to check edit scope independently.
+
+## Layout records
+
+- [Synthetic R01](layouts/demo/state.json) exercises scoped movement, clearance limits, save/reopen, and baseline recovery.
+- [Maryport](layouts/maryport/README.md) recovers the owner-accepted R13 alignment. The historical R12 XO3 replay and exact source hashes are recorded.
+- [Barrow R17](layouts/barrow/README.md) preserves the exact approved native source and independent constraints.
+
+See [architecture](docs/architecture.md), [rule definitions](docs/rules.md), and [project state](docs/project-state.md) for current capability and follow-on work.
