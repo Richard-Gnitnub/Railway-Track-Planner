@@ -1,0 +1,77 @@
+{
+  "analytic_checks": {
+    "continuous_radius_lower_bound_mm": 605.0067250812235,
+    "intervals_checked": 160,
+    "no_reverse_curvature": true,
+    "sampled_minimum_radius_mm": 652.2394100252379,
+    "vertices_checked": 2162
+  },
+  "approach_through_xo3_curvature_per_mm": [
+    -0.00164980261449109,
+    4.177728122294159e-15
+  ],
+  "archive_sha256": "e3da7e6596061200170d8a5077188a2ecd6c94664d6c55fc49f242c823bfb189",
+  "changes_handedness_to_closer": [
+    "based_on_revision",
+    "headshunt",
+    "main_toe",
+    "metrics.existing_xo3_reverse_curve",
+    "metrics.fascia_margins_mm.xo3",
+    "revision",
+    "xo3",
+    "xo3_alignment",
+    "xo3_display.headshunt",
+    "xo3_display.main_toe",
+    "xo3_display.xo3",
+    "xo3_display.yard_toe",
+    "xo3_handedness_candidate",
+    "xo3_native",
+    "yard_toe"
+  ],
+  "changes_original_to_handedness": [
+    "based_on_revision",
+    "main_toe",
+    "metrics.fascia_margins_mm.xo3",
+    "revision",
+    "xo3",
+    "xo3_display.main_toe",
+    "xo3_display.xo3",
+    "xo3_display.yard_toe",
+    "xo3_handedness_candidate",
+    "xo3_native",
+    "yard_toe"
+  ],
+  "declared_fixed_records": 17,
+  "headshunt_path_curvature_per_mm": [
+    0.0,
+    0.0015384806739418423
+  ],
+  "measurements": {
+    "guaranteed_radius_lower_bound_mm": 605.0067250812235,
+    "main_toe_moved_towards_XO1_mm": 273.30873552990806,
+    "min_sampled_analytic_radius_mm": 652.2394100252379,
+    "nominal_longitudinal_gap_XO1_rail_end_to_XO3_heel_mm": 31.63231848671103,
+    "retained_headshunt_usable_subsection_mm": 280.0,
+    "yard_toe_moved_west_mm": 269.0
+  },
+  "replayed_byte_identically": {
+    "Maryport_R12_XO3_Closer_Alignment.json": true,
+    "XO3_Alignment_Verification.json": true
+  },
+  "sampled_signed_curvature_per_mm": {
+    "R12": [
+      -0.000772736137483122,
+      0.0007730218310940188
+    ],
+    "R12-XO3-CLOSER-ALIGNMENT": [
+      -0.001525593274120928,
+      2.7467740016658292e-15
+    ],
+    "R12-XO3-HAND-CANDIDATE": [
+      -0.0012260480508658512,
+      0.0007727387693331609
+    ]
+  },
+  "source_revision": "R12-XO3-CLOSER-ALIGNMENT",
+  "source_sha256": "0ed68f0a7b67b9c3ce41b051d12b2e7370d41ba569e63efe3b6b4451189b5840"
+}

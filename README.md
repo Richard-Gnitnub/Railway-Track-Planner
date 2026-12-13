@@ -35,7 +35,7 @@ For any canonical layout, use `validate LAYOUT`, `export LAYOUT DRAWING.svg`, `e
 ## Layout records
 
 - [Synthetic R01](layouts/demo/state.json) exercises scoped movement, clearance limits, save/reopen, and baseline recovery.
-- [Maryport](layouts/maryport/README.md) is at R13 per the owner. The independently checked R12 source is an historical fixture.
+- [Maryport](layouts/maryport/README.md) recovers the owner-accepted R13 alignment. The historical R12 XO3 replay and exact source hashes are recorded.
 - [Barrow R17](layouts/barrow/README.md) preserves the exact approved native source and independent constraints.
 - [Planning playbooks](docs/playbooks/README.md) cover Minories, Ian Futers-style layouts, curved crossovers, curved throats and headshunts.
 

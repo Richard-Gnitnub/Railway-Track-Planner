@@ -5,7 +5,7 @@ The initial cycle proves the development environment, deterministic core, one co
 | Layout | State | Authoritative records |
 | --- | --- | --- |
 | Synthetic R01 | Reproducible planning and regression example | [State](../layouts/demo/state.json) and [acceptance record](../layouts/demo/decisions/synthetic-reference.json) |
-| Maryport | Owner identifies R13 as current. R12 is historical and independently audited. | [Maryport source record](../layouts/maryport/README.md) |
+| Maryport | R13 recovers from the exact owner-designated XO3 alignment. R12 history and closer replay verified. | [Accepted state](../layouts/maryport/state.json) · [Maryport source record](../layouts/maryport/README.md) |
 | Barrow | Approved R17 native source verified. The planner port mapping remains open. | [Barrow R17 source record](../layouts/barrow/README.md) |
 
 ## Development cycle evidence
@@ -14,10 +14,9 @@ The synthetic request checks 25 options and selects a 660 mm radius. Nominal lon
 
 ## Next work
 
-1. Verify and import exact Maryport R13 source and its acceptance record. Recover the named historical crossover archive and independently check its movement, reversal and radius claims.
-2. Fit explicitly approved handedness and curved alignment changes inside fixed dependencies. Check station approaches, platform capacity, crossover clearances and seam constraints on the real layout.
-3. Extend the directed path search with operational alternative selection and vehicle-envelope checks. Convert playbook examples into regression fixtures where the required dimensions and topology are verified.
-4. Finish planning interactions, verified TrackTemplate exchange and FreeCAD readback after the real-layout editing workflow is reproducible.
+1. Establish explicit XO3 operational ports on Maryport R13. Check platform access, rolling-stock clearance and the retained seam with detailed TrackTemplate geometry.
+2. Extend the directed path search with operational alternative selection and vehicle-envelope checks. Convert playbook examples into regression fixtures where the required dimensions and topology are verified.
+3. Finish planning interactions, verified TrackTemplate exchange and FreeCAD readback after the real-layout editing workflow is reproducible.
 
 See the [source review](source-review.md) for exact reference repository revisions.
 

@@ -1,6 +1,16 @@
 # Maryport source and planning status
 
-The owner identified **R13** as the current Maryport layout on 13 December 2026. The planner has no accepted Maryport pointer until the exact R13 geometry and its approval record are available. Keep R12 as a historical fixture for import and regression.
+## Accepted R13
+
+On 13 December 2026 the owner designated the closer XO3 alignment in the supplied site-update ZIP as the current Maryport R13 baseline. The exact archive member is `Maryport_R12_XO3_Closer_Alignment.json`, with embedded revision `R12-XO3-CLOSER-ALIGNMENT` and SHA-256 `0ed68f0a7b67b9c3ce41b051d12b2e7370d41ba569e63efe3b6b4451189b5840`. The archive retains those original bytes and labels. The owner decision binds them to the R13 planner record. [Accepted state](state.json) · [Owner decision](decisions/r13-owner-baseline.json)
+
+```sh
+.venv/bin/railway-plan recover layouts/maryport/state.json
+.venv/bin/python -m railway_track_planner.maryport \
+  layouts/maryport/historical-xo3/Maryport_R12_XO3_Site_Update.zip --r13 --layout
+```
+
+The R13 projection retains the sampled centreline, room and fixed interfaces. The archive is authoritative for the full source, including the XO3 cubic coefficients. R13 accepts nominal alignment. Explicit XO3 operational ports, detailed switch and crossing geometry, swept stock clearance and the track joint at the retained seam remain open. The general validator reports seven junction intersections, two static door-sweep conflicts and nine sampled-curvature advisories. Eight of the nine mandatory findings also appear in the R12 projection. The new finding marks the moved XO3 yard junction. [R13 validation findings](validation-r13.json)
 
 ## Historical R12 source
 
@@ -21,10 +31,10 @@ Run these commands from the planner repository root.
 
 The first command verifies both source hashes, measures the source geometry and checks the historical XO3 for reverse curvature. The second maps source vertices to a fixed planning model for drawing and semantic comparison. Its endpoint tangent is the adjacent source chord. The projection connects the two closed main lines individually and the direct yard and headshunt joins. It excludes the legacy crossovers and station turnout junctions from the route graph until explicit port and facing data can be verified. The raw file preserves all detailed records. The planner's default 0.01 mm endpoint, 0.002 rad heading and 0.00001 mm⁻¹ curvature diagnostic tolerances apply to this import only. The source samples cannot certify continuous curvature or detailed pointwork.
 
-## Candidate evidence
+## Historical XO3 replay
 
-The original XO3 development conversation references three generated archives. `Maryport_R12_XO3_Handedness_Candidate.zip` contains the initial handedness trial. `Maryport_R12_XO3_Closer_Alignment_Pack.zip` contains the closer trial. `Maryport_R12_XO3_Site_Update.zip` contains the publication pack. The conversation describes the closer geometry as an approved planning candidate and says the Site remained at its previous track plan. The file links are scoped to that conversation. Their contents and relationship to current R13 remain unverified in the planner checkout. [Original XO3 development conversation](https://chatgpt.com/c/6b1f0083-64bc-83ed-85d8-385bf0499aa5)
+The supplied [site-update ZIP](historical-xo3/Maryport_R12_XO3_Site_Update.zip) contains the exact original R12, the handedness-only trial, and the closer alignment now designated R13. The original R12 member has the same SHA-256 as the preserved R12 source. The handedness trial reversed the main turnout hand and left reverse curvature in the crossover. The archived generator rebuilt the closer line from the original R12 and handedness trial at the prescribed toe positions. Both resulting JSON files matched byte-for-byte.
 
-The connected Sites records and local source checkout agree on live version 17, commit `14e627c4b97a21a42dd5d0d948168ab1c5791580`, published on 6 December 2026. That source labels its geometry R12 closed perimeters. [Maryport Site](https://br-baseboards.smokyburr8.chatgpt.site/#model)
+The independent audit checked complete records across both steps. All 17 declared fixed records remained exact. The revised headshunt path adds a local feed while retaining all 2,565 original headshunt samples and the 280 mm usable subsection. The main and yard toes moved 273.309 and 269.000 mm longitudinally from the handedness trial. The nominal heel-to-XO1 gap is 31.632 mm. The XO3 minimum sampled analytical radius is 652.239 mm and the conservative continuous lower bound is 605.007 mm. The cubic coefficients confirm no reverse curvature on nominal XO3. The sampled approach and headshunt checks passed at a 6 mm chord span.
 
-The published reference results to verify against those exact inputs are 273.3 mm and 269 mm turnout moves, 31.6 mm nominal heel separation, 652.2 mm sampled radius, 605.0 mm conservative continuous radius lower bound, no crossover reversal and a retained 280 mm headshunt subsection. The imported R12 fixture keeps the original crossover reverse curvature. Full route checks, rolling-stock clearances, detailed TrackTemplate pointwork and the board-seam interface remain open.
+See [verification results](historical-xo3/verification.json) and the [replay procedure](historical-xo3/README.md).

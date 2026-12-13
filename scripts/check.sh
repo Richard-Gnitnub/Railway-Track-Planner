@@ -8,6 +8,7 @@ trap 'rm -rf -- "$report_dir"' EXIT
 .venv/bin/python -m pytest --junitxml="$report_dir/results.xml"
 .venv/bin/python scripts/check_test_evidence.py "$report_dir/results.xml"
 .venv/bin/python -m railway_track_planner recover layouts/demo/state.json
+.venv/bin/python -m railway_track_planner recover layouts/maryport/state.json
 .venv/bin/python -m railway_track_planner demo --output "$report_dir/demo"
 .venv/bin/python -m railway_track_planner propose layouts/demo/state.json layouts/demo/move-xo3.json \
   --output "$report_dir/reopened"

@@ -1,0 +1,6 @@
+{
+  "acceptance": "decisions/r13-owner-baseline.json",
+  "accepted": "revisions/R13.json",
+  "layout_id": "maryport",
+  "schema": 1
+}

@@ -1,4 +1,4 @@
-"""Import the immutable Maryport P11 R12 release as sampled planning geometry."""
+"""Import the verified Maryport R12 reference and R13 nominal planning geometry."""
 
 from __future__ import annotations
 
@@ -74,10 +74,35 @@ def import_r12(directory: Path) -> Layout:
     measured features support baseline comparison and drawings. Turnout route
     connections and continuous curvature remain unresolved at import.
     """
-    data = _verified_source(directory)
+    return _project(_verified_source(directory), "R12")
+
+
+def import_r13(archive: Path) -> Layout:
+    """Project the exact closer-alignment member designated R13 by the owner."""
+    from .maryport_xo3 import read_release
+
+    return _project(read_release(archive).closer, "R13")
+
+
+def _project(data: dict, revision: str) -> Layout:
+    tracks = {key: data[key] for _, key, _, _ in _TRACKS}
+    tracks["yard_tangent_and_headshunt"] = data["yard_tangent_and_headshunt"][:2]
+    closer = revision == "R13"
+    if closer:
+        # The revised headshunt survey traces existing siding and yard-tangent
+        # segments before reaching the physical headshunt. Keep each rail once.
+        physical_headshunt = data["yard_tangent_and_headshunt"][1:]
+        if data["headshunt"][-len(physical_headshunt) :] != physical_headshunt:
+            raise SourceError("R13 survey does not preserve the physical headshunt tail")
+        tracks["headshunt"] = physical_headshunt
     elements = tuple(
         fixed_track(
-            identity, kind, label, data[key][:2] if identity == "YARD-TANGENT" else data[key]
+            identity,
+            kind,
+            "Workington goods crossover XO3 (nominal R13)"
+            if closer and identity == "XO3"
+            else label,
+            tracks[key],
         )
         for identity, key, kind, label in _TRACKS
     )
@@ -112,12 +137,21 @@ def import_r12(directory: Path) -> Layout:
     headshunt = fixed_feature(
         "HEADSHUNT-BERTH", "usable", "Headshunt usable length", data["usable_headshunt_path"]
     )
-    headshunt_start = dist(data["headshunt"][0], data["usable_headshunt_path"][0])
+    headshunt_start = dist(tracks["headshunt"][0], data["usable_headshunt_path"][0])
     headshunt_end = headshunt_start + _length(data["usable_headshunt_path"])
     features += (
         replace(berth, route="PLATFORM-LINE.route", usable_mm=berth_limits),
         replace(headshunt, route="HEADSHUNT.route", usable_mm=(headshunt_start, headshunt_end)),
     )
+    if closer:
+        features += (
+            fixed_feature(
+                "HEADSHUNT-ROUTE-SURVEY",
+                "survey",
+                "Revised headshunt path survey",
+                data["headshunt"],
+            ),
+        )
     connections = (
         Connection("DOWN.end", "DOWN.start"),
         Connection("UP.end", "UP.start"),
@@ -126,8 +160,10 @@ def import_r12(directory: Path) -> Layout:
     )
     return Layout(
         "maryport",
-        data["revision"],
-        "Historical full-room Maryport geometry and removable lift-out",
+        revision,
+        "Owner-accepted Maryport R13 nominal alignment and removable lift-out"
+        if closer
+        else "Historical full-room Maryport geometry and removable lift-out",
         Profile("OO", 76.2, data["gauge_mm"]),
         Rules(0.01, 0.002, 0.00001, data["curvature_pass_radius_mm"], 0.0, 2.0),
         elements,
@@ -193,10 +229,18 @@ def audit_r12(directory: Path) -> dict:
 def main() -> int:
     """Write independent audit or canonical sampled layout to standard output."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("source", type=Path, help="directory with the original R12 source files")
+    parser.add_argument("source", type=Path, help="R12 source directory or R13 source archive")
     parser.add_argument("--layout", action="store_true", help="emit the canonical read-only layout")
+    parser.add_argument(
+        "--r13", action="store_true", help="project the owner-designated R13 member"
+    )
     args = parser.parse_args()
-    output = import_r12(args.source).as_dict() if args.layout else audit_r12(args.source)
+    if args.r13 and not args.layout:
+        parser.error("--r13 requires --layout")
+    layout = (
+        (import_r13(args.source) if args.r13 else import_r12(args.source)) if args.layout else None
+    )
+    output = layout.as_dict() if layout is not None else audit_r12(args.source)
     print(json.dumps(output, sort_keys=True, allow_nan=False))
     return int(not args.layout and not all(output["source_checks"].values()))
 

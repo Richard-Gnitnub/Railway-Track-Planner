@@ -1,0 +1,8 @@
+{
+  "authority": "Richard-Gnitnub, layout owner",
+  "decision": "accept",
+  "evidence": "The owner confirmed on 13 December 2026 that Maryport_R12_XO3_Site_Update.zip identifies the current Maryport R13 planning release. Source layouts/maryport/historical-xo3/Maryport_R12_XO3_Site_Update.zip has SHA-256 e3da7e6596061200170d8a5077188a2ecd6c94664d6c55fc49f242c823bfb189. In the nested Maryport_R12_XO3_Closer_Alignment_Pack.zip, the selected geometry member Maryport_R12_XO3_Closer_Alignment.json has SHA-256 0ed68f0a7b67b9c3ce41b051d12b2e7370d41ba569e63efe3b6b4451189b5840. Its archival revision label is R12-XO3-CLOSER-ALIGNMENT. Approval covers nominal planning geometry. Native pointwork and full operational validation remain open.",
+  "layout_id": "maryport",
+  "revision": "R13",
+  "sha256": "8e3cad0d317b4cbb1bae9f123be0cea06c26ff3f27d83420d024dca546027f6f"
+}
