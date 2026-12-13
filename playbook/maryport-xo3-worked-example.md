@@ -2,6 +2,8 @@
 
 Compare two yard-side V-crossing forms over the same accepted Maryport R13 plan. Keep the straight **UP** host, the curved **GOODS-SIDING** host, both switch-toe datums, the Up-side trial template, the neighbouring tracks and the board seam fixed. A shift to either host or toe would answer a different design question.
 
+The follow-up tests both native turnouts against the entire fixed crossover. [Full Maryport XO3 fit](maryport-xo3-full-fit.md)
+
 [Study files and reproduction](assets/maryport-xo3/README.md) · [Frozen R13 DXF](assets/maryport-xo3/frozen-r13.dxf) · [Measurements](assets/maryport-xo3/measurements.json)
 
 ## What R13 establishes

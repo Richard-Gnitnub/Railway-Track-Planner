@@ -1,0 +1,1054 @@
+{
+  "accepted_layout_sha256": "8e3cad0d317b4cbb1bae9f123be0cea06c26ff3f27d83420d024dca546027f6f",
+  "accepted_archive_member_sha256": "0ed68f0a7b67b9c3ce41b051d12b2e7370d41ba569e63efe3b6b4451189b5840",
+  "software": "Templot5 5.62.a, Windows under an isolated Wine session",
+  "measurement": {
+    "dxf_coordinate_increment_mm": 0.01,
+    "normal_convention": "Positive to the left of the frozen tangent facing east",
+    "heading": "Least-squares quadratic using native vertices within 20 mm in X of the normal-section crossing, reported eastbound",
+    "profile_abscissa": "Uniform sections in frozen X, residual measured normal to the frozen curve",
+    "coverage": "The Up branch reaches the exact (1436,235) native toe. A floating-point endpoint comparison excludes that section from its residual profile."
+  },
+  "settings": {
+    "shared": {
+      "hand": "RH",
+      "switch": "REA semi-curved B",
+      "gauge": "00-BF",
+      "gauge_mm": 16.5,
+      "flangeway_mm": 1.3
+    },
+    "yard_toe_mm": [
+      896.0,
+      357.73885015
+    ],
+    "up_toe_mm": [
+      1436.0,
+      235.0
+    ],
+    "yard_toe_facing_deg": -24.697862,
+    "up_toe_facing_deg": 180,
+    "yard_host_transition": {
+      "initial_radius_mm": -993.53,
+      "final_radius_mm": -680.69,
+      "initial_length_from_datum_mm": 258.6,
+      "transition_length_mm": 163.79,
+      "curviform_separate_readback_unrounded": [
+        -993.534,
+        -680.686,
+        258.603512,
+        163.786
+      ]
+    },
+    "yard_regular_b7": {
+      "ram": 7,
+      "entry": "auto"
+    },
+    "yard_curviform_b7": {
+      "ram": 7,
+      "entry": "curviform"
+    },
+    "automatic_regular_pair": {
+      "yard_ram": 7.1,
+      "up_ram": 7.1,
+      "entry": "auto"
+    },
+    "curviform_pair": {
+      "yard_ram": 6.70909,
+      "up_ram": 7.1,
+      "up_entry": "auto"
+    },
+    "manual_regular_diagnostic": {
+      "yard_ram": 7.03943,
+      "yard_entry_mm": 15.70942,
+      "up_ram": 7,
+      "up_entry_mm": 14.28511
+    }
+  },
+  "native_connector_approximation": {
+    "dxf_sha256": "f38a868638121f5b059428c1a0f8930b6ba6d51f3c34352684115038e9653955",
+    "length_mm": 80.379293,
+    "native_transition_radii_mm": [
+      -654.49134,
+      -713.45517
+    ],
+    "start_mm": [
+      1120.1,
+      270.96
+    ],
+    "end_mm": [
+      1198.83,
+      255.0
+    ],
+    "start_distance_from_cut_mm": 0.00554399,
+    "end_distance_from_cut_mm": 0.00239681,
+    "alignment_residual": {
+      "start_x_mm": 1120.09655137,
+      "end_x_mm": 1198.82939602,
+      "planned_sections": 301,
+      "missing_sections": 1,
+      "rms_normal_mm": 0.0111208,
+      "worst_section": [
+        1169.6982435,
+        0.01944098
+      ]
+    },
+    "frozen_up_cut_curvature_per_mm": 0.0,
+    "adopted": false
+  },
+  "seam03": {
+    "r13_x_mm": 1335,
+    "frozen_xo3_y_mm": 239.27339598,
+    "native_xo3_y_mm": 239.265,
+    "drawn_timber_body_x_mm": [
+      1331.54,
+      1335.54
+    ],
+    "drawn_seam_joint_count": 0
+  },
+  "native_exports": {
+    "xo3-up": {
+      "dxf_sha256": "3ab94b9160edc4c6c20a621911d032165095ba573673eb1d5ae569079599fe2a",
+      "host_points": 135,
+      "branch_points": 47,
+      "host_extent_mm": [
+        [
+          890.27,
+          235.0
+        ],
+        [
+          1690.27,
+          235.0
+        ]
+      ],
+      "branch_extent_mm": [
+        [
+          1165.82,
+          259.97
+        ],
+        [
+          1436.0,
+          235.0
+        ]
+      ],
+      "road": "up",
+      "joins": {
+        "up_connector_cut": {
+          "position_mm": [
+            1198.8646924,
+            255.24939409
+          ],
+          "signed_normal_mm": 0.24958307,
+          "native_chainage_mm": 33.38026644,
+          "eastbound_heading_deg": -8.12200541,
+          "heading_residual_deg": 0.00809694
+        },
+        "seam_on_branch": {
+          "position_mm": [
+            1335.0,
+            239.265
+          ],
+          "signed_normal_mm": -0.00839598,
+          "native_chainage_mm": 170.49337265,
+          "eastbound_heading_deg": -3.84123695,
+          "heading_residual_deg": -0.05312596
+        }
+      },
+      "metrics": {
+        "up_host": {
+          "start_x_mm": 1145.496003,
+          "end_x_mm": 1457.666667,
+          "planned_sections": 225,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.0,
+          "worst_section": [
+            1145.496003,
+            0.0
+          ]
+        },
+        "up_branch": {
+          "start_x_mm": 1198.82939602,
+          "end_x_mm": 1436,
+          "planned_sections": 225,
+          "missing_sections": 1,
+          "rms_normal_mm": 0.20969776,
+          "worst_section": [
+            1409.53006652,
+            0.42696217
+          ]
+        },
+        "connector_overlap_20mm": {
+          "start_x_mm": 1178.82939602,
+          "end_x_mm": 1198.82939602,
+          "planned_sections": 101,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.18291249,
+          "worst_section": [
+            1197.82939602,
+            0.24992481
+          ]
+        }
+      }
+    },
+    "xo3-up-tuned": {
+      "dxf_sha256": "3b98c7fa79de92eab85124bf8583b961465df669fbc912862b92e959f7b876c4",
+      "host_points": 135,
+      "branch_points": 47,
+      "host_extent_mm": [
+        [
+          890.27,
+          235.0
+        ],
+        [
+          1690.27,
+          235.0
+        ]
+      ],
+      "branch_extent_mm": [
+        [
+          1164.05,
+          259.97
+        ],
+        [
+          1436.0,
+          235.0
+        ]
+      ],
+      "road": "up",
+      "joins": {
+        "up_connector_cut": {
+          "position_mm": [
+            1198.82969473,
+            255.00441042
+          ],
+          "signed_normal_mm": 0.00211219,
+          "native_chainage_mm": 35.13239265,
+          "eastbound_heading_deg": -8.12217566,
+          "heading_residual_deg": 0.0079267
+        },
+        "seam_on_branch": {
+          "position_mm": [
+            1335.0,
+            239.265
+          ],
+          "signed_normal_mm": -0.00839598,
+          "native_chainage_mm": 172.25285639,
+          "eastbound_heading_deg": -3.80502041,
+          "heading_residual_deg": -0.01690942
+        }
+      },
+      "metrics": {
+        "up_host": {
+          "start_x_mm": 1145.496003,
+          "end_x_mm": 1457.666667,
+          "planned_sections": 225,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.0,
+          "worst_section": [
+            1145.496003,
+            0.0
+          ]
+        },
+        "up_branch": {
+          "start_x_mm": 1198.82939602,
+          "end_x_mm": 1436,
+          "planned_sections": 225,
+          "missing_sections": 1,
+          "rms_normal_mm": 0.16455101,
+          "worst_section": [
+            1409.53006652,
+            0.42696217
+          ]
+        },
+        "connector_overlap_20mm": {
+          "start_x_mm": 1178.82939602,
+          "end_x_mm": 1198.82939602,
+          "planned_sections": 101,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.12213245,
+          "worst_section": [
+            1178.82939602,
+            -0.27544242
+          ]
+        }
+      }
+    },
+    "yard-regular-transition": {
+      "dxf_sha256": "1c4f64d12cd47d4d99ac7657741f44ca4380af62ef2548ad878690059dca2e09",
+      "host_points": 135,
+      "branch_points": 47,
+      "host_extent_mm": [
+        [
+          681.03,
+          492.22
+        ],
+        [
+          1426.8,
+          322.6
+        ]
+      ],
+      "branch_extent_mm": [
+        [
+          896.0,
+          357.74
+        ],
+        [
+          1153.52,
+          262.66
+        ]
+      ],
+      "road": "yard",
+      "joins": {
+        "yard_connector_cut": {
+          "position_mm": [
+            1120.03124445,
+            270.70980214
+          ],
+          "signed_normal_mm": -0.25438293,
+          "native_chainage_mm": 240.64919675,
+          "eastbound_heading_deg": -14.91467634,
+          "heading_residual_deg": -0.03874485
+        }
+      },
+      "metrics": {
+        "yard_host": {
+          "start_x_mm": 896,
+          "end_x_mm": 1120.09655137,
+          "planned_sections": 225,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.00728584,
+          "worst_section": [
+            1090.08362039,
+            0.0192206
+          ]
+        },
+        "yard_host_full": {
+          "start_x_mm": 876.4140138,
+          "end_x_mm": 1175.6570479,
+          "planned_sections": 225,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.01046242,
+          "worst_section": [
+            1175.6570479,
+            0.05586321
+          ]
+        },
+        "yard_branch": {
+          "start_x_mm": 896,
+          "end_x_mm": 1120.09655137,
+          "planned_sections": 225,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.27828096,
+          "worst_section": [
+            929.01422409,
+            -0.5714223
+          ]
+        },
+        "connector_overlap_20mm": {
+          "start_x_mm": 1120.09655137,
+          "end_x_mm": 1140.09655137,
+          "planned_sections": 101,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.26822489,
+          "worst_section": [
+            1140.09655137,
+            -0.28545069
+          ]
+        }
+      }
+    },
+    "yard-curviform-transition": {
+      "dxf_sha256": "4181dbd616fdfbd94d64e65afec16b7bbc994076c02901956cad78145d5ebd1a",
+      "host_points": 135,
+      "branch_points": 48,
+      "host_extent_mm": [
+        [
+          681.03,
+          492.22
+        ],
+        [
+          1426.8,
+          322.6
+        ]
+      ],
+      "branch_extent_mm": [
+        [
+          896.0,
+          357.74
+        ],
+        [
+          1161.75,
+          260.92
+        ]
+      ],
+      "road": "yard",
+      "joins": {
+        "yard_connector_cut": {
+          "position_mm": [
+            1120.29931515,
+            271.71899176
+          ],
+          "signed_normal_mm": 0.78980364,
+          "native_chainage_mm": 240.55954543,
+          "eastbound_heading_deg": -15.61247298,
+          "heading_residual_deg": -0.73654148
+        }
+      },
+      "metrics": {
+        "yard_host": {
+          "start_x_mm": 896,
+          "end_x_mm": 1120.09655137,
+          "planned_sections": 225,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.00728584,
+          "worst_section": [
+            1090.08362039,
+            0.0192206
+          ]
+        },
+        "yard_host_full": {
+          "start_x_mm": 876.4140138,
+          "end_x_mm": 1175.6570479,
+          "planned_sections": 225,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.01046242,
+          "worst_section": [
+            1175.6570479,
+            0.05586321
+          ]
+        },
+        "yard_branch": {
+          "start_x_mm": 896,
+          "end_x_mm": 1120.09655137,
+          "planned_sections": 225,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.50797248,
+          "worst_section": [
+            1100.08793072,
+            0.92115684
+          ]
+        },
+        "connector_overlap_20mm": {
+          "start_x_mm": 1120.09655137,
+          "end_x_mm": 1140.09655137,
+          "planned_sections": 101,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.61954244,
+          "worst_section": [
+            1120.09655137,
+            0.78980364
+          ]
+        }
+      }
+    },
+    "yard-regular-tuned": {
+      "dxf_sha256": "c557c21c4b5406fc44e417952d082ab2f614fa8781529bd6f33f5edf8028ba20",
+      "host_points": 135,
+      "branch_points": 47,
+      "host_extent_mm": [
+        [
+          681.03,
+          492.22
+        ],
+        [
+          1426.8,
+          322.6
+        ]
+      ],
+      "branch_extent_mm": [
+        [
+          896.0,
+          357.74
+        ],
+        [
+          1155.3,
+          262.58
+        ]
+      ],
+      "road": "yard",
+      "joins": {
+        "yard_connector_cut": {
+          "position_mm": [
+            1120.0980819,
+            270.96142105
+          ],
+          "signed_normal_mm": 0.0059617,
+          "native_chainage_mm": 240.62784628,
+          "eastbound_heading_deg": -14.88377787,
+          "heading_residual_deg": -0.00784638
+        }
+      },
+      "metrics": {
+        "yard_host": {
+          "start_x_mm": 896,
+          "end_x_mm": 1120.09655137,
+          "planned_sections": 225,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.00728584,
+          "worst_section": [
+            1090.08362039,
+            0.0192206
+          ]
+        },
+        "yard_host_full": {
+          "start_x_mm": 876.4140138,
+          "end_x_mm": 1175.6570479,
+          "planned_sections": 225,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.01046242,
+          "worst_section": [
+            1175.6570479,
+            0.05586321
+          ]
+        },
+        "yard_branch": {
+          "start_x_mm": 896,
+          "end_x_mm": 1120.09655137,
+          "planned_sections": 225,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.24814693,
+          "worst_section": [
+            929.01422409,
+            -0.5714223
+          ]
+        },
+        "connector_overlap_20mm": {
+          "start_x_mm": 1120.09655137,
+          "end_x_mm": 1140.09655137,
+          "planned_sections": 101,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.00442753,
+          "worst_section": [
+            1135.09655137,
+            -0.00931494
+          ]
+        }
+      }
+    },
+    "yard-curviform-tuned": {
+      "dxf_sha256": "35b254f774a2d8c09a8f287e0cf056300b5d16e021737d27c4ad2b6ea935c205",
+      "host_points": 135,
+      "branch_points": 46,
+      "host_extent_mm": [
+        [
+          681.03,
+          492.22
+        ],
+        [
+          1426.8,
+          322.6
+        ]
+      ],
+      "branch_extent_mm": [
+        [
+          896.0,
+          357.74
+        ],
+        [
+          1147.34,
+          263.36
+        ]
+      ],
+      "road": "yard",
+      "joins": {
+        "yard_connector_cut": {
+          "position_mm": [
+            1120.09699007,
+            270.9573107
+          ],
+          "signed_normal_mm": 0.0017088,
+          "native_chainage_mm": 240.60550147,
+          "eastbound_heading_deg": -16.18021156,
+          "heading_residual_deg": -1.30428007
+        }
+      },
+      "metrics": {
+        "yard_host": {
+          "start_x_mm": 896,
+          "end_x_mm": 1120.09655137,
+          "planned_sections": 225,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.00728584,
+          "worst_section": [
+            1090.08362039,
+            0.0192206
+          ]
+        },
+        "yard_host_full": {
+          "start_x_mm": 876.4140138,
+          "end_x_mm": 1175.6570479,
+          "planned_sections": 225,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.01046242,
+          "worst_section": [
+            1175.6570479,
+            0.05586321
+          ]
+        },
+        "yard_branch": {
+          "start_x_mm": 896,
+          "end_x_mm": 1120.09655137,
+          "planned_sections": 225,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.30024285,
+          "worst_section": [
+            929.01422409,
+            -0.5714223
+          ]
+        },
+        "connector_overlap_20mm": {
+          "start_x_mm": 1120.09655137,
+          "end_x_mm": 1140.09655137,
+          "planned_sections": 101,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.33778121,
+          "worst_section": [
+            1140.09655137,
+            -0.62241563
+          ]
+        }
+      }
+    },
+    "yard-regular-auto-710": {
+      "dxf_sha256": "016e8757b915a2be6650defb0439e398df7935d46544791ccbe76404f7d37e7c",
+      "host_points": 135,
+      "branch_points": 47,
+      "host_extent_mm": [
+        [
+          681.03,
+          492.22
+        ],
+        [
+          1426.8,
+          322.6
+        ]
+      ],
+      "branch_extent_mm": [
+        [
+          896.0,
+          357.74
+        ],
+        [
+          1154.98,
+          262.67
+        ]
+      ],
+      "road": "yard",
+      "joins": {
+        "yard_connector_cut": {
+          "position_mm": [
+            1120.09408634,
+            270.94637919
+          ],
+          "signed_normal_mm": -0.00960179,
+          "native_chainage_mm": 240.63221422,
+          "eastbound_heading_deg": -14.8230757,
+          "heading_residual_deg": 0.05285579
+        }
+      },
+      "metrics": {
+        "yard_host": {
+          "start_x_mm": 896,
+          "end_x_mm": 1120.09655137,
+          "planned_sections": 225,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.00728584,
+          "worst_section": [
+            1090.08362039,
+            0.0192206
+          ]
+        },
+        "yard_host_full": {
+          "start_x_mm": 876.4140138,
+          "end_x_mm": 1175.6570479,
+          "planned_sections": 225,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.01046242,
+          "worst_section": [
+            1175.6570479,
+            0.05586321
+          ]
+        },
+        "yard_branch": {
+          "start_x_mm": 896,
+          "end_x_mm": 1120.09655137,
+          "planned_sections": 225,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.24960114,
+          "worst_section": [
+            929.01422409,
+            -0.5714223
+          ]
+        },
+        "connector_overlap_20mm": {
+          "start_x_mm": 1120.09655137,
+          "end_x_mm": 1140.09655137,
+          "planned_sections": 101,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.00688048,
+          "worst_section": [
+            1128.89655137,
+            -0.0123546
+          ]
+        }
+      }
+    },
+    "full-regular-auto-yard": {
+      "dxf_sha256": "67bd85e9f7abdae32df3df42ac9a0720b6a0f708a5c9550f35c0544df8408306",
+      "host_points": 135,
+      "branch_points": 47,
+      "host_extent_mm": [
+        [
+          681.03,
+          492.22
+        ],
+        [
+          1426.8,
+          322.6
+        ]
+      ],
+      "branch_extent_mm": [
+        [
+          896.0,
+          357.74
+        ],
+        [
+          1154.98,
+          262.67
+        ]
+      ],
+      "road": "yard",
+      "pair_index": 0,
+      "joins": {
+        "yard_connector_cut": {
+          "position_mm": [
+            1120.09408634,
+            270.94637919
+          ],
+          "signed_normal_mm": -0.00960179,
+          "native_chainage_mm": 240.63221422,
+          "eastbound_heading_deg": -14.8230757,
+          "heading_residual_deg": 0.05285579
+        }
+      },
+      "metrics": {
+        "yard_host": {
+          "start_x_mm": 896,
+          "end_x_mm": 1120.09655137,
+          "planned_sections": 225,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.00728584,
+          "worst_section": [
+            1090.08362039,
+            0.0192206
+          ]
+        },
+        "yard_host_full": {
+          "start_x_mm": 876.4140138,
+          "end_x_mm": 1175.6570479,
+          "planned_sections": 225,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.01046242,
+          "worst_section": [
+            1175.6570479,
+            0.05586321
+          ]
+        },
+        "yard_branch": {
+          "start_x_mm": 896,
+          "end_x_mm": 1120.09655137,
+          "planned_sections": 225,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.24960114,
+          "worst_section": [
+            929.01422409,
+            -0.5714223
+          ]
+        },
+        "connector_overlap_20mm": {
+          "start_x_mm": 1120.09655137,
+          "end_x_mm": 1140.09655137,
+          "planned_sections": 101,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.00688048,
+          "worst_section": [
+            1128.89655137,
+            -0.0123546
+          ]
+        }
+      }
+    },
+    "full-regular-auto-up": {
+      "dxf_sha256": "67bd85e9f7abdae32df3df42ac9a0720b6a0f708a5c9550f35c0544df8408306",
+      "host_points": 135,
+      "branch_points": 47,
+      "host_extent_mm": [
+        [
+          890.27,
+          235.0
+        ],
+        [
+          1690.27,
+          235.0
+        ]
+      ],
+      "branch_extent_mm": [
+        [
+          1164.42,
+          259.86
+        ],
+        [
+          1436.0,
+          235.0
+        ]
+      ],
+      "road": "up",
+      "pair_index": 1,
+      "joins": {
+        "up_connector_cut": {
+          "position_mm": [
+            1198.8303551,
+            255.00903303
+          ],
+          "signed_normal_mm": 0.00678173,
+          "native_chainage_mm": 34.75063108,
+          "eastbound_heading_deg": -8.02044659,
+          "heading_residual_deg": 0.10965576
+        },
+        "seam_on_branch": {
+          "position_mm": [
+            1335.0,
+            239.265
+          ],
+          "signed_normal_mm": -0.00839598,
+          "native_chainage_mm": 171.86838577,
+          "eastbound_heading_deg": -3.81784745,
+          "heading_residual_deg": -0.02973646
+        }
+      },
+      "metrics": {
+        "up_host": {
+          "start_x_mm": 1145.496003,
+          "end_x_mm": 1457.666667,
+          "planned_sections": 225,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.0,
+          "worst_section": [
+            1145.496003,
+            0.0
+          ]
+        },
+        "up_branch": {
+          "start_x_mm": 1198.82939602,
+          "end_x_mm": 1436,
+          "planned_sections": 225,
+          "missing_sections": 1,
+          "rms_normal_mm": 0.16764921,
+          "worst_section": [
+            1409.53006652,
+            0.42696217
+          ]
+        },
+        "connector_overlap_20mm": {
+          "start_x_mm": 1178.82939602,
+          "end_x_mm": 1198.82939602,
+          "planned_sections": 101,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.13934832,
+          "worst_section": [
+            1178.82939602,
+            -0.31249086
+          ]
+        }
+      }
+    },
+    "full-curviform-tuned-yard": {
+      "dxf_sha256": "ef77177d60fad01ae528d6ff0af037699d98079eebe23b120ac969b995822b07",
+      "host_points": 135,
+      "branch_points": 46,
+      "host_extent_mm": [
+        [
+          681.03,
+          492.22
+        ],
+        [
+          1426.8,
+          322.6
+        ]
+      ],
+      "branch_extent_mm": [
+        [
+          896.0,
+          357.74
+        ],
+        [
+          1147.34,
+          263.37
+        ]
+      ],
+      "road": "yard",
+      "pair_index": 1,
+      "joins": {
+        "yard_connector_cut": {
+          "position_mm": [
+            1120.09699007,
+            270.9573107
+          ],
+          "signed_normal_mm": 0.0017088,
+          "native_chainage_mm": 240.60550147,
+          "eastbound_heading_deg": -16.18021156,
+          "heading_residual_deg": -1.30428007
+        }
+      },
+      "metrics": {
+        "yard_host": {
+          "start_x_mm": 896,
+          "end_x_mm": 1120.09655137,
+          "planned_sections": 225,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.00728584,
+          "worst_section": [
+            1090.08362039,
+            0.0192206
+          ]
+        },
+        "yard_host_full": {
+          "start_x_mm": 876.4140138,
+          "end_x_mm": 1175.6570479,
+          "planned_sections": 225,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.01046242,
+          "worst_section": [
+            1175.6570479,
+            0.05586321
+          ]
+        },
+        "yard_branch": {
+          "start_x_mm": 896,
+          "end_x_mm": 1120.09655137,
+          "planned_sections": 225,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.30024285,
+          "worst_section": [
+            929.01422409,
+            -0.5714223
+          ]
+        },
+        "connector_overlap_20mm": {
+          "start_x_mm": 1120.09655137,
+          "end_x_mm": 1140.09655137,
+          "planned_sections": 101,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.33778121,
+          "worst_section": [
+            1140.09655137,
+            -0.62241563
+          ]
+        }
+      }
+    },
+    "full-curviform-tuned-up": {
+      "dxf_sha256": "ef77177d60fad01ae528d6ff0af037699d98079eebe23b120ac969b995822b07",
+      "host_points": 135,
+      "branch_points": 47,
+      "host_extent_mm": [
+        [
+          890.27,
+          235.0
+        ],
+        [
+          1690.27,
+          235.0
+        ]
+      ],
+      "branch_extent_mm": [
+        [
+          1164.42,
+          259.86
+        ],
+        [
+          1436.0,
+          235.0
+        ]
+      ],
+      "road": "up",
+      "pair_index": 0,
+      "joins": {
+        "up_connector_cut": {
+          "position_mm": [
+            1198.8303551,
+            255.00903303
+          ],
+          "signed_normal_mm": 0.00678173,
+          "native_chainage_mm": 34.75063108,
+          "eastbound_heading_deg": -8.02044659,
+          "heading_residual_deg": 0.10965576
+        },
+        "seam_on_branch": {
+          "position_mm": [
+            1335.0,
+            239.265
+          ],
+          "signed_normal_mm": -0.00839598,
+          "native_chainage_mm": 171.86838577,
+          "eastbound_heading_deg": -3.81784745,
+          "heading_residual_deg": -0.02973646
+        }
+      },
+      "metrics": {
+        "up_host": {
+          "start_x_mm": 1145.496003,
+          "end_x_mm": 1457.666667,
+          "planned_sections": 225,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.0,
+          "worst_section": [
+            1145.496003,
+            0.0
+          ]
+        },
+        "up_branch": {
+          "start_x_mm": 1198.82939602,
+          "end_x_mm": 1436,
+          "planned_sections": 225,
+          "missing_sections": 1,
+          "rms_normal_mm": 0.16764921,
+          "worst_section": [
+            1409.53006652,
+            0.42696217
+          ]
+        },
+        "connector_overlap_20mm": {
+          "start_x_mm": 1178.82939602,
+          "end_x_mm": 1198.82939602,
+          "planned_sections": 101,
+          "missing_sections": 0,
+          "rms_normal_mm": 0.13934832,
+          "worst_section": [
+            1178.82939602,
+            -0.31249086
+          ]
+        }
+      }
+    }
+  },
+  "reference_poses": {
+    "yard_cut": {
+      "x_mm": 1120.09655137,
+      "y_mm": 270.95565917,
+      "eastbound_heading_deg": -14.87593149,
+      "eastbound_curvature_per_mm": 0.00143063
+    },
+    "up_cut": {
+      "x_mm": 1198.82939602,
+      "y_mm": 255.00231946,
+      "eastbound_heading_deg": -8.13010235,
+      "eastbound_curvature_per_mm": 0.0
+    },
+    "seam_xo3": {
+      "x_mm": 1335.0,
+      "y_mm": 239.27339598,
+      "eastbound_heading_deg": -3.78811099,
+      "eastbound_curvature_per_mm": 0.0007838
+    }
+  }
+}

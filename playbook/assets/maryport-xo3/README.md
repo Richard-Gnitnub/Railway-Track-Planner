@@ -1,6 +1,6 @@
 # Maryport XO3 study assets
 
-Use these files with the [worked example](../../maryport-xo3-worked-example.md).
+Use these files with the [worked example](../../maryport-xo3-worked-example.md) and [full crossover fit](../../maryport-xo3-full-fit.md).
 
 | Asset | Use |
 | --- | --- |
@@ -8,6 +8,9 @@ Use these files with the [worked example](../../maryport-xo3-worked-example.md).
 | [Nominal comparison diagram](vee-comparison.svg) | Locate the study on R13 and compare the two local continuation residuals at the frozen yard cut. |
 | [Numerical evidence](measurements.json) | Read raw nominal coordinates, directed headings, curvature and residuals. Eastbound signs are used throughout the file. |
 | [Native Templot trial record](templot-trials.json) | Compare the regular and curviform readouts from the same B-7 seed and verify its placement and settings. |
+| [Full fit diagram](full-fit.svg) | Inspect the whole crossover, the common yard host and the measured overlap at the frozen yard cut. |
+| [Full fit record](full-fit.json) | Compare native branch and host fits, settings, connector cuts, seam evidence and export hashes. |
+| [Full fit overlay](full-fit-overlay.dxf) | Import the trial centreline layers and frozen comparison lines into Templot. Templot imported 3,919 shapes. |
 
 The DXF is a cropped reference at the original room coordinates. Import at 100% with zero shifts. No background track segment is translated, scaled or refitted. Templot5 5.62.a imported all 5,010 LINE entities. Its first shape readback ran from (1092.000, 235.000) to (1091.650, 235.000), matching the DXF coordinates. The toe and cut marks identify distinct datums. The file contains no construction rail template.
 
