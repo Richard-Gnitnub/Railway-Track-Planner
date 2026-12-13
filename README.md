@@ -10,7 +10,8 @@ Railway Track Planner keeps a model railway’s accepted geometry in version-con
 | Maryport R13 | Accepted nominal alignment | The source hash resolves to R13. The historical XO3 replay reproduced the geometry and report byte-for-byte. [Accepted state](layouts/maryport/state.json) · [Replay](layouts/maryport/historical-xo3/README.md) |
 | Maryport turnout and lift-out operation | Modelled on R13 | Eight turnout toes connect explicit routes. Both main lines cross the fitted insert with the door closed. Removing the insert blocks both spans and clears the nominal door sweep. [Review](docs/evidence/maryport-r13/README.md) |
 | Barrow R17 | Native source verified | Approved FreeCAD source and independent constraints retained. Planner port mapping remains open. [Barrow source](layouts/barrow/README.md) |
-| Playbooks and skills | Available | Five planning playbooks and eight project skills. [Playbooks](docs/playbooks/README.md) · [Maryport skills review](docs/skills-review.md) |
+| Pointwork planning playbook | Illustrated asset set | Turnout anatomy, crossover configurations, curviform and other V-crossing forms, and a reusable planning worksheet. [Pointwork playbook](playbook/README.md) |
+| Layout patterns and skills | Available | Five planning patterns and eight project skills. [Layout patterns](docs/playbooks/README.md) · [Maryport skills review](docs/skills-review.md) |
 
 ## Maryport R13 nominal operation
 

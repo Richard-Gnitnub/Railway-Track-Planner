@@ -2,6 +2,8 @@
 
 Use a playbook to propose topology, geometry and verification cases for one layout. Take profiles, tolerances, locked elements and operating requirements from that layout's accepted records. Values in the examples are illustrative model-space millimetres.
 
+For turnout terminology, crossing geometry and template selection, start with the [illustrated pointwork playbook](../../playbook/README.md).
+
 | ID | Pattern | First design question |
 | --- | --- | --- |
 | [PB-001](PB-001-minories.md) | Minories-style station throat | Can every platform receive and dispatch the specified trains from the correct running lines? |
