@@ -1,0 +1,398 @@
+"""Generate the original planning schematics with the Python standard library."""
+
+from html import escape
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ASSETS = HERE / "assets"
+INK = "#20342f"
+MUTED = "#42564d"
+TEAL = "#11665c"
+COPPER = "#a64b2e"
+PALE = "#f8f5ec"
+WHITE = "#fffdf6"
+LINE = "#dbdfd0"
+
+_STYLES = """
+    text {font-family: 'DejaVu Sans', 'Liberation Sans', sans-serif; fill: #20342f}
+    .title {font-size: 40px; font-weight: 700; letter-spacing: -1px}
+    .subtitle {font-size: 18px; fill: #42564d}
+    .heading {font-size: 23px; font-weight: 700}
+    .label {font-size: 17px; font-weight: 600}
+    .note {font-size: 15px; fill: #42564d}
+    .small {font-size: 13px; fill: #42564d}
+"""
+
+
+def label(x: int, y: int, text: str, style: str = "label", anchor: str = "start") -> str:
+    return f'<text x="{x}" y="{y}" class="{style}" text-anchor="{anchor}">{escape(text)}</text>'
+
+
+def rail(d: str, colour: str = INK, width: float = 4.2, *, dash: str = "") -> str:
+    dashed = f' stroke-dasharray="{dash}"' if dash else ""
+    return (
+        f'<path d="{d}" fill="none" stroke="{colour}" stroke-width="{width}" '
+        f'stroke-linecap="round" stroke-linejoin="round"{dashed}/>'
+    )
+
+
+def dot(x: int, y: int, colour: str = TEAL, radius: int = 5) -> str:
+    return f'<circle cx="{x}" cy="{y}" r="{radius}" fill="{colour}"/>'
+
+
+def panel(x: int, y: int, width: int, height: int, fill: str = WHITE) -> str:
+    return (
+        f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="16" '
+        f'fill="{fill}" stroke="{LINE}"/>'
+    )
+
+
+def group(x: int, y: int, body: str) -> str:
+    return f'<g transform="translate({x} {y})">{body}</g>'
+
+
+def arrow(d: str, colour: str = TEAL) -> str:
+    return (
+        f'<path d="{d}" fill="none" stroke="{colour}" stroke-width="2.2" '
+        'stroke-linecap="round" marker-end="url(#arrow)"/>'
+    )
+
+
+def write(name: str, width: int, height: int, title: str, subtitle: str, body: str) -> None:
+    description = f"{title}. {subtitle} Original schematic without construction dimensions."
+    markup = "\n".join(
+        (
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" '
+            'aria-labelledby="title description">',
+            f'<title id="title">{escape(title)}</title>',
+            f'<desc id="description">{escape(description)}</desc>',
+            f"<style>{_STYLES}</style>",
+            '<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" '
+            'markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" '
+            'fill="context-stroke"/></marker></defs>',
+            f'<rect width="{width}" height="{height}" fill="{PALE}"/>',
+            label(44, 58, title, "title"),
+            label(45, 87, subtitle, "subtitle"),
+            body,
+            "</svg>",
+            "",
+        )
+    )
+    (ASSETS / name).write_text(markup, encoding="utf-8")
+
+
+def anatomy() -> None:
+    plan = "".join(
+        (
+            panel(0, 0, 1112, 282),
+            label(27, 39, "Routes and design datums", "heading"),
+            label(27, 64, "Viewed from the toe towards the crossing", "note"),
+            rail("M 55 169 H 1040", INK, 5),
+            rail("M 55 169 H 225 C 322 169 376 159 444 146 S 650 103 770 80 L 933 49", TEAL, 4.4),
+            rail("M 225 176 V 215 M 400 163 V 215 M 676 100 V 215", "#9fab9c", 1.3, dash="4 5"),
+            dot(225, 169),
+            label(225, 237, "Switch toe", anchor="middle"),
+            label(400, 237, "Switch heel datum", anchor="middle"),
+            label(676, 237, "Crossing region", anchor="middle"),
+            label(85, 196, "Common"),
+            label(1040, 195, "Main route", anchor="end"),
+            label(1058, 80, "Left-hand branch", anchor="end"),
+            label(446, 92, "Closure / turnout curve", "note"),
+            arrow("M 73 252 H 146"),
+            label(156, 258, "Facing travel", "note"),
+        )
+    )
+    switch = "".join(
+        (
+            panel(0, 0, 1112, 236),
+            label(27, 39, "Switch and closure rails", "heading"),
+            label(
+                27, 63, "Two fixed stock rails sit outside the moving blades at the toe.", "note"
+            ),
+            rail("M 78 116 H 221 C 380 115 600 99 833 75", INK, 4.5),
+            rail("M 78 164 H 833", INK, 4.5),
+            rail("M 222 117 C 272 120 344 126 463 126", TEAL, 3.7),
+            rail("M 222 163 C 288 163 370 155 463 150", TEAL, 3.7),
+            rail("M 463 126 H 738 M 463 150 C 550 145 616 139 730 132", COPPER, 3.7),
+            rail("M 159 163 L 146 196 H 109", MUTED, 1.15),
+            label(101, 202, "Stock rail", "note", "end"),
+            rail("M 327 159 L 307 195 H 343", TEAL, 1.15),
+            label(350, 201, "Switch rail / blade", "note"),
+            rail("M 668 126 V 194 H 693", COPPER, 1.15),
+            label(700, 200, "Closure rails", "note"),
+            label(1081, 223, "Positions and gaps exaggerated", "small", "end"),
+        )
+    )
+    crossing = "".join(
+        (
+            panel(0, 0, 1112, 297),
+            label(27, 39, "Common crossing detail", "heading"),
+            label(27, 64, "Simplified gauge faces at the vee", "note"),
+            rail("M 222 146 L 527 207 L 882 207", "#9aab9e", 2.7),
+            rail("M 225 240 L 492 191 L 528 181 L 882 114", "#9aab9e", 2.7),
+            rail("M 276 159 L 327 175 L 442 181 L 481 184 L 521 183 L 552 174 L 588 164", TEAL, 4),
+            rail("M 299 219 L 348 214 L 443 214 L 494 213 L 549 223 L 578 230", TEAL, 4),
+            rail("M 388 175.86 L 700 232.02 M 389 219.96 L 704 163.26", COPPER, 1.4, dash="4 6"),
+            '<path d="M 557 189.72 L 877 132.12 L 877 263.88 L 557 206.28 Z" fill="#e3e9dc"/>',
+            rail("M 877 132.12 L 557 189.72 V 206.28 L 877 263.88", INK, 3),
+            dot(511, 198, COPPER, 4),
+            rail("M 511 197 V 91 H 538", COPPER, 1.4),
+            label(545, 96, "Theoretical fine point", "note"),
+            rail("M 557 198 L 619 116 H 671", MUTED, 1.3),
+            label(678, 120, "Actual nose", "note"),
+            rail("M 445 214 L 402 254 H 308", TEAL, 1.3),
+            label(303, 259, "Wing rail", "note", "end"),
+            rail("M 225 95 L 475 125 L 704 124", "#9aab9e", 2.7),
+            rail("M 282 111 L 472 140 H 678 L 712 147", TEAL, 3.7),
+            rail("M 325 118 L 268 91 H 148", TEAL, 1.3),
+            label(143, 96, "Check rail", "note", "end"),
+            label(
+                1081, 273, "Gauge-face intersections shown as guides · schematic", "small", "end"
+            ),
+        )
+    )
+    write(
+        "turnout-anatomy.svg",
+        1200,
+        995,
+        "From switch toe to crossing",
+        "Route topology, switch rails and a magnified V-crossing.",
+        group(44, 111, plan) + group(44, 414, switch) + group(44, 671, crossing),
+    )
+
+
+def curving() -> None:
+    cards = (
+        (
+            "Straight host",
+            "Main road stays straight.",
+            "M 24 208 H 334",
+            "M 24 208 H 88 C 152 208 210 188 268 149 L 334 104",
+        ),
+        (
+            "Similar flexure",
+            "Both roads bend to the same side.",
+            "M 24 208 H 88 C 172 208 256 192 334 151",
+            "M 24 208 H 88 C 174 208 250 170 334 104",
+        ),
+        (
+            "Contraflexure",
+            "Host and branch diverge to opposite sides here.",
+            "M 24 208 H 88 C 181 208 255 219 334 266",
+            "M 24 208 H 88 C 163 208 240 178 334 138",
+        ),
+    )
+    body = []
+    for index, (title, desc, host, branch) in enumerate(cards):
+        body.append(
+            group(
+                44 + 377 * index,
+                115,
+                "".join(
+                    (
+                        panel(0, 0, 358, 320),
+                        label(22, 35, title, "heading"),
+                        label(22, 62, desc, "small"),
+                        rail(host, INK, 5),
+                        rail(branch, TEAL, 4),
+                        dot(88, 208),
+                        label(88, 243, "Toe", "small", "middle"),
+                        label(22, 301, "Dark line  main road", "small"),
+                        label(336, 301, "Green line  turnout road", "small", "end"),
+                    )
+                ),
+            )
+        )
+    body.append(label(44, 478, "Choose the host alignment, switch and crossing together.", "label"))
+    body.append(
+        label(
+            44,
+            507,
+            "A crossing type also controls what the diverging road does at and beyond its fine-point station.",
+            "note",
+        )
+    )
+    write(
+        "turnout-curving.svg",
+        1200,
+        536,
+        "Curving the turnout",
+        "Centre-line sketches share a toe and initial direction. Curves are illustrative.",
+        "".join(body),
+    )
+
+
+def crossing_types() -> None:
+    cards = (
+        (
+            "Regular",
+            "Turnout curve ends before the fine-point station.",
+            "M 26 160 H 80 C 138 160 191 147.46 240 134.72",
+            "M 240 134.72 L 518 62.44",
+            "Entry segment",
+        ),
+        (
+            "Generic",
+            "Turnout curve runs to the fine-point station.",
+            "M 26 160 H 80 C 172 160 250 132.12 312 116",
+            "M 312 116 L 518 62.44",
+            "No entry straight",
+        ),
+        (
+            "Curviform",
+            "Turnout curve continues through the station.",
+            "M 26 160 H 80 C 172 160 250 132.12 312 116 C 374 99.88 439 76 518 35",
+            "",
+            "Continues beyond",
+        ),
+        (
+            "Parallel",
+            "Return curve brings the roads alongside each other.",
+            "M 26 160 H 80 C 138 160 191 147.46 240 134.72",
+            "M 240 134.72 L 360 103.52 C 411 90.26 445 82 476 82 H 518",
+            "Return curve after vee",
+        ),
+    )
+    body = []
+    for index, (title, desc, curved, second, note) in enumerate(cards):
+        x, y = 44 + 566 * (index % 2), 116 + 259 * (index // 2)
+        parts = [
+            panel(0, 0, 546, 237),
+            label(24, 34, title, "heading"),
+            label(24, 58, desc, "note"),
+            group(0, 41, rail("M 26 160 H 518", INK, 3.1)),
+            group(0, 41, rail("M 312 40 V 177", COPPER, 1.3, dash="4 5")),
+            group(0, 41, rail(curved, TEAL, 4.5)),
+            label(304, 226, "Fine-point station", "small", "end"),
+            label(521, 225, note, "small", "end"),
+        ]
+        if second:
+            parts.append(group(0, 41, rail(second, "#619581", 4.0)))
+        body.append(group(x, y, "".join(parts)))
+    body.append(
+        label(
+            45,
+            653,
+            "Straight host shown throughout. On a curved host, an entry ‘straight’ can follow the host radius.",
+            "note",
+        )
+    )
+    write(
+        "crossing-types.svg",
+        1200,
+        674,
+        "Four V-crossing forms",
+        "Original route sketches with the fine-point station marked. Angles and relative positions are schematic.",
+        "".join(body),
+    )
+
+
+def configurations() -> None:
+    panels = [
+        (
+            "Ordinary crossover",
+            "One diagonal. Two turnouts of the same hand.",
+            "".join(
+                (
+                    rail("M 28 103 H 518 M 28 171 H 518", INK, 4),
+                    rail("M 104 171 C 210 171 321 103 430 103", TEAL, 4.5),
+                    dot(104, 171),
+                    dot(430, 103),
+                    arrow("M 54 192 H 104"),
+                    arrow("M 480 81 H 430"),
+                    label(115, 197, "Toe A", "small"),
+                    label(417, 86, "Toe B", "small", "end"),
+                )
+            ),
+        ),
+        (
+            "Curved ordinary crossover",
+            "Keep both host roads fixed; verify the diagonal joins.",
+            "".join(
+                (
+                    rail(
+                        "M 28 153 C 191.33 153 354.67 123 518 79 M 28 213 C 191.33 213 354.67 183 518 139",
+                        INK,
+                        4,
+                    ),
+                    rail("M 116.2 210.18 C 215 203.98 330 121.53 429.8 101.35", TEAL, 4.5),
+                    dot(116, 210),
+                    dot(430, 101),
+                )
+            ),
+        ),
+        (
+            "Opposing, spaced pair",
+            "Two diagonals with independent footprints.",
+            "".join(
+                (
+                    rail("M 28 103 H 518 M 28 171 H 518", INK, 4),
+                    rail("M 66 171 C 120 171 180 103 234 103", TEAL, 4.5),
+                    rail("M 313 103 C 367 103 427 171 481 171", COPPER, 4.5),
+                    dot(66, 171),
+                    dot(234, 103),
+                    dot(313, 103, COPPER),
+                    dot(481, 171, COPPER),
+                )
+            ),
+        ),
+        (
+            "Scissors crossover",
+            "Opposing diagonals share a central diamond.",
+            "".join(
+                (
+                    rail("M 28 101 H 518 M 28 172 H 518", INK, 4),
+                    rail("M 70 172 C 151 172 203 155 273 137 S 409 101 475 101", TEAL, 4.5),
+                    rail("M 70 101 C 151 101 203 118 273 137 S 409 172 475 172", COPPER, 4.5),
+                    dot(70, 172),
+                    dot(475, 101),
+                    dot(70, 101, COPPER),
+                    dot(475, 172, COPPER),
+                    '<path d="M 273 123 L 291 137 L 273 151 L 255 137 Z" '
+                    'fill="none" stroke="#20342f" stroke-width="1.5"/>',
+                    rail("M 273 153 L 308 204 H 337", MUTED, 1.25),
+                    label(345, 208, "Diamond", "small"),
+                )
+            ),
+        ),
+    ]
+    cards = []
+    for index, (title, desc, drawing) in enumerate(panels):
+        cards.append(
+            group(
+                44 + 566 * (index % 2),
+                114 + 243 * (index // 2),
+                "".join(
+                    (
+                        panel(0, 0, 546, 223),
+                        label(24, 35, title, "heading"),
+                        label(24, 60, desc, "note"),
+                        drawing,
+                    )
+                ),
+            )
+        )
+    cards.append(
+        label(
+            44,
+            614,
+            "A diamond carries each diagonal through the crossing. It adds no selectable route between them.",
+            "note",
+        )
+    )
+    write(
+        "crossover-configurations.svg",
+        1200,
+        636,
+        "Ways to connect two running lines",
+        "Trace the available train moves first. Pointwork footprints and curves are schematic.",
+        "".join(cards),
+    )
+
+
+if __name__ == "__main__":
+    ASSETS.mkdir(exist_ok=True)
+    anatomy()
+    curving()
+    crossing_types()
+    configurations()
