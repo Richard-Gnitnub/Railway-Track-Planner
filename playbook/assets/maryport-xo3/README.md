@@ -7,7 +7,7 @@ Use these files with the [worked example](../../maryport-xo3-worked-example.md).
 | [Frozen R13 DXF](frozen-r13.dxf) | Import as background shapes in model millimetres. The file includes accepted Workington centreline samples, fixed board seam and fascia, toe markers and nominal cut markers. It uses simple ASCII LINE entities. The floating check line from (720, 460) to (820, 460) measures 100 mm. The cross markers and check line are drawing guides. |
 | [Nominal comparison diagram](vee-comparison.svg) | Locate the study on R13 and compare the two local continuation residuals at the frozen yard cut. |
 | [Numerical evidence](measurements.json) | Read raw nominal coordinates, directed headings, curvature and residuals. Eastbound signs are used throughout the file. |
-| [Native Templot trial record](templot-trials.json) | Compare the regular and curviform readouts from the same detached B-7 trial and see its build and settings. |
+| [Native Templot trial record](templot-trials.json) | Compare the regular and curviform readouts from the same B-7 seed and verify its placement and settings. |
 
 The DXF is a cropped reference at the original room coordinates. Import at 100% with zero shifts. No background track segment is translated, scaled or refitted. Templot5 5.62.a imported all 5,010 LINE entities. Its first shape readback ran from (1092.000, 235.000) to (1091.650, 235.000), matching the DXF coordinates. The toe and cut marks identify distinct datums. The file contains no construction rail template.
 
