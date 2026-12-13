@@ -7,15 +7,17 @@ Matplotlib dependencies are used only for this source review.
 from __future__ import annotations
 
 import argparse
-from math import atan2, pi, remainder
+from math import atan2, copysign, cos, floor, pi, remainder, sin
 from pathlib import Path
 
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import nearest_points, unary_union
 
 from railway_track_planner.maryport import import_r13
+from railway_track_planner.maryport_operations import MaryportOperations, Turnout, load_operations
 from railway_track_planner.maryport_xo3 import ARCHIVE_NAME, read_release
-from railway_track_planner.storage import layout_hash, recover, write_json
+from railway_track_planner.model import TrackRoute
+from railway_track_planner.storage import layout_hash, write_json
 from railway_track_planner.validation import validate
 
 MARYPORT = Path(__file__).resolve().parents[1] / "layouts" / "maryport"
@@ -28,6 +30,15 @@ JUNCTIONS = (
     ("UP.route/XO2.route", "inner", "xo2", (("XO2 Up", "xo_inner_2", -1),)),
     ("UP.route/XO3.route", "inner", "xo3", (("XO3 Up", "main_toe", 0),)),
 )
+TURNOUT_LABELS = {
+    "DOWN": "Down main",
+    "UP": "Up main",
+    "PLATFORM-LINE": "platform line",
+    "GOODS-SIDING": "goods siding",
+    "XO1": "XO1 crossover",
+    "XO2": "XO2 crossover",
+    "XO3": "XO3 crossover",
+}
 
 
 def _xy(point: Point) -> list[float]:
@@ -257,12 +268,118 @@ def draw_junctions(data: dict, findings: list[dict], output: Path, source_hash: 
             _callout(ax, "SEAM-03", (1335, 378), (1225, 453))
             ax.set_xlabel("Room X (mm)")
     figure.suptitle(
-        "Maryport R13  |  Seven junction findings, eight turnout toes",
+        "Maryport R13  |  Eight mapped turnout toes",
         color=INK,
         fontweight="bold",
         fontsize=18,
     )
     _save(figure, output, "junction-review", source_hash)
+    plt.close(figure)
+
+
+def _turnout_directions(
+    turnout: Turnout, host_route: TrackRoute, branch_route: TrackRoute
+) -> tuple[float, float]:
+    host = host_route.curves[0]
+
+    def host_at(offset: float):
+        station = turnout.station_mm + offset
+        if host.start.point == host.end.point:
+            station %= host.length
+        return host.pose_at(min(host.length, max(0.0, station))).point
+
+    start = host_at(-3.0)
+    end = host_at(3.0)
+    direction = 1 if turnout.common_side == "before" else -1
+    nx = direction * (end.x - start.x)
+    ny = direction * (end.y - start.y)
+    normal = atan2(ny, nx)
+
+    branch = branch_route.curves[0]
+    distance = min(170.0, branch.length / 4)
+    station = distance if turnout.branch_port == branch_route.entry else branch.length - distance
+    tip = branch.pose_at(station).point
+    point = turnout.contact.point
+    bx, by = tip.x - point.x, tip.y - point.y
+    side = nx * by - ny * bx
+    if side == 0:
+        raise ValueError(f"Cannot distinguish schematic branch side for {turnout.id}")
+    # Spread the legs while keeping the branch in its source compass quadrant.
+    natural = normal + remainder(atan2(by, bx) - normal, 2 * pi)
+    quadrant = floor(natural / (pi / 2)) * (pi / 2)
+    exaggerated = normal + copysign(pi / 4.7, side)
+    return normal, min(quadrant + 11 * pi / 24, max(quadrant + pi / 24, exaggerated))
+
+
+def draw_turnouts(model: MaryportOperations, output: Path) -> None:
+    import matplotlib.pyplot as plt
+
+    routes = {
+        route.id: (element.id, route)
+        for element in model.layout.elements
+        for route in element.routes
+    }
+    by_port = {port: route for _, route in routes.values() for port in (route.entry, route.exit)}
+    figure, axes = plt.subplots(2, 4, figsize=(11.3, 5.9), facecolor=PALE)
+    figure.subplots_adjust(left=0.04, right=0.96, top=0.80, bottom=0.22, wspace=0.18, hspace=0.43)
+    for ax, turnout in zip(axes.flat, model.turnouts, strict=True):
+        host_id, host = routes[turnout.host]
+        branch_route = by_port[turnout.branch_port]
+        branch_id, _ = routes[branch_route.id]
+        normal, branch = _turnout_directions(turnout, host, branch_route)
+        ax.set(xlim=(-1.42, 1.42), ylim=(-1.19, 1.19), aspect="equal")
+        ax.axis("off")
+        ax.set_title(turnout.id, fontsize=11.5, fontweight="bold", color=INK, pad=17)
+        ax.text(
+            0.5,
+            1.035,
+            f"{TURNOUT_LABELS[host_id]} / {TURNOUT_LABELS[branch_id]}",
+            transform=ax.transAxes,
+            ha="center",
+            color=TRACK,
+            fontsize=8,
+        )
+        for angle, label, colour in (
+            (normal + pi, "C", INK),
+            (normal, "N", INK),
+            (branch, "B", TEAL),
+        ):
+            x, y = cos(angle), sin(angle)
+            _line(ax, [(0, 0), (x * 0.77, y * 0.77)], colour, 2.3, solid_capstyle="round")
+            ax.text(x, y, label, ha="center", va="center", color=colour, fontsize=10, weight="bold")
+        ax.scatter(0, 0, s=20, color=INK, zorder=4)
+    figure.suptitle(
+        "Maryport R13  |  Eight turnout connections",
+        color=INK,
+        fontweight="bold",
+        fontsize=18,
+        y=0.972,
+    )
+    figure.text(
+        0.5,
+        0.885,
+        "C common    N normal    B branch       ·       North up, schematic angles",
+        color=TRACK,
+        fontsize=10,
+        ha="center",
+    )
+    figure.text(
+        0.04,
+        0.124,
+        "Each turnout connects common to normal or common to branch.",
+        color=INK,
+        fontsize=10,
+        fontweight="bold",
+    )
+    figure.text(
+        0.04,
+        0.069,
+        "At XO3-YARD, common leads into the goods siding. The headshunt (N) and crossover "
+        "(B) require separate moves via the common leg.",
+        color=TRACK,
+        fontsize=9,
+    )
+    _save(figure, output, "turnout-topology", model.source_sha256)
     plt.close(figure)
 
 
@@ -284,30 +401,46 @@ def draw_door(data: dict, result: dict, output: Path, source_hash: str) -> None:
             linewidth=1.1,
             zorder=3,
         )
-        _line(ax, lift_out["door_swing"], ENVELOPE, 0.8, zorder=4)
+        _line(
+            ax,
+            lift_out["door_swing"],
+            ENVELOPE,
+            0.8,
+            linestyle="--" if installed else "-",
+            zorder=4,
+        )
         if installed:
             _fill(
                 ax, lift_out["deck"], "#8dbcb2", alpha=0.63, edgecolor=TEAL, linewidth=1.0, zorder=2
             )
+            _line(ax, lift_out["door_swing"][:2], INK, 2.5, zorder=5)
         for host, direction in (("inner", "up"), ("outer", "down")):
+            insert = LineString(lift_out[f"{direction}_insert"])
             for section in data["fixed_tracks"][host]:
                 _line(ax, section, INK, 1.5, zorder=5)
             if installed:
-                insert = LineString(lift_out[f"{direction}_insert"])
                 _line(ax, insert.coords, TEAL, 1.7, zorder=5)
                 for section in _parts(insert.intersection(sweep)):
                     _line(ax, section.coords, CONFLICT, 2.6, zorder=6)
-        _callout(ax, "Modelled door sweep", (1990, 3080), (1720, 3320))
+            else:
+                ends = insert.coords[0], insert.coords[-1]
+                ax.scatter(*zip(*ends), marker="x", s=29, c=CONFLICT, linewidths=1.4, zorder=8)
+        if installed:
+            _callout(ax, "Closed position", (2280, 3340), (2445, 3320))
+            _callout(ax, "Attempted opening · deck clash", (1825, 3173), (1690, 3300))
+        else:
+            _callout(ax, "Door sweep clears", (1960, 3050), (1730, 3315))
+            _callout(ax, "Both rail gaps", (1600, 3130), (1640, 3225))
         ax.set(xlabel="Room X (mm)", ylabel="Room Y (mm)")
     axes[0].set_title(
-        "Deck installed  |  Door clashes with both tracks",
+        "Deck fitted · both spans available with door closed",
         loc="left",
         color=INK,
         fontweight="bold",
         fontsize=10.5,
     )
     axes[1].set_title(
-        "Deck removed  |  Fixed track clears the sweep",
+        "Deck removed · both spans blocked",
         loc="left",
         color=INK,
         fontweight="bold",
@@ -318,7 +451,7 @@ def draw_door(data: dict, result: dict, output: Path, source_hash: str) -> None:
         point = insert.intersection(sweep).interpolate(0.51, normalized=True)
         length = result["tracks"][1 - index]["installed_overlap_mm"]
         _callout(
-            axes[0], f"{direction.title()}  {length:.2f} mm in sweep", (point.x, point.y), position
+            axes[0], f"{direction.title()} clash · {length:.2f} mm", (point.x, point.y), position
         )
     gap = result["sweep_to_fixed_board_closest_points_mm"]
     _line(axes[1], gap, TEAL, 2.0, zorder=7)
@@ -330,7 +463,7 @@ def draw_door(data: dict, result: dict, output: Path, source_hash: str) -> None:
         (1780, 2548),
     )
     figure.suptitle(
-        "Maryport R13  |  North-east door in two lift-out states",
+        "Maryport R13  |  Lift-out states and door sweep",
         color=INK,
         fontweight="bold",
         fontsize=18,
@@ -343,8 +476,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    accepted = recover(MARYPORT / "state.json")
-    source_hash = layout_hash(accepted)
+    model = load_operations(MARYPORT / "state.json")
+    accepted = model.layout
+    source_hash = model.source_sha256
     archive = MARYPORT / "historical-xo3" / ARCHIVE_NAME
     release = read_release(archive)
     if accepted.revision != "R13" or source_hash != layout_hash(import_r13(archive)):
@@ -384,6 +518,7 @@ def main() -> None:
         },
     )
     draw_junctions(data, junctions, args.output, source_hash)
+    draw_turnouts(model, args.output)
     draw_door(data, door, args.output, source_hash)
 
 

@@ -29,6 +29,19 @@ class Finding:
         }
 
 
+@dataclass(frozen=True)
+class JunctionContact:
+    """A local, intended contact between two named centreline routes."""
+
+    first: str
+    second: str
+    point: Point
+    radius_mm: float
+
+    def includes(self, point: Point) -> bool:
+        return self.point.distance_to(point) <= self.radius_mm
+
+
 def curvature_reverses(
     curves: tuple[tuple[Curve, bool], ...],
     tolerance: float,
@@ -127,20 +140,42 @@ def _nearby(
                 yield a, b, c, d
 
 
-def _intersection(first: tuple, second: tuple, shared: tuple[Point, ...], tol: float) -> bool:
+def _intersection(
+    first: tuple,
+    second: tuple,
+    shared: tuple[Point, ...],
+    tol: float,
+    contacts: tuple[JunctionContact, ...] = (),
+) -> bool:
     for a, b, c, d in _nearby(first, second, tol):
         if _proper_crossing(a, b, c, d):
-            return True
+            if not contacts:
+                return True
+            side_a, side_b = _cross(c, d, a), _cross(c, d, b)
+            ratio = side_a / (side_a - side_b)
+            crossing = Point(a.x + ratio * (b.x - a.x), a.y + ratio * (b.y - a.y))
+            if not any(contact.includes(crossing) for contact in contacts):
+                return True
         for point, left, right in ((a, c, d), (b, c, d), (c, a, b), (d, a, b)):
-            if _point_to_segment(point, left, right) <= tol and all(
-                point.distance_to(port) > tol for port in shared
+            if (
+                _point_to_segment(point, left, right) <= tol
+                and all(point.distance_to(port) > tol for port in shared)
+                and not any(contact.includes(point) for contact in contacts)
             ):
                 return True
     return False
 
 
-def validate(layout: Layout) -> tuple[Finding, ...]:
-    """Return diagnostics without changing the layout."""
+def validate(
+    layout: Layout,
+    *,
+    junction_contacts: tuple[JunctionContact, ...] = (),
+) -> tuple[Finding, ...]:
+    """Return diagnostics, with optional local contacts for declared junctions."""
+    contacts_by_pair = defaultdict(list)
+    for junction in junction_contacts:
+        pair = tuple(sorted((junction.first, junction.second)))
+        contacts_by_pair[pair].append(junction)
     findings = []
     rules = layout.rules
     routes = {}
@@ -219,7 +254,13 @@ def validate(layout: Layout) -> tuple[Finding, ...]:
             for b in (second.entry, second.exit)
             if (a, b) in joined and a in ports
         )
-        if _intersection(segments[first_id], segments[second_id], shared, rules.endpoint_mm):
+        if _intersection(
+            segments[first_id],
+            segments[second_id],
+            shared,
+            rules.endpoint_mm,
+            tuple(contacts_by_pair.get((first_id, second_id), ())),
+        ):
             findings.append(
                 Finding("GEO-006", f"{first_id}/{second_id}", "unintended intersection")
             )

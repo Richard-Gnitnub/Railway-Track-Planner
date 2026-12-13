@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from collections.abc import Iterable
 from dataclasses import dataclass
 from heapq import heappop, heappush
 from itertools import pairwise
@@ -37,32 +38,57 @@ class RoutePath:
         return {"steps": [step.as_dict() for step in self.steps], "distance_mm": self.distance_mm}
 
 
+@dataclass(frozen=True)
+class Traversal:
+    """A bidirectional route or section between two distinct ports."""
+
+    id: str
+    entry: str
+    exit: str
+    length: float
+
+
 def find_path(layout: Layout, from_port: str, to_port: str) -> RoutePath | None:
     """Find the shortest route from a starting entry port to a final exit port."""
     ports = {port.id for element in layout.elements for port in element.ports}
+    traversals = []
+    for element in sorted(layout.elements, key=lambda item: item.id):
+        local = {port.id for port in element.ports}
+        traversals.extend(
+            Traversal(route.id, route.entry, route.exit, route.length)
+            for route in element.routes
+            if route.entry in local and route.exit in local
+        )
+    return find_traversal_path(traversals, layout.connections, ports, from_port, to_port)
+
+
+def find_traversal_path(
+    traversals: Iterable[Traversal],
+    connections: Iterable[Connection],
+    ports: set[str],
+    from_port: str,
+    to_port: str,
+) -> RoutePath | None:
+    """Run the route search over explicitly available traversals and connections."""
     unknown = {from_port, to_port} - ports
     if unknown:
         raise ValueError(f"unknown port: {', '.join(sorted(unknown))}")
     if from_port == to_port:
         return RoutePath((), 0.0)
 
-    # A physical connection joins an exited port to the next route's entry
-    # port. Two routes do not connect by sharing a port on one turnout.
+    # A connection joins an exited port to the next traversal's entry port.
+    # Consecutive connections cannot form an undocumented turnout movement.
     type State = tuple[str, bool]
     type Edge = tuple[State, float, Step | None]
     adjacency: dict[State, list[Edge]] = defaultdict(list)
-    for element in sorted(layout.elements, key=lambda item: item.id):
-        local = {port.id for port in element.ports}
-        for route in sorted(element.routes, key=lambda item: item.id):
-            if route.entry not in local or route.exit not in local:
-                continue
-            adjacency[route.entry, False].append(
-                ((route.exit, True), route.length, Step(route.id, True))
-            )
-            adjacency[route.exit, False].append(
-                ((route.entry, True), route.length, Step(route.id, False))
-            )
-    for a, b in sorted((connection.a, connection.b) for connection in layout.connections):
+    for route in sorted(traversals, key=lambda item: item.id):
+        adjacency[route.entry, False].append(
+            ((route.exit, True), route.length, Step(route.id, True))
+        )
+        adjacency[route.exit, False].append(
+            ((route.entry, True), route.length, Step(route.id, False))
+        )
+    for a, b in sorted((connection.a, connection.b) for connection in connections):
         if a in ports and b in ports:
             adjacency[a, True].append(((b, False), 0.0, None))
             adjacency[b, True].append(((a, False), 0.0, None))

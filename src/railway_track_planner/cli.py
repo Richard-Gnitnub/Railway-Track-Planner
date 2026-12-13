@@ -8,6 +8,8 @@ from tempfile import TemporaryDirectory
 from . import demo, export
 from .editing import FilletRequest, compare, propose
 from .instructions import translate
+from .lift_out import FITTED, STATES
+from .maryport_operations import load_operations, state_report
 from .model import Layout
 from .operations import assess, conflicts, find_path
 from .profiles import STANDARD_PROFILES
@@ -59,6 +61,12 @@ def _parser() -> ArgumentParser:
     translation.add_argument("--max-radius", type=float, required=True)
     translation.add_argument("--step", type=float, required=True)
     translation.add_argument("--output", type=Path)
+    maryport = commands.add_parser("maryport")
+    maryport.add_argument("state", type=Path)
+    maryport.add_argument("--lift-out", choices=STATES, default=FITTED)
+    maryport.add_argument("--door", choices=("closed", "open"), default="closed")
+    maryport.add_argument("--from-port")
+    maryport.add_argument("--to-port")
     recovery = commands.add_parser("recover")
     recovery.add_argument("state", type=Path)
     return parser
@@ -157,6 +165,21 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 _print(asdict(request))
             return 0
+        if args.command == "maryport":
+            if (args.from_port is None) != (args.to_port is None):
+                parser.error("maryport path requires both --from-port and --to-port")
+            model = load_operations(args.state)
+            report = state_report(model, args.lift_out, door_open=args.door == "open")
+            path_requested = args.from_port is not None
+            if path_requested:
+                path = (
+                    model.find_path(args.lift_out, args.from_port, args.to_port)
+                    if report["operable"]
+                    else None
+                )
+                report["path"] = path.as_dict() if path is not None else None
+            _print(report)
+            return int(not report["operable"] or (path_requested and report["path"] is None))
         if args.command == "recover":
             baseline = recover(args.state)
             _print(

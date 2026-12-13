@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "layout_sha256": "8e3cad0d317b4cbb1bae9f123be0cea06c26ff3f27d83420d024dca546027f6f",
+  "turnouts": [
+    {
+      "id": "T1",
+      "host": "DOWN.route",
+      "datum": "keypoints.t1",
+      "common_side": "before",
+      "branch_port": "PLATFORM-LINE.start",
+      "contact_radius_mm": 1.0
+    },
+    {
+      "id": "T2",
+      "host": "DOWN.route",
+      "datum": "keypoints.t2",
+      "common_side": "after",
+      "branch_port": "PLATFORM-LINE.end",
+      "contact_radius_mm": 1.0
+    },
+    {
+      "id": "XO1-DOWN",
+      "host": "DOWN.route",
+      "datum": "keypoints.xo_outer_1",
+      "common_side": "after",
+      "branch_port": "XO1.start",
+      "contact_radius_mm": 1.0
+    },
+    {
+      "id": "XO1-UP",
+      "host": "UP.route",
+      "datum": "keypoints.xo_inner_1",
+      "common_side": "before",
+      "branch_port": "XO1.end",
+      "contact_radius_mm": 1.0
+    },
+    {
+      "id": "XO2-DOWN",
+      "host": "DOWN.route",
+      "datum": "keypoints.xo_outer_2",
+      "common_side": "before",
+      "branch_port": "XO2.start",
+      "contact_radius_mm": 1.0
+    },
+    {
+      "id": "XO2-UP",
+      "host": "UP.route",
+      "datum": "keypoints.xo_inner_2",
+      "common_side": "after",
+      "branch_port": "XO2.end",
+      "contact_radius_mm": 1.0
+    },
+    {
+      "id": "XO3-UP",
+      "host": "UP.route",
+      "datum": "main_toe",
+      "common_side": "before",
+      "branch_port": "XO3.start",
+      "contact_radius_mm": 6.0
+    },
+    {
+      "id": "XO3-YARD",
+      "host": "GOODS-SIDING.route",
+      "datum": "yard_toe",
+      "common_side": "after",
+      "branch_port": "XO3.end",
+      "contact_radius_mm": 7.5
+    }
+  ]
+}

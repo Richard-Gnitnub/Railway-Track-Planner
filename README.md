@@ -8,24 +8,35 @@ Railway Track Planner keeps a model railway’s accepted geometry in version-con
 | --- | --- | --- |
 | Local editing and regression | Verified | The synthetic edit reproduces from the accepted hash and preserves fixed geometry. [Before/after evidence](docs/evidence/demo/README.md) |
 | Maryport R13 | Accepted nominal alignment | The source hash resolves to R13. The historical XO3 replay reproduced the geometry and report byte-for-byte. [Accepted state](layouts/maryport/state.json) · [Replay](layouts/maryport/historical-xo3/README.md) |
-| Maryport junctions and door | Nine findings reviewed | Seven modelling artefacts at turnout toes, two real clashes with the lift-out fitted. Explicit turnout ports, lift-out state and native XO3 checks remain open. [Review](docs/evidence/maryport-r13/README.md) |
+| Maryport turnout and lift-out operation | Modelled on R13 | Eight turnout toes connect explicit routes. Both main lines cross the fitted insert with the door closed. Removing the insert blocks both spans and clears the nominal door sweep. [Review](docs/evidence/maryport-r13/README.md) |
 | Barrow R17 | Native source verified | Approved FreeCAD source and independent constraints retained. Planner port mapping remains open. [Barrow source](layouts/barrow/README.md) |
 | Playbooks and skills | Available | Five planning playbooks and eight project skills. [Playbooks](docs/playbooks/README.md) · [Maryport skills review](docs/skills-review.md) |
 
-## Maryport R13 in pictures
+## Maryport R13 nominal operation
 
 ![Full Maryport R13 track plan and close-ups marking eight intentional turnout toes](docs/evidence/maryport-r13/junction-review.png)
 
-The seven junction flags identify intended connections between sampled centrelines. The yard side of XO3 has a near-contact within validator tolerance. [All seven findings](docs/evidence/maryport-r13/README.md#junctions)
+The eight turnout toes define common, normal and branch legs. The permitted leg pairs are common–normal and common–branch. At XO3-YARD, the common leg leads into the goods siding. Moves between the headshunt and crossover require separate traversals via that leg. The seven historical junction flags map to these toes. [Turnout evidence](docs/evidence/maryport-r13/README.md#junctions)
 
-![Matched-scale door-sweep plans with the deck fitted and removed](docs/evidence/maryport-r13/door-sweep-review.png)
+![Eight turnout symbols oriented by the source, with their common, normal and branch legs labelled](docs/evidence/maryport-r13/turnout-topology.png)
 
-| North-east doorway | Up track | Down track |
-| --- | ---: | ---: |
-| Door sweep over fitted insert | 709.843 mm | 741.137 mm |
-| Door sweep over fixed track with insert removed | 0 mm | 0 mm |
+![Matched-scale lift-out plans showing both fitted rail spans and their door-sweep clashes, then both disconnected spans with the deck removed](docs/evidence/maryport-r13/door-sweep-review.png)
 
-Lift the deck clear of its pins and stow it before opening the door. The modelled fixed-board clearance is 55.820 mm in plan. Native structural CAD gives 31.950 mm to the west bearing. [Door review and model limits](docs/evidence/maryport-r13/README.md#north-east-door)
+| Lift-out state | Routes over the doorway | Door |
+| --- | --- | --- |
+| Deck fitted | Up and Down spans available with the door closed | An attempted opening clashes with the deck, 709.843 mm of Up track and 741.137 mm of Down track. |
+| Deck removed | Up and Down spans blocked | The nominal sweep clears both fixed tracks. |
+
+Lift the deck clear of its locating pins and stow it before opening the door. The modelled fixed-board clearance is 55.820 mm in plan. Native structural CAD gives 31.950 mm to the west bearing. [Door review and model limits](docs/evidence/maryport-r13/README.md#north-east-door)
+
+Query the two operating states after setup.
+
+```bash
+.venv/bin/railway-plan maryport layouts/maryport/state.json --lift-out fitted --door closed
+.venv/bin/railway-plan maryport layouts/maryport/state.json --lift-out removed --door open
+```
+
+Use `--lift-out fitted --door open` to report the attempted-opening clashes. To query an individual insert span, add `--from-port NE-UP.east.deck --to-port NE-UP.west.deck` or use the corresponding `NE-DOWN` ports. [Maryport operating model](layouts/maryport/operations.md)
 
 ## Run locally
 

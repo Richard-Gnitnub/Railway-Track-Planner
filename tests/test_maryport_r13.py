@@ -73,7 +73,7 @@ def test_maryport_r13_review_matches_accepted_hash_and_all_reported_findings():
         entry["installed_overlap_mm"] > 0 and entry["removed_overlap_mm"] == 0
         for entry in evidence["door"]["tracks"]
     )
-    for name in ("junction-review.png", "door-sweep-review.png"):
+    for name in ("junction-review.png", "door-sweep-review.png", "turnout-topology.png"):
         with Image.open(REVIEW / name) as image:
             assert image.info["SourceSHA256"] == source_hash
             assert image.info["Revision"] == "Maryport R13"

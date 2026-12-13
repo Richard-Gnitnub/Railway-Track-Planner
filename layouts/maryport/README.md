@@ -10,7 +10,7 @@ On 13 December 2026 the owner designated the closer XO3 alignment in the supplie
   layouts/maryport/historical-xo3/Maryport_R12_XO3_Site_Update.zip --r13 --layout
 ```
 
-The R13 projection retains the sampled centreline, room and fixed interfaces. The archive is authoritative for the full source, including the XO3 cubic coefficients. R13 accepts nominal alignment. Explicit XO3 operational ports, detailed switch and crossing geometry, swept stock clearance and the track joint at the retained seam remain open. The general validator reports seven junction intersections, two static door-sweep conflicts and nine sampled-curvature advisories. Eight of the nine mandatory findings also appear in the R12 projection. The new finding marks the moved XO3 yard junction. [R13 validation findings](validation-r13.json) · [Junction and door-sweep review](../../docs/evidence/maryport-r13/README.md)
+The R13 projection retains the sampled centreline, room and fixed interfaces. The archive is authoritative for the full source, including the XO3 cubic coefficients. R13 accepts nominal alignment. The hash-pinned operating model describes eight nominal turnout connections and the two lift-out states. Detailed XO3 switch and crossing geometry, swept stock clearance and the track joint at the retained seam remain open. [Operating model](operations.md) The general validator reports seven junction intersections, two static door-sweep conflicts and nine sampled-curvature advisories. Eight of the nine mandatory findings also appear in the R12 projection. The new finding marks the moved XO3 yard junction. [R13 validation findings](validation-r13.json) · [Junction and door-sweep review](../../docs/evidence/maryport-r13/README.md)
 
 ## Historical R12 source
 
@@ -29,7 +29,7 @@ Run these commands from the planner repository root.
 .venv/bin/python -m railway_track_planner.maryport layouts/maryport/source --layout > /tmp/maryport-r12.json
 ```
 
-The first command verifies both source hashes, measures the source geometry and checks the historical XO3 for reverse curvature. The second maps source vertices to a fixed planning model for drawing and semantic comparison. Its endpoint tangent is the adjacent source chord. The projection connects the two closed main lines individually and the direct yard and headshunt joins. It excludes the legacy crossovers and station turnout junctions from the route graph until explicit port and facing data can be verified. The raw file preserves all detailed records. The planner's default 0.01 mm endpoint, 0.002 rad heading and 0.00001 mm⁻¹ curvature diagnostic tolerances apply to this import only. The source samples cannot certify continuous curvature or detailed pointwork.
+The first command verifies both source hashes, measures the source geometry and checks the historical XO3 for reverse curvature. The second maps source vertices to a fixed planning model for drawing and semantic comparison. Its endpoint tangent is the adjacent source chord. The raw R12 projection connects the two closed main lines individually and the direct yard and headshunt joins. The separate R13 operating model supplies the intended turnout routes and removable track sections. The raw file preserves all detailed records. The planner's default 0.01 mm endpoint, 0.002 rad heading and 0.00001 mm⁻¹ curvature diagnostic tolerances apply to this import only. The source samples cannot certify continuous curvature or detailed pointwork.
 
 ## Historical XO3 replay
 

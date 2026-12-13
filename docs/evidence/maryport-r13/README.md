@@ -1,10 +1,10 @@
 # Maryport R13 junction and door-sweep review
 
-**Seven junction findings are modelling artefacts. Two door findings are real clashes if the door is opened with the deck fitted.** The removable deck is the intended means of clearing the doorway. This review uses the accepted nominal R13 geometry and the exact owner-designated archive member. The original validation remains available as a record of what the generic checker reports. [Accepted state](../../../layouts/maryport/state.json) · [Original findings](../../../layouts/maryport/validation-r13.json) · [Measured results](measurements.json)
+**Seven historical junction findings map to eight explicit turnout toes. An attempted door opening clashes with both tracks and the fitted deck.** The nominal operating model checks both lift-out spans against the accepted R13 geometry. The original validation records what the generic checker reports from sampled centrelines. [Accepted state](../../../layouts/maryport/state.json) · [Operating model](../../../layouts/maryport/operations.md) · [Original findings](../../../layouts/maryport/validation-r13.json) · [Measured results](measurements.json)
 
 ## Junctions
 
-The R13 projection represents each main route and branch as a separate sampled centreline. It lacks explicit turnout topology at these toes. The generic validator interprets that contact, or proximity within 0.01 mm, as an unintended intersection. Tracing every contact back to the source maps all seven route pairs to eight intentional toes. There is no separate sampled crossing away from those toes.
+The accepted R13 projection represents each main route and branch as a separate sampled centreline. The generic validator interprets contact or proximity within 0.01 mm as an unintended intersection. Tracing every contact back to the source maps all seven route pairs to eight intentional toes. The operating model supplies the corresponding common, normal and branch legs at the accepted source positions. [Topology record](../../../layouts/maryport/operations-r13.json)
 
 | Validator pair | Source junction | Measured evidence and disposition |
 | --- | --- | --- |
@@ -16,9 +16,13 @@ The R13 projection represents each main route and branch as a separate sampled c
 | Up / XO2 | XO2 Up at (1092.197, 3105.000) | Exact sampled contact at the expected inner toe. |
 | Up / XO3 | XO3 Up at (1436.000, 235.000) | Exact sampled contact at the expected nominal main-side toe. |
 
-The legacy T1, T2, XO1 and XO2 records carry native rail paths and timber outlines. Their sampled chord angles can disagree at the overlaps. Future port mapping should use the source turnout legs and verified mates. The XO3 archive supplies a nominal alignment. Its centreline crosses SEAM-03 at (1335.000, 239.273), inside the nominal main-side turnout footprint. Native switch and crossing geometry, timbering, the rail joint, stock clearance and the movement toward the headshunt still need separate checks. The near-contact distances are measurements of this source. The 0.01 mm tolerance remains unchanged. [Point coordinates and angles](measurements.json) · [XO3 replay](../../../layouts/maryport/historical-xo3/verification.json)
+The legacy T1, T2, XO1 and XO2 records carry native rail paths and timber outlines. Their sampled chord angles can disagree at the overlaps. The XO3 archive supplies a nominal alignment. Its centreline crosses SEAM-03 at (1335.000, 239.273), inside the nominal main-side turnout footprint. Native switch and crossing geometry, timbering, the rail joint and stock clearance still need separate checks. [Point coordinates and angles](measurements.json) · [XO3 replay](../../../layouts/maryport/historical-xo3/verification.json)
 
 ![Accepted R13 plan with detailed views marking eight turnout toes](junction-review.png)
+
+![Eight north-up turnout schematics with common, normal and branch legs](turnout-topology.png)
+
+The common leg pairs with the normal leg or branch. At XO3-YARD, the common leg leads into the goods siding. The headshunt and crossover occupy the other two legs, so a movement between them requires separate traversals via the common leg. [Modelled turnout directions](../../../layouts/maryport/operations.md)
 
 ## North-east door
 
@@ -31,9 +35,9 @@ Both clashes occur entirely on the insert. The sweep overlaps the fitted deck it
 
 The plan gap to the fixed board footprint is **55.820 mm**. A fresh FreeCAD 1.1.4 readback of the archived R12 structural assembly, with the hardware included, gives **31.950 mm** to the fixed west bearing. The local CAD file was `maryport-r12-baseboards/Maryport_R12_Baseboards.FCStd`. The same bearing result appears in the original structural verification and the B11 trial report. These are clearances against the modelled door envelope. Actual hinge, trim and furniture, fitted lift-out handling, and physical interlocking remain unverified. [Native CAD readback and source hash](native-door-clearance.json) · [Original plan verification](../../../layouts/maryport/source/Maryport_R12_Verification.json)
 
-The source operating sequence is to keep the door closed with the deck fitted, then lift the deck vertically clear of its locating pins and stow it before opening the door. Both routes across the insert become unavailable when it is removed. A state-aware planner should check those conditions explicitly. This review leaves the accepted geometry and validation rules fixed.
+With the deck fitted and the door closed, the operating model enables both track spans. An attempted door opening reports clashes with both insert tracks and the deck. Lift the deck vertically clear of its locating pins and stow it before opening the door. With the deck removed, the model blocks both spans and clears the nominal door swing. [State queries](../../../layouts/maryport/operations.md)
 
-![North-east door sweep with the deck fitted and removed, using the same coordinates and scale](door-sweep-review.png)
+![Door closed with both rail spans fitted and the attempted sweep marked, beside the clear nominal sweep with both rail spans disconnected](door-sweep-review.png)
 
 ## Reproduce the plan measurements and images
 

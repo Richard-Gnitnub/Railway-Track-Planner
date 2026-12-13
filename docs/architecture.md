@@ -29,3 +29,9 @@ A proposal produces a new revision, report and drawings in a separate directory.
 Track Planner owns nominal centreline geometry and the operation graph. A future TrackTemplate exchange should carry origin, coordinate conventions, layout and revision IDs, scale and gauge, ports, route directions and explicit pointwork design parameters. TrackTemplate owns verified native detailed geometry. A future TrackTemplate readback must check ports, handedness, routes and source hashes before displaying an overlay. FreeCAD and baseboard adapters belong outside the core. Baseboard projects own structural design and manufacture. The operation graph can supply a separate automation system with route IDs and resource conflicts.
 
 This cycle uses explicit user or agent-authored operational paths. Alternative route enumeration, movement scheduling, signalling, native turnout construction, swept rolling-stock envelopes, detailed seam engineering, and verified DXF or CAD exchange remain staged later.
+
+## Operations over an accepted layout
+
+The Maryport R13 operating record binds to the canonical geometry hash. Turnout mates and lift-out cuts divide accepted routes by chainage for route search. Each turnout allows common–normal and common–branch movements. The two diverging legs cannot connect by chaining two links. The accepted curve records and source coordinates stay fixed.
+
+A fitted lift-out supplies both insert traversals. Removing it leaves the fixed approaches and excludes both spans from the operational graph. The door checker uses the installed or retained source footprints as appropriate. The operational validator recognises only the bounded, named turnout contacts. Raw geometry validation continues to describe the unspecialised snapshot.
