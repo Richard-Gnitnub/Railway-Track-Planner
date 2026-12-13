@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import pytest
+from PIL import Image
 
 from railway_track_planner.maryport import import_r12, import_r13
 from railway_track_planner.maryport_xo3 import read_release
@@ -8,6 +9,7 @@ from railway_track_planner.storage import layout_hash, read_json, recover, write
 
 MARYPORT = Path(__file__).resolve().parents[1] / "layouts" / "maryport"
 ARCHIVE = MARYPORT / "historical-xo3" / "Maryport_R12_XO3_Site_Update.zip"
+REVIEW = MARYPORT.parents[1] / "docs" / "evidence" / "maryport-r13"
 
 
 def test_maryport_r13_recovers_owner_selected_projection():
@@ -52,3 +54,27 @@ def test_maryport_r13_rejects_historical_projection_as_accepted(tmp_path):
     write_json(tmp_path / state["accepted"], import_r12(MARYPORT / "source").as_dict())
     with pytest.raises(ValueError, match="accepted data and recorded acceptance disagree"):
         recover(tmp_path / "state.json")
+
+
+def test_maryport_r13_review_matches_accepted_hash_and_all_reported_findings():
+    evidence = read_json(REVIEW / "measurements.json")
+    findings = read_json(MARYPORT / "validation-r13.json")["findings"]
+    source_hash = layout_hash(recover(MARYPORT / "state.json"))
+
+    assert evidence["layout_sha256"] == source_hash
+    assert {entry["reported_pair"] for entry in evidence["junctions"]} == {
+        entry["subject"] for entry in findings if entry["rule"] == "GEO-006"
+    }
+    assert sum(len(entry["toes"]) for entry in evidence["junctions"]) == 8
+    assert {f"{entry['track'].upper()}.route" for entry in evidence["door"]["tracks"]} == {
+        entry["subject"] for entry in findings if entry["rule"] == "CLR-002"
+    }
+    assert all(
+        entry["installed_overlap_mm"] > 0 and entry["removed_overlap_mm"] == 0
+        for entry in evidence["door"]["tracks"]
+    )
+    for name in ("junction-review.png", "door-sweep-review.png"):
+        with Image.open(REVIEW / name) as image:
+            assert image.info["SourceSHA256"] == source_hash
+            assert image.info["Revision"] == "Maryport R13"
+            image.verify()

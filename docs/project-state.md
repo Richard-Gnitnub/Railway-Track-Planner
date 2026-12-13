@@ -5,7 +5,7 @@ The initial cycle proves the development environment, deterministic core, one co
 | Layout | State | Authoritative records |
 | --- | --- | --- |
 | Synthetic R01 | Reproducible planning and regression example | [State](../layouts/demo/state.json) and [acceptance record](../layouts/demo/decisions/synthetic-reference.json) |
-| Maryport | R13 recovers from the exact owner-designated XO3 alignment. R12 history and closer replay verified. | [Accepted state](../layouts/maryport/state.json) · [Maryport source record](../layouts/maryport/README.md) |
+| Maryport | R13 recovers from the exact owner-designated XO3 alignment. R12 history and closer replay verified. All nine mandatory findings reviewed. | [Accepted state](../layouts/maryport/state.json) · [Maryport source record](../layouts/maryport/README.md) · [Findings review](evidence/maryport-r13/README.md) |
 | Barrow | Approved R17 native source verified. The planner port mapping remains open. | [Barrow R17 source record](../layouts/barrow/README.md) |
 
 ## Development cycle evidence
@@ -14,7 +14,7 @@ The synthetic request checks 25 options and selects a 660 mm radius. Nominal lon
 
 ## Next work
 
-1. Establish explicit XO3 operational ports on Maryport R13. Check platform access, rolling-stock clearance and the retained seam with detailed TrackTemplate geometry.
+1. Map explicit turnout ports and represent the two mutually exclusive lift-out states. Verify platform access, rolling-stock clearance and the retained seam with detailed TrackTemplate geometry.
 2. Extend the directed path search with operational alternative selection and vehicle-envelope checks. Convert playbook examples into regression fixtures where the required dimensions and topology are verified.
 3. Finish planning interactions, verified TrackTemplate exchange and FreeCAD readback after the real-layout editing workflow is reproducible.
 

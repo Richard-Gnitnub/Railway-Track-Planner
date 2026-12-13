@@ -10,7 +10,7 @@ On 13 December 2026 the owner designated the closer XO3 alignment in the supplie
   layouts/maryport/historical-xo3/Maryport_R12_XO3_Site_Update.zip --r13 --layout
 ```
 
-The R13 projection retains the sampled centreline, room and fixed interfaces. The archive is authoritative for the full source, including the XO3 cubic coefficients. R13 accepts nominal alignment. Explicit XO3 operational ports, detailed switch and crossing geometry, swept stock clearance and the track joint at the retained seam remain open. The general validator reports seven junction intersections, two static door-sweep conflicts and nine sampled-curvature advisories. Eight of the nine mandatory findings also appear in the R12 projection. The new finding marks the moved XO3 yard junction. [R13 validation findings](validation-r13.json)
+The R13 projection retains the sampled centreline, room and fixed interfaces. The archive is authoritative for the full source, including the XO3 cubic coefficients. R13 accepts nominal alignment. Explicit XO3 operational ports, detailed switch and crossing geometry, swept stock clearance and the track joint at the retained seam remain open. The general validator reports seven junction intersections, two static door-sweep conflicts and nine sampled-curvature advisories. Eight of the nine mandatory findings also appear in the R12 projection. The new finding marks the moved XO3 yard junction. [R13 validation findings](validation-r13.json) · [Junction and door-sweep review](../../docs/evidence/maryport-r13/README.md)
 
 ## Historical R12 source
 

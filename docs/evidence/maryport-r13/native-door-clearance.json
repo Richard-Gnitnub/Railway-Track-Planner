@@ -1,0 +1,19 @@
+{
+  "closest_fixed_object": "BearingWest",
+  "closest_points_xyz_mm": [
+    [
+      1628.0,
+      3095.25,
+      1482.0
+    ],
+    [
+      1659.95,
+      3095.25,
+      1482.0
+    ]
+  ],
+  "fcstd_sha256": "bfbc9d1fd1b78cd6614cfc5e37f78ef9066622951471f630bb17f5853acedec7",
+  "fixed_solid_objects": 195,
+  "installed_deck_overlap_mm3": 1076703.6510231975,
+  "minimum_clearance_mm": 31.950000000000045
+}
