@@ -84,13 +84,13 @@ def class37_coast_svg(study: dict) -> str:
             single,
             415,
             "Singled east approaches",
-            capacity_caption(single, "A single scenic road runs in front of the hidden lift."),
+            capacity_caption(single, "Single from XO2 north and XO1 south."),
         )
         + section_card(single)
         + label(
             45,
             728,
-            "Grey · accepted R13   Green · lift   Blue · seafront road and water   Purple dash · trial connections",
+            "Grey · accepted R13   Green · lift and single approaches   Blue · seafront   Purple dash · trial connections",
             "small",
         ),
         description="Compare east-wall lift and coastal options for a Class 37 and three Mk3 coaches, with a scenic section through the fixed cliff.",

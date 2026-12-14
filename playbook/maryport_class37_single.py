@@ -1,8 +1,8 @@
 """Nominal singled east approaches for the Maryport Class 37 lift study."""
 
 from dataclasses import dataclass
-from itertools import pairwise
-from math import asin, atan2, ceil, cos, floor, hypot, pi, sin, sqrt
+from itertools import accumulate, pairwise
+from math import asin, atan2, ceil, cos, dist, floor, hypot, pi, sin, sqrt
 
 from maryport_class37_scene import (
     CLIFF_TOE_X,
@@ -19,13 +19,14 @@ from maryport_class37_scene import (
 )
 from maryport_coastal_shelf import LOWER_RAILHEAD, SECTION_Y, coastal_shelf_option
 from maryport_east_lift_connection import check, distance, level_pair, shape
-from maryport_se_helix import RADIUS, STATE, XY, Reference, compact
+from maryport_se_helix import RADIUS, STATE, XY, Reference, compact, segment_distance_sq
 from maryport_se_helix_supports import inside
 from maryport_train_elevator import footprint
 from maryport_wall_elevators import JOINT_GAP_MM, shelf_gap
 
-from railway_track_planner.geometry import Arc, Curve, Line, Point, Pose, angle_delta
+from railway_track_planner.geometry import Arc, Curve, Line, Point, Polyline, Pose, angle_delta
 from railway_track_planner.maryport_operations import load_operations
+from railway_track_planner.operations import find_traversal_path
 
 TRAY_X = 2584.0
 TRAY_WIDTH = 45.0
@@ -129,18 +130,96 @@ def reject_route_crossing(end: EndFit) -> None:
         raise ValueError("The singled lift and coastal roads cross after their common toe")
 
 
-def remote_connections() -> None:
-    """Verify the existing remote convergences without routing via the proposed east section."""
+def section_trace(curve: Polyline, start: float, end: float) -> list[XY]:
+    """Slice the fixed sampled route at exact host chainages, without redrawing it."""
+    stations = [0.0, *accumulate(a.distance_to(b) for a, b in pairwise(curve.points))]
+    a, b = curve.pose_at(start).point, curve.pose_at(end).point
+    vertices = [(p.x, p.y) for p, s in zip(curve.points, stations, strict=True) if start < s < end]
+    return [(a.x, a.y), *vertices, (b.x, b.y)]
+
+
+def anchor_station(points: list[XY], anchor: Point) -> float:
+    """Recover the chainage of a fitted toe on its unchanged accepted chord."""
+    target = (anchor.x, anchor.y)
+    chords = list(pairwise(points))
+    index = min(range(len(chords)), key=lambda i: segment_distance_sq(target, *chords[i]))
+    if segment_distance_sq(target, *chords[index]) > 1e-8:
+        raise ValueError("The singled approach toe moved off the accepted Up")
+    return sum(dist(a, b) for a, b in chords[:index]) + dist(chords[index][0], target)
+
+
+def singled_sections(reference: Reference, north: EndFit, south: EndFit) -> list[dict]:
+    """Overlay the single Up from XO2 and XO1 and withdraw the eastward Down normals."""
     operations = load_operations(STATE)
+    turnouts = {turnout.id: turnout for turnout in operations.turnouts}
+    routes = {
+        route.id: route.curves[0]
+        for element in operations.layout.elements
+        for route in element.routes
+    }
+    up, down = routes["UP.route"], routes["DOWN.route"]
+    if not isinstance(up, Polyline) or not isinstance(down, Polyline):
+        raise ValueError("The singled overlay needs the accepted sampled main lines")
+    north_up, south_up = (turnouts[key].station_mm for key in ("XO2-UP", "XO1-UP"))
+    north_down, south_down = (turnouts[key].station_mm for key in ("XO2-DOWN", "XO1-DOWN"))
+    north_anchor = anchor_station(reference.tracks["UP"], north.main.start.point)
+    south_anchor = anchor_station(reference.tracks["UP"], south.main.start.point)
+    xo3 = turnouts["XO3-UP"].station_mm
+    if not north_up < north_anchor < south_anchor < xo3 < south_up or not south_down < north_down:
+        raise ValueError(
+            "Both local single roads must run east from their crossover toes and retain XO3"
+        )
+
+    # Down is out of the candidate through graph on the east legs of both
+    # crossovers, including the route's chainage wrap and the old Down insert.
+    sections = [
+        section
+        for section in operations.sections
+        if section.route != "DOWN.route"
+        or (south_down - 1e-6 <= section.start_mm and section.end_mm <= north_down + 1e-6)
+    ]
+    ports = {port for section in sections for port in (section.entry, section.exit)}
+    if {"XO1-DOWN.normal", "XO2-DOWN.normal", "NE-DOWN.east.deck"} & ports:
+        raise ValueError("An eastward Down through leg is still available in the singled option")
+    traversals = [section.traversal() for section in sections]
     pairs = (
         ("T2.common", "NE-UP.east.deck", "XO2.route"),
         ("T1.common", "XO3-UP.normal", "XO1.route"),
     )
     for a, b, expected in pairs:
         for entry, exit_ in ((a, b), (b, a)):
-            route = operations.find_path("fitted", entry, exit_)
+            route = find_traversal_path(traversals, operations.connections, ports, entry, exit_)
             if route is None or expected not in {step.route for step in route.steps}:
-                raise ValueError("A remote crossover no longer feeds the singled Up approach")
+                raise ValueError("A crossover no longer feeds the retained single Up")
+
+    north_approach = compact(section_trace(up, north_up, north_anchor))
+    south_approach = compact(section_trace(up, south_anchor, south_up))
+    eastern_down = (
+        section_trace(down, north_down, down.length) + section_trace(down, 0, south_down)[1:]
+    )
+    return [
+        shape(
+            "single-approach",
+            "North board single Up from XO2, over the existing door insert",
+            north_approach,
+        ),
+        shape("single-approach", "South board single Up from XO1, retaining XO3", south_approach),
+        shape(
+            "withdrawn",
+            "Eastern Down through alignment switched out at the two crossovers",
+            compact(eastern_down),
+        ),
+        shape(
+            "turnout",
+            "Existing XO2 links the north approaches into the single Up",
+            compact(reference.tracks["XO2"]),
+        ),
+        shape(
+            "turnout",
+            "Existing XO1 links the south approaches into the single Up",
+            compact(reference.tracks["XO1"]),
+        ),
+    ]
 
 
 def single_option(reference: Reference) -> dict:
@@ -148,7 +227,7 @@ def single_option(reference: Reference) -> dict:
     south = fit_end(reference, north=False)
     reject_route_crossing(north)
     reject_route_crossing(south)
-    remote_connections()
+    approaches = singled_sections(reference, north, south)
 
     lower_y = ceil(south.main.end.y + JOINT_STRAIGHT)
     upper_y = floor(north.main.end.y - JOINT_STRAIGHT)
@@ -210,12 +289,13 @@ def single_option(reference: Reference) -> dict:
         "title": "Class 37 + 3 Mk3s · singled approaches",
         "status": "conditional",
         "summary": (
-            "Use a single east approach at either end for a coastal route and one straight hidden moving road. "
-            "The revised lift axis is 14 mm nearer the wall. Plan the remote convergences at existing XO2 and XO1. "
-            "The old eastern Down is outside the through route."
+            "Single the north board directly east of XO2 and the south board directly east of XO1. "
+            "The retained Up feeds one coastal road and one hidden moving road. "
+            "The revised lift axis sits 14 mm nearer the wall. Withdraw the old eastern Down through route."
         ),
         "shapes": [
             *(part for part in option["shapes"] if part["kind"] == "shelf-extension"),
+            *approaches,
             shape(
                 "cliff",
                 "Central cliff face with portal treatments at both ends",
@@ -265,10 +345,17 @@ def single_option(reference: Reference) -> dict:
                 "pass",
             ),
             check(
-                "Remote convergences",
-                "The directed R13 paths at existing XO2 north and XO1 south can transfer from the west-side Down "
-                "to the shared Up approach in either direction. The north passage needs the existing door insert fitted. "
-                "There is no direct connection from the old eastern Down at either new toe.",
+                "Singling on both boards",
+                "The single through road begins at the eastward Up leg of XO2 north and XO1 south. "
+                "Both convergences work in either direction with the eastern Down through route switched out. "
+                "Retain XO3 and the fitted Up door insert.",
+                "pass",
+            ),
+            check(
+                "Withdrawn Down",
+                "The dashed route marks the eastward Down through alignment out of service after each crossover. "
+                "The marks at the crossover toes define routing limits. Set the physical rail ends clear "
+                "of the crossings and prove the fouling clearances in detailed design.",
             ),
             check(
                 "Working and scenery",
@@ -288,6 +375,12 @@ def single_option(reference: Reference) -> dict:
             "with the approaches protected and the coastal route selected."
         ),
         "detailViews": [
+            {"id": "north-board", "label": "North board · XO2", "bounds": [330, 2700, 1450, 3340]},
+            {
+                "id": "south-board",
+                "label": "South board · XO1 and XO3",
+                "bounds": [330, 150, 1635, 595],
+            },
             {"id": "north", "label": "North approach", "bounds": [2215, 2130, 2775, 2895]},
             {"id": "south", "label": "South approach", "bounds": [1950, 200, 2775, 1125]},
         ],

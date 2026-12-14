@@ -42,6 +42,8 @@ def option_overlay(option: dict, project: Project) -> str:
         "shelf-extension": ("#e7c58d", "#a87833"),
         "shore": ("#bedbe1", "#75a8b3"),
         "sea-wall": ("none", "#52676a"),
+        "single-approach": ("none", "#24634b"),
+        "withdrawn": ("none", "#84817a"),
         "coastal-rail": ("none", "#1d627e"),
         "cliff": ("#b9ad98", "#72624d"),
         "turnout": ("none", "#8e462e"),
@@ -56,7 +58,7 @@ def option_overlay(option: dict, project: Project) -> str:
         if shape["closed"]:
             layers.append(filled(points, project, fill, edge, 0.50))
         else:
-            dash = "4 3" if shape["kind"] == "approach" else ""
+            dash = "4 3" if shape["kind"] in ("approach", "withdrawn") else ""
             layers.append(rail(path(points, project), edge, 1.8, dash=dash))
     return "".join(layers)
 
