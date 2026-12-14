@@ -68,6 +68,23 @@ On the same **500 mm** shelf, keep the cliff-side scenic road and use the space 
 
 The single coastal route takes one train at a time. Hold an opposing train at its approach until the first one clears the route. The ends need a route into the single line from the relevant main and a way back onto the correct main. The throat work still has to establish turnout positions, any crossover or crossing, and stopping space before the single line can serve as the bypass.
 
+### Fit both single-track junctions
+
+The fitted option connects the coastal road to the **Up main at both ends**. Each nominal turnout branches towards the viewing well from the accepted Up curve. The two branches join the single scenic arc tangentially, giving **2,588 mm** from toe to toe. The route works in either direction without crossing the Down. Direct access from the Down would need a separate movement via existing crossovers or a different design. [Fitted coastal junctions in the checker](../../playbook/assets/maryport-wall-routes.html#east-coastal-junctions)
+
+![Maryport R13 overall plan and close views of the proposed north and south Up-main coastal junctions](../../playbook/assets/maryport-coastal-junctions.svg)
+
+| Throat | Toe coordinates in mm | R600 reverse-curve separation | Gauge-spacing estimate | Stock inside the shelf edge | Stock clear of the tray |
+| --- | --- | ---: | ---: | ---: | ---: |
+| North | x 2,391.2, y 2,856.0 | 274 mm | About 1:10.5 | ≥ 2.0 mm | ≥ 1.9 mm |
+| South | x 2,257.4, y 400.0 | 278 mm | About 1:8.6 | ≥ 137.2 mm | ≥ 48.1 mm |
+
+The gauge-spacing estimate compares headings where the centrelines are 16.5 mm apart. Use TrackTemplate to fit the actual switches, V-crossings and timbers. The gaps use a 27 mm half-width for trial stock plus sampling allowance. The **north** fit needs a physical stock and construction tolerance check. Its nominal two-stock fouling release comes only **4.8 mm** before the lift joint along the wall. Both coastal stock envelopes and the proposed lift equipment stay inside the trial shelf outline in plan.
+
+Move the proposed tray **20 mm south** to y = 1,055–2,295 mm and narrow it to **100 mm**. The earlier 120 mm tray overlaps the north branch's stock envelope by at least **11.2 mm**. The revised 1,240 mm tray retains **1,210 mm usable** on each hidden road, giving **16.4 mm** spare after the reference train and stopping allowance. Reserve the guide space on the wall side. Confirm how the tray is supported and how to recover stock behind the cliff. The central cliff line fits in plan. Set the tunnel masks and the removable scenic cap around the actual envelopes at the ends.
+
+Select both coastal turnout settings to run on the single line when the lift is down. Keep one train on the coast at a time. Use both main settings for hidden Up running only with the lift at the top and locked. The south toe is about **858 mm** from XO3 along Up, too short for the 1,193.6 mm train and stopping allowance. The north toe is about **31 mm** from the east door joint along Up. Set the coastal route before a full-length train reaches either approach and plan holding positions farther back. Keep the existing door and lift-out protection in force at the north end.
+
 ## Measure what each helix puts into the well
 
 The checker compares a pose against each side wall for the four circular cores and for each oval variant with its long axis running either way. It screens positions every 50 mm along the wall, plus both extreme positions. Among the door-clear trials it keeps the position with the smallest overhang. A second trial puts the deck against the wall to show the effect of removing the 50 mm set-back. Each intrusion measures the greatest horizontal distance from the accepted fascia to the deck or rail at one-millimetre north–south intervals.

@@ -42,11 +42,15 @@ def option_overlay(option: dict, project: Project) -> str:
         "shelf-extension": ("#e7c58d", "#a87833"),
         "coastal-rail": ("none", "#1d627e"),
         "cliff": ("#b9ad98", "#72624d"),
+        "turnout": ("none", "#8e462e"),
         "rail": ("none", TEAL),
         "intrusion": ("#e0a079", COPPER),
     }
     layers = []
-    for shape in sorted(option["shapes"], key=lambda shape: shape["kind"] == "approach"):
+    for shape in sorted(
+        option["shapes"],
+        key=lambda shape: (shape["kind"] == "turnout", shape["kind"] == "approach"),
+    ):
         fill, edge = colours[shape["kind"]]
         points = shape["points"]
         if shape["closed"]:
