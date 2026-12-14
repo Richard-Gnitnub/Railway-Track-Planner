@@ -39,6 +39,7 @@ class Stage:
     name: str
     y: float
     length: float
+    at_exit: bool = False
 
 
 @dataclass(frozen=True)
@@ -81,6 +82,13 @@ class Plan:
         return 2 * outside * sin(angle), outside - (outside - self.depth) * cos(angle)
 
     def stage_endpoints(self, stage: Stage) -> tuple[Point, Point]:
+        if stage.at_exit:
+            mouth = self.project(Point(self.length, stage.y))
+            heading = self.length / (2 * self.scenic_radius)
+            return (
+                Point(mouth.x + stage.length * cos(heading), mouth.y + stage.length * sin(heading)),
+                mouth,
+            )
         mouth = self.project(Point(0, stage.y))
         heading = -self.length / (2 * self.scenic_radius)
         return (

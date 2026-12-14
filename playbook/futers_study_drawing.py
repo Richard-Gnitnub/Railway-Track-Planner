@@ -55,7 +55,7 @@ class Study:
 
     def limits(self) -> tuple[tuple[StageStrip, ...], Extent]:
         self.plan.verify()
-        if any(switch.number not in (6, 7, 8, "Y 1:6") for switch in self.plan.switches):
+        if any(switch.number not in (6, 7, 8, "Y 1:6", "DS 1:6") for switch in self.plan.switches):
             raise ValueError(f"{self.plan.name}: turnout outside the exercise range")
         staging = stage_strips(self.plan, self.stage_half_width)
         outline = self.module.outline if self.module else ()
@@ -154,7 +154,16 @@ def draw_plan(study: Study, staging: tuple[StageStrip, ...], extent: Extent) -> 
         parts.append(rail(screen_path(stage.centreline, world), MUTED, 1.8, dash="6 4"))
         if not study.module or "traverser" not in stage.name.lower():
             x, y = world(stage.centreline[0])
-            parts.append(label(round(x) + 4, round(y) - 8, f"{stage.name}", "small"))
+            inset = -4 if stage.at_exit else 4
+            parts.append(
+                label(
+                    round(x) + inset,
+                    round(y) - 8,
+                    stage.name,
+                    "small",
+                    "end" if stage.at_exit else "start",
+                )
+            )
 
     shapes = [developed_path(run.points, plan, world) for run in plan.runs]
     parts.extend(rail(path, "#b4bda6", 6) for path in shapes)
@@ -162,17 +171,24 @@ def draw_plan(study: Study, staging: tuple[StageStrip, ...], extent: Extent) -> 
     switch_labels: list[tuple[int, int]] = []
     for index, switch in enumerate(plan.switches):
         x, y = anchor(switch.at)
-        shift = -25 if index % 2 == 0 else 32
-        if any(abs(x - px) < 82 and abs(y + shift - py) < 23 for px, py in switch_labels):
-            shift = 32 if shift < 0 else -25
+        offers = (-25, 32, -50, 57) if index % 2 == 0 else (32, -25, 57, -50)
+        shift = next(
+            (
+                offset
+                for offset in offers
+                if all(abs(x - px) >= 82 or abs(y + offset - py) >= 23 for px, py in switch_labels)
+            ),
+            offers[0],
+        )
         switch_labels.append((x, y + shift))
         text = f"B{switch.number}" if isinstance(switch.number, int) else switch.number
+        caption = text if text.startswith(f"{switch.id} ") else f"{switch.id} · {text}"
         parts.extend(
             (
                 dot(x, y, TEAL, 4),
                 rail(f"M {x} {y} v {shift * 0.68:.1f}", TEAL, 1),
                 f'<rect x="{x - 39}" y="{y + shift - 16}" width="78" height="21" rx="4" fill="{WHITE}"/>',
-                label(x, y + shift, f"{switch.id} · {text}", "small", "middle"),
+                label(x, y + shift, caption, "small", "middle"),
             )
         )
 
@@ -228,7 +244,13 @@ def study_svg(
             f"{first.name} / {last.name}, staging",
             first.centreline[1].distance_to(last.centreline[1]),
         )
-        for first, last in pairwise(sorted(staging, key=lambda strip: strip.centreline[1].y))
+        for at_exit in (False, True)
+        for first, last in pairwise(
+            sorted(
+                (strip for strip in staging if strip.at_exit == at_exit),
+                key=lambda strip: strip.centreline[1].y,
+            )
+        )
     )
     capacity = study.capacities()
     if any(clearance < PASSING_ALLOWANCE for _, clearance in verified):

@@ -46,3 +46,5 @@ Each crossover leaves 260.8 mm of developed tangent between the native closure c
 P3 to D uses both the turnout return and XD. It has three sign changes in the developed view and four after curving. A tighter R450 developed return gains 16.3 mm of P3 standing length. Its nominal radius floor drops to 419.0 mm and fails the conservative R500 check.
 
 Regenerate the drawing and route checks with `.venv/bin/python playbook/minories_worked.py`. Add `--check` to verify the committed drawing.
+
+Compare the [four dimensioned permutations](PB-001-minories-permutations.md) for a single lead, a parcels kick-back, an outside double slip and a through freight road.

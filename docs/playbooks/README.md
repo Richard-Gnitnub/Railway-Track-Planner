@@ -6,7 +6,7 @@ For turnout terminology, crossing geometry and template selection, start with th
 
 | ID | Pattern | First design question |
 | --- | --- | --- |
-| [PB-001](PB-001-minories.md) | Minories-style station throat | Which of the six passenger moves can run together? See the [dimensioned throat and route table](PB-001-minories.md#worked-00-bf-plan). |
+| [PB-001](PB-001-minories.md) | Minories-style station throat | Which of the six passenger moves can run together? Compare [four worked permutations](PB-001-minories-permutations.md) with the [reference throat](PB-001-minories.md#worked-00-bf-plan). |
 | [PB-002](PB-002-three-point.md) | Futers-inspired track arrangements | Which berth, reversal or release move earns the next turnout? Compare [eight illustrated studies](PB-002-three-point.md#compare-the-futers-arrangements). |
 | [PB-003](PB-003-curved-crossover.md) | Curved crossover | Can a crossover join fixed alignments within the allowable curvature and clearance limits? |
 | [PB-004](PB-004-curved-station-throat.md) | Curved station throat | Can required routes and capacity fit on the existing scenic alignment? |
