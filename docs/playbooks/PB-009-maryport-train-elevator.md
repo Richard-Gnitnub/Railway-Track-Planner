@@ -1,5 +1,7 @@
 # PB-009 — Maryport full-train elevator
 
+This chapter records the original centre-aisle trial. The [wall-side study](PB-010-maryport-wall-transfers.md) applies the later requirement to keep the viewing well clear, with all lift equipment and roads under the fixed baseboards.
+
 A single level tray can transfer the historical reference train **285 mm** down to staging. Both fixed roads run north from the same end of the lift, so the train reverses direction as it leaves. This trial uses a separate upper cassette feed. Getting stock between the cassette and the existing railway requires separate handling. The survey datum and room outline come from the accepted Maryport R13 baseline. [R13 acceptance and geometry hash](../../layouts/maryport/decisions/r13-owner-baseline.json)
 
 ![Accepted Maryport R13 room plan with an independent train elevator, stacked fixed roads and the lift in section](../../playbook/assets/maryport-train-elevator.svg)

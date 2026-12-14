@@ -59,3 +59,5 @@ Regenerate the drawings with `.venv/bin/python playbook/helix_comparison.py`. Ad
 The [worked Maryport south-east oval](PB-007-maryport-se-helix.md) tests three approaches against the accepted R13 board outline. The [circular access study](PB-007-maryport-circular-access.md) checks the three single-track circles and the twin-track circle against the same room. The interactive checker shows stock clearance, support positions and staging access.
 
 The [Maryport train elevator study](PB-009-maryport-train-elevator.md) compares the longer oval with a level full-train transfer to the same lower staging height.
+
+The [wall-side comparison](PB-010-maryport-wall-transfers.md) measures how far each circle and oval projects into the Maryport viewing well.

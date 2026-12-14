@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maryport R13 · wall-side routes</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #20342f;
+  --muted: #4b6056;
+  --line: #d4dbce;
+  --paper: #f6f3e9;
+  --card: #fffdf5;
+  --track: #617266;
+  --editable: #13645b;
+  --stage: #345d87;
+  --approach: #5e4983;
+  --guide: #896335;
+  --envelope: #a86b33;
+  --danger: #992d29;
+  --review: #78500d;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+main { max-width: 1130px; margin: auto; padding: 34px 24px 50px; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.9rem, 5vw, 3.05rem); line-height: 1.07; letter-spacing: -.028em; }
+h2 { font-size: 1.24rem; line-height: 1.2; }
+.lead { max-width: 62ch; margin-top: 11px; color: var(--muted); }
+.controls, .card { border: 1px solid var(--line); border-radius: 14px; }
+.controls { margin: 20px 0 14px; background: #ebede2; padding: 10px 16px 14px; }
+legend { padding: 0 6px; font-weight: 700; }
+.inputs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px 18px; }
+.field { display: grid; align-content: start; gap: 5px; min-width: 0; }
+label { font-weight: 650; }
+select { width: 100%; min-width: 0; background: var(--card); border: 1px solid #819287; border-radius: 7px; padding: 8px; color: var(--ink); font: inherit; }
+:is(select, button, summary):focus-visible { outline: 2px solid var(--stage); outline-offset: 3px; }
+.study { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 14px; }
+.card { min-width: 0; background: var(--card); padding: 17px 18px; }
+.card h2 { margin-bottom: 6px; }
+.caption, .source { color: var(--muted); font-size: .88rem; }
+.map { width: 100%; height: auto; display: block; margin: 7px auto 0; max-width: 500px; }
+.map text { fill: var(--muted); font: 12px system-ui, sans-serif; }
+.legend { display: flex; flex-wrap: wrap; gap: 5px 13px; margin: 5px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .83rem; }
+.legend li { display: flex; gap: 6px; align-items: center; }
+.swatch { flex: 0 0 13px; width: 13px; height: 8px; border: 1px solid var(--swatch-edge, var(--swatch)); background: var(--swatch); }
+.hatch { background: repeating-linear-gradient(135deg, #efd9d3 0 2px, var(--danger) 2px 3px, #efd9d3 3px 5px); border-color: var(--danger); }
+.status { display: inline-block; margin: 2px 0 12px; font-size: .87rem; font-weight: 700; color: var(--muted); }
+[data-result="pass"] { color: var(--editable); }
+[data-result="review"] { color: var(--review); }
+[data-result="fail"] { color: var(--danger); }
+.condition { margin: 0 0 10px; }
+.checks { margin: 0; padding: 0; }
+.check { border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 10px; padding: 9px 0; }
+.check dt { font-weight: 680; }
+.check dd { margin: 0; color: var(--muted); grid-column: 1 / -1; }
+.check .check-result { font-size: .83rem; font-weight: 700; }
+.alternatives { margin-top: 14px; }
+summary { cursor: pointer; font-weight: 700; }
+.options { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.option-button { width: 100%; min-height: 46px; border: 1px solid #a6b3a6; background: #f8f7ed; border-radius: 7px; color: var(--ink); cursor: pointer; padding: 7px 10px; text-align: start; font: inherit; overflow-wrap: anywhere; }
+.option-button:hover { background: #eef0e4; }
+.option-button[aria-pressed="true"] { background: #e6efe5; border-color: var(--editable); }
+.option-button strong, .option-button small { display: block; }
+.option-button small { line-height: 1.35; }
+footer { display: grid; gap: 4px; margin: 15px 2px 0; }
+.source { overflow-wrap: anywhere; }
+@media (max-width: 740px) {
+  main { padding: 22px 12px 32px; }
+  .study { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 460px) {
+  .card, .controls { padding-inline: 13px; }
+  .inputs, .options { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Maryport wall-side routes</h1>
+<p class="lead">Compare train elevators and helix cores on the accepted R13 plan. Separate tracks and cassettes must stay out of the viewing well. Any helix core projection is marked for review.</p>
+</header>
+
+<fieldset class="controls">
+<legend>Choose a layout option</legend>
+<div class="inputs">
+<div class="field"><label for="route-type">Route type</label><select id="route-type"><option value="elevator">Train elevators</option><option value="helix">Helices</option></select></div>
+<div class="field"><label for="route-option">Option</label><select id="route-option"></select></div>
+</div>
+</fieldset>
+
+<div class="study">
+<section class="card" aria-labelledby="plan-heading">
+<h2 id="plan-heading">Room plan</h2>
+<p class="caption">North up. Every option uses the same scale.</p>
+<svg id="plan" class="map" viewBox="0 0 486 552" role="img" aria-labelledby="plan-title plan-description"></svg>
+<ul class="legend" id="plan-legend"></ul>
+</section>
+
+<section class="card" aria-labelledby="option-heading" aria-live="polite" aria-atomic="true">
+<h2 id="option-heading"></h2>
+<p id="option-status" class="status"></p>
+<p id="option-summary" class="condition"></p>
+<dl id="checks" class="checks"></dl>
+</section>
+</div>
+
+<details class="card alternatives" open>
+<summary id="comparison-label">Compare options</summary>
+<ul id="options" class="options"></ul>
+</details>
+
+<footer>
+<p class="caption">These are planning trials. Check actual underside depth, supports and recovery access before choosing construction details.</p>
+<p id="source" class="source"></p>
+</footer>
+</main>
+<script type="application/json" id="study-data">@DATA@</script>
+<script>
+"use strict";
+
+const field = id => document.getElementById(id);
+const data = JSON.parse(field("study-data").textContent);
+const family = field("route-type");
+const choice = field("route-option");
+const plan = field("plan");
+const families = { elevator: "train elevators", helix: "helices" };
+const displayTitle = option => option.family === "helix" ? option.wall + " · " + option.title : option.title;
+const statusNames = {
+  fits: { text: "Fits the plan trial", result: "pass" },
+  conditional: { text: "Conditional fit", result: "review" },
+  intrudes: { text: "Helix projects into the well", result: "review" },
+  fails: { text: "Fails a layout check", result: "fail" }
+};
+const checkNames = { pass: "Pass", fail: "Fail", review: "Review" };
+const shapeStyles = {
+  envelope: { title: "Core envelope", fill: "none", stroke: "#a86b33", thick: 1.5 },
+  deck: { title: "Lift deck", fill: "#a8cdbc", stroke: "#13645b", thick: 2 },
+  staging: { title: "Staging or cassette", fill: "#d2dfeb", stroke: "#345d87", thick: 2 },
+  approach: { title: "Approach", fill: "#e4dcec", stroke: "#5e4983", thick: 2, dash: "6 3" },
+  guide: { title: "Lift guides", fill: "#e8d9bf", stroke: "#896335", thick: 1.4, dash: "3 2" },
+  rail: { title: "Trial rails", fill: "none", stroke: "#13645b", thick: 2.1 },
+  intrusion: { title: "Projection into the well", fill: "url(#well-hatch)", stroke: "#992d29", thick: 2.4 }
+};
+
+const fixedRoom = data.features.ROOM;
+const allPoints = [...fixedRoom, ...data.options.flatMap(option => option.shapes.flatMap(shape => shape.points))];
+const west = Math.min(...allPoints.map(point => point[0]));
+const east = Math.max(...allPoints.map(point => point[0]));
+const south = Math.min(...allPoints.map(point => point[1]));
+const north = Math.max(...allPoints.map(point => point[1]));
+const scale = Math.min(420 / (east - west), 469 / (north - south));
+const left = (486 - scale * (east - west)) / 2;
+const bottom = 515 - (469 - scale * (north - south)) / 2;
+const xy = ([x, y]) => [left + (x - west) * scale, bottom - (y - south) * scale];
+
+function html(tag, text, attributes = {}) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+  return node;
+}
+
+function svg(tag, attributes, title) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+  if (title) node.textContent = title;
+  return node;
+}
+
+function drawPath(points, attributes, closed = false) {
+  if (!points?.length) return null;
+  const vertices = points.map(point => xy(point).map(value => value.toFixed(2)).join(" "));
+  return svg("path", {
+    d: "M " + vertices.join(" L ") + (closed ? " Z" : ""),
+    "stroke-linecap": "round", "stroke-linejoin": "round", ...attributes
+  });
+}
+
+function drawFeature(group, key, attributes, closed = true) {
+  const path = drawPath(data.features[key], attributes, closed);
+  if (path) group.append(path);
+}
+
+function drawOption(option) {
+  plan.replaceChildren(
+    svg("title", { id: "plan-title" }, displayTitle(option) + " on the Maryport R13 room plan"),
+    svg("desc", { id: "plan-description" }, option.summary)
+  );
+  const definitions = svg("defs", {});
+  const hatch = svg("pattern", {
+    id: "well-hatch", patternUnits: "userSpaceOnUse", width: 6, height: 6, patternTransform: "rotate(45)"
+  });
+  hatch.append(svg("rect", { width: 6, height: 6, fill: "#efd9d3" }),
+    svg("path", { d: "M 0 0 V 6", stroke: "#992d29", "stroke-width": 2 }));
+  definitions.append(hatch);
+  plan.append(definitions);
+
+  const backdrop = svg("g", {});
+  drawFeature(backdrop, "ROOM", { fill: "#fcf7e8", stroke: "#87978b", "stroke-width": 1.2 });
+  drawFeature(backdrop, "FIXED-BOARD", { fill: "#e3e8dc", "fill-rule": "evenodd" });
+  drawFeature(backdrop, "NE-LIFT-OUT", { fill: "#d8e0d2", stroke: "#9bac9c" });
+  drawFeature(backdrop, "FASCIA", { fill: "none", stroke: "#819285", "stroke-width": 1.1 }, false);
+  drawFeature(backdrop, "NE-DOOR-SWING", { fill: "#edd5c4", stroke: "#b17e64", "stroke-width": 1.1 });
+  const tracks = svg("g", { "data-layer": "accepted-tracks" });
+  for (const points of Object.values(data.tracks)) {
+    const rail = drawPath(points, { fill: "none", stroke: "#617266", "stroke-width": .95, opacity: .9 });
+    if (rail) tracks.append(rail);
+  }
+  plan.append(backdrop, tracks);
+
+  const overlays = svg("g", { "data-layer": "trial" });
+  const legendKinds = new Map();
+  for (const kind of Object.keys(shapeStyles)) {
+    for (const shape of option.shapes.filter(candidate => candidate.kind === kind)) {
+      const style = shapeStyles[kind];
+      const attributes = {
+        fill: shape.closed ? style.fill : "none", stroke: style.stroke, "stroke-width": style.thick,
+        "fill-rule": "evenodd", "fill-opacity": kind === "intrusion" ? .85 : .68
+      };
+      if (style.dash) attributes["stroke-dasharray"] = style.dash;
+      const path = drawPath(shape.points, attributes, shape.closed);
+      if (path) {
+        path.append(svg("title", {}, shape.label));
+        overlays.append(path);
+        legendKinds.set(kind, shape.closed || legendKinds.get(kind));
+        if (kind === "intrusion" && !shape.closed) {
+          for (const point of [shape.points[0], shape.points.at(-1)]) {
+            const [cx, cy] = xy(point);
+            overlays.append(svg("circle", { cx, cy, r: 2.5, fill: "#fffdf5", stroke: style.stroke, "stroke-width": 1.6 }));
+          }
+        }
+      }
+    }
+  }
+  plan.append(overlays);
+  plan.append(svg("path", { d: "M 440 31 v -16 m -4 5 l 4 -5 l 4 5", stroke: "#42564d", fill: "none" }),
+    svg("text", { x: 450, y: 28 }, "N"));
+  const bar = 500 * scale;
+  plan.append(svg("path", { d: "M 34 537 h " + bar + " m 0 -4 v 8 M 34 533 v 8", stroke: "#42564d" }),
+    svg("text", { x: 42 + bar, y: 541 }, "500 mm"));
+
+  const legend = [
+    ["Viewing well / open room", "#fcf7e8", "#a9a392"],
+    ["R13 shelf", "#e3e8dc", "#9eaa9c"],
+    ["R13 tracks", "#617266", "#617266"],
+    ["Door sweep", "#edd5c4", "#b17e64"],
+    ...Array.from(legendKinds, ([kind, hasArea]) => {
+      const { title, fill, stroke } = shapeStyles[kind];
+      return [title, hasArea ? fill : stroke, stroke];
+    })
+  ];
+  field("plan-legend").replaceChildren(...legend.map(([label, fill, edge]) => {
+    const swatch = html("span", "", { class: "swatch", "aria-hidden": "true" });
+    if (fill.startsWith("url(")) swatch.classList.add("hatch");
+    else {
+      swatch.style.setProperty("--swatch", fill === "none" ? edge : fill);
+      swatch.style.setProperty("--swatch-edge", edge);
+    }
+    const item = html("li", "");
+    item.append(swatch, label);
+    return item;
+  }));
+}
+
+function candidates() {
+  return data.options.filter(option => option.family === family.value);
+}
+
+function selectFamily(preferred) {
+  const options = candidates();
+  choice.replaceChildren(...options.map(option => new Option(displayTitle(option), option.id)));
+  choice.value = preferred && options.some(option => option.id === preferred) ? preferred : options[0].id;
+  render();
+}
+
+function render() {
+  const options = candidates();
+  const selected = options.find(option => option.id === choice.value);
+  const status = statusNames[selected.status];
+  field("option-heading").textContent = selected.title;
+  field("option-status").textContent = selected.wall + " wall · " + status.text;
+  field("option-status").dataset.result = status.result;
+  field("option-summary").textContent = selected.summary;
+  const metrics = selected.checks.map(check => {
+    const entry = html("div", "", { class: "check" });
+    const label = html("dt", check.label);
+    label.append(html("span", " · " + checkNames[check.result], { class: "check-result", "data-result": check.result }));
+    entry.append(label, html("dd", check.value));
+    return entry;
+  });
+  field("checks").replaceChildren(...metrics);
+  drawOption(selected);
+
+  field("comparison-label").textContent = "Compare " + families[family.value] + " (" + options.length + ")";
+  field("options").replaceChildren(...options.map(option => {
+    const itemStatus = statusNames[option.status];
+    const current = option.id === selected.id;
+    const button = html("button", "", {
+      class: "option-button", type: "button", "aria-pressed": String(current), "data-option": option.id
+    });
+    button.append(html("strong", displayTitle(option)),
+      html("small", itemStatus.text, { "data-result": itemStatus.result }));
+    button.addEventListener("click", () => {
+      choice.value = option.id;
+      render();
+      field("options").querySelector('[aria-pressed="true"]').focus();
+    });
+    const item = html("li", "");
+    item.append(button);
+    return item;
+  }));
+}
+
+const first = data.options.find(option => option.family === "elevator" && option.status === "fits")
+  ?? data.options.find(option => option.family === "elevator" && option.status === "conditional")
+  ?? data.options[0];
+family.value = first.family;
+field("source").textContent = "Accepted Maryport R13 geometry SHA-256 " + data.source;
+family.addEventListener("change", () => selectFamily());
+choice.addEventListener("change", render);
+selectFamily(first.id);
+</script>
+</body>
+</html>

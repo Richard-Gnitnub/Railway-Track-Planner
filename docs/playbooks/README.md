@@ -15,5 +15,6 @@ For turnout terminology, crossing geometry and template selection, start with th
 | [PB-007](PB-007-helices.md) | Single- and two-track helices | What footprint gives the required rise, headroom and grade? Compare the [Maryport south-east approaches](PB-007-maryport-se-helix.md). |
 | [PB-008](PB-008-room-incline.md) | Maryport room incline | How much rise does each route provide, and which routes depend on a graded lift-out? |
 | [PB-009](PB-009-maryport-train-elevator.md) | Full-train elevator | Can one level tray hold the longest train and reach lower staging with room for the guides and stock recovery? |
+| [PB-010](PB-010-maryport-wall-transfers.md) | Maryport wall-side transfers | Which equipment stays under the fixed shelf, and how far do the helix cores reach into the viewing well? |
 
 Use the examples as route and geometry test specifications. They contain original schematic cases, with references to historical examples. For each worked layout, save the input revision, the candidate, the route results and the before-and-after drawing. A passing candidate still requires owner acceptance.
