@@ -19,6 +19,10 @@ The GWR 44 ft 6 in panel drawn here has 18 sleepers. Sleeper spacing closes up t
 
 Hince's spacing entries cover the rail length. Add the expansion gap when calculating the distance between the two sleepers that straddle the joint. Other companies and periods used different patterns. The 1928 LMS drawing for a 60 ft, 24-sleeper panel steps through 27½, 28 and 29 in before reaching 31 in centres. Record the individual spacings for the location and period being modelled. [Hince, spacing table and expansion-gap note](https://85a.uk/templot/martweb/pdf_files/gwr_track_panels.pdf#page=3) · [LMS 1928 plain-track drawing](https://www.lmssociety.org.uk/assets/pdfs/PermanentWay1928.pdf#page=3)
 
+### Joints on a curve
+
+Between the same two radial stations, the outer rail is longer than the inner rail. If both rails begin with square joints and use equal lengths, the next pair of joints is staggered. Shorter inner rails bring the joints back towards square. Mark the actual or represented rail joints before applying the panel-end sleeper pattern. A break between alignment templates can occur anywhere within a rail panel. [Templot Club, Short rails and joint staggering](https://85a.uk/templot/archive/topics/topic_1079.php) · [Templot Club, Template boundaries and rail panels](https://85a.uk/templot/archive/topics/topic_3794.php)
+
 ## Turnout timbering
 
 Templot starts with the switch timbers square to the main road. The four styles set how the timbers turn through the closure and crossing. Angles below are relative to a line at right angles to the main road, in Templot's equivalent straight template. [Martin Wynne, timbering styles](https://85a.uk/templot/archive/topics/topic_2460.php) · [Templot5 source, `timberend` in `math_unit.pas`](https://sourceforge.net/projects/opentemplot/files/t5_files_556b_06_feb_2025.zip/download)

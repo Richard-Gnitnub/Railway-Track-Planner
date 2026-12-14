@@ -1,7 +1,7 @@
 """Generate the original planning schematics with the Python standard library."""
 
 from html import escape
-from math import atan, cos, degrees, pi
+from math import atan, cos, degrees, hypot, pi
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -503,6 +503,111 @@ def timber_equalising() -> None:
     )
 
 
+def diamond_crossing() -> None:
+    centre_x, centre_y = 556, 204
+    half_gauge, slope = 38, 0.42
+    upper, lower = centre_y - half_gauge, centre_y + half_gauge
+    diagonal_offset = half_gauge * hypot(1, slope)
+    left, right = 320, 792
+
+    def diagonal_y(x: int, offset: float) -> float:
+        return centre_y - slope * (x - centre_x) + offset
+
+    def intersection_x(y: int, offset: float) -> int:
+        return round(centre_x + (centre_y + offset - y) / slope)
+
+    left_vee = intersection_x(lower, -diagonal_offset)
+    right_vee = intersection_x(upper, diagonal_offset)
+    upper_k = intersection_x(upper, -diagonal_offset)
+    lower_k = intersection_x(lower, diagonal_offset)
+    body = [
+        panel(0, 0, 1112, 377),
+        rail(f"M 70 {upper} H 1042 M 70 {lower} H 1042", INK, 3.7),
+        label(70, 148, "Road 1", "note"),
+        label(815, 49, "Road 2", "note"),
+    ]
+    for offset in (-diagonal_offset, diagonal_offset):
+        body.append(
+            rail(
+                f"M {left} {diagonal_y(left, offset):.2f} "
+                f"L {right} {diagonal_y(right, offset):.2f}",
+                TEAL,
+                3.7,
+            )
+        )
+    body.extend(
+        (
+            dot(left_vee, lower, COPPER, 6),
+            dot(right_vee, upper, COPPER, 6),
+            dot(upper_k, upper, INK, 6),
+            dot(lower_k, lower, INK, 6),
+            rail(f"M {left_vee} {lower} L 299 289 H 160", COPPER, 1.4),
+            label(150, 294, "V-crossing", anchor="end"),
+            rail(f"M {right_vee} {upper} L 808 117 H 911", COPPER, 1.4),
+            label(923, 122, "V-crossing"),
+            rail(f"M {upper_k} {upper} V 123", MUTED, 1.4),
+            label(upper_k, 110, "K-crossing", anchor="middle"),
+            rail(f"M {lower_k} {lower} V 280", MUTED, 1.4),
+            label(lower_k, 301, "K-crossing", anchor="middle"),
+        )
+    )
+    write(
+        "diamond-crossing.svg",
+        1200,
+        512,
+        "Where the four diamond crossings sit",
+        "Gauge lines shown in plan. Two roads continue through one another.",
+        group(44, 111, "".join(body)),
+    )
+
+
+def crossing_gauges() -> None:
+    vee, wing, check, running = 230, 313, 817, 900
+    rail_heads = (
+        (vee - 68, vee, "Vee", INK),
+        (wing, wing + 68, "Wing rail", TEAL),
+        (check - 68, check, "Check rail", TEAL),
+        (running, running + 68, "Running rail", INK),
+    )
+    body = [panel(0, 0, 1112, 343)]
+    for left, right, name, colour in rail_heads:
+        body.extend(
+            (
+                f'<rect x="{left}" y="62" width="{right - left}" height="35" rx="3" fill="{colour}"/>',
+                label((left + right) // 2, 47, name, anchor="middle"),
+            )
+        )
+    for face, depth in ((vee, 308), (wing, 208), (check, 258), (running, 308)):
+        body.append(rail(f"M {face} 101 V {depth}", "#a9b1a1", 1.2, dash="4 5"))
+
+    spans = (
+        (vee, wing, 158, "Crossing flangeway", COPPER),
+        (check, running, 158, "Check-rail gap", COPPER),
+        (wing, check, 208, "Check span", TEAL),
+        (vee, check, 258, "Check gauge", INK),
+        (vee, running, 308, "Track gauge", INK),
+    )
+    for start, end, y, name, colour in spans:
+        body.extend(
+            (
+                rail(
+                    f"M {start} {y} H {end} M {start} {y - 5} v 10 M {end} {y - 5} v 10",
+                    colour,
+                    1.8,
+                ),
+                label((start + end) // 2, y - 10, name, "note", "middle"),
+            )
+        )
+    write(
+        "crossing-gauges.svg",
+        1200,
+        478,
+        "Five distances across one crossing road",
+        "Railhead faces across a V-crossing. Gaps exaggerated for clarity.",
+        group(44, 111, "".join(body)),
+    )
+
+
 if __name__ == "__main__":
     ASSETS.mkdir(exist_ok=True)
     anatomy()
@@ -511,3 +616,5 @@ if __name__ == "__main__":
     configurations()
     track_slew()
     timber_equalising()
+    diamond_crossing()
+    crossing_gauges()

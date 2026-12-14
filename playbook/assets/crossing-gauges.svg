@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 478" role="img" aria-labelledby="title description">
+<title id="title">Five distances across one crossing road</title>
+<desc id="description">Five distances across one crossing road. Railhead faces across a V-crossing. Gaps exaggerated for clarity. Original schematic without construction dimensions.</desc>
+<style>
+    text {font-family: 'DejaVu Sans', 'Liberation Sans', sans-serif; fill: #20342f}
+    .title {font-size: 40px; font-weight: 700; letter-spacing: -1px}
+    .subtitle {font-size: 18px; fill: #42564d}
+    .heading {font-size: 23px; font-weight: 700}
+    .label {font-size: 17px; font-weight: 600}
+    .note {font-size: 15px; fill: #42564d}
+    .small {font-size: 13px; fill: #42564d}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="context-stroke"/></marker></defs>
+<rect width="1200" height="478" fill="#f8f5ec"/>
+<text x="44" y="58" class="title" text-anchor="start">Five distances across one crossing road</text>
+<text x="45" y="87" class="subtitle" text-anchor="start">Railhead faces across a V-crossing. Gaps exaggerated for clarity.</text>
+<g transform="translate(44 111)"><rect x="0" y="0" width="1112" height="343" rx="16" fill="#fffdf6" stroke="#dbdfd0"/><rect x="162" y="62" width="68" height="35" rx="3" fill="#20342f"/><text x="196" y="47" class="label" text-anchor="middle">Vee</text><rect x="313" y="62" width="68" height="35" rx="3" fill="#11665c"/><text x="347" y="47" class="label" text-anchor="middle">Wing rail</text><rect x="749" y="62" width="68" height="35" rx="3" fill="#11665c"/><text x="783" y="47" class="label" text-anchor="middle">Check rail</text><rect x="900" y="62" width="68" height="35" rx="3" fill="#20342f"/><text x="934" y="47" class="label" text-anchor="middle">Running rail</text><path d="M 230 101 V 308" fill="none" stroke="#a9b1a1" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/><path d="M 313 101 V 208" fill="none" stroke="#a9b1a1" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/><path d="M 817 101 V 258" fill="none" stroke="#a9b1a1" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/><path d="M 900 101 V 308" fill="none" stroke="#a9b1a1" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/><path d="M 230 158 H 313 M 230 153 v 10 M 313 153 v 10" fill="none" stroke="#a64b2e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="271" y="148" class="note" text-anchor="middle">Crossing flangeway</text><path d="M 817 158 H 900 M 817 153 v 10 M 900 153 v 10" fill="none" stroke="#a64b2e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="858" y="148" class="note" text-anchor="middle">Check-rail gap</text><path d="M 313 208 H 817 M 313 203 v 10 M 817 203 v 10" fill="none" stroke="#11665c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="565" y="198" class="note" text-anchor="middle">Check span</text><path d="M 230 258 H 817 M 230 253 v 10 M 817 253 v 10" fill="none" stroke="#20342f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="523" y="248" class="note" text-anchor="middle">Check gauge</text><path d="M 230 308 H 900 M 230 303 v 10 M 900 303 v 10" fill="none" stroke="#20342f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="565" y="298" class="note" text-anchor="middle">Track gauge</text></g>
+</svg>
