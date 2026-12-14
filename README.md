@@ -19,6 +19,7 @@ Railway Track Planner keeps a model railway’s accepted geometry in version-con
 | Maryport circular helix trials | Four south-east candidates compared | The R750 single fits the 2% grade and the 350 mm staging reach trials. The R950 and twin circle need different east-side access. [Circular support and access](docs/playbooks/PB-007-maryport-circular-access.md) |
 | Maryport full-train elevator | Level transfer and staging access studied | A 1,250 mm usable tray carries the reference train 285 mm between stacked roads. The upper road is an independent cassette feed. [Elevator study](docs/playbooks/PB-009-maryport-train-elevator.md) |
 | Maryport wall-side transfers | Viewing well protected | Compare under-shelf lifts with wall-side circles and ovals. The checker shows the extent of each helix projection and checks the lift berths. [Wall-side study](docs/playbooks/PB-010-maryport-wall-transfers.md) |
+| Maryport east lift feed | Two level connections screened | The headshunt extension avoids new joints in the mains. The checker compares it with an in-line Up-main lift, a steep ramp and the existing door insert. [East lift connection](docs/playbooks/PB-010-maryport-wall-transfers.md#connect-the-east-lift-to-r13) |
 | Project skills | Available | [Maryport skills review](docs/skills-review.md) · [Git scope](.agents/skills/railway-git-scope/SKILL.md) |
 
 ## Maryport R13 nominal operation
@@ -84,6 +85,10 @@ Fisherrow’s 50 mm centres leave 10.4 mm between the swept test bodies. The 110
 ![Matched Maryport R13 room plans showing elevator and helix options against the fixed shelf and central viewing well](playbook/assets/maryport-wall-routes.svg)
 
 [Wall-side study](docs/playbooks/PB-010-maryport-wall-transfers.md) · [Interactive wall-side checker](playbook/assets/maryport-wall-routes.html)
+
+![East wall lift connections over the fixed R13 plan, comparing headshunt extension, Up-main lift and rejected ramp](playbook/assets/maryport-east-lift-r13.svg)
+
+[East lift connection study](docs/playbooks/PB-010-maryport-wall-transfers.md#connect-the-east-lift-to-r13) · [Try the headshunt feed in the checker](playbook/assets/maryport-wall-routes.html#east-headshunt-connection)
 
 ## Run locally
 
