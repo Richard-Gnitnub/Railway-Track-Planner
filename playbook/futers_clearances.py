@@ -66,6 +66,7 @@ class StageStrip:
     name: str
     centreline: tuple[Point, Point]
     outline: tuple[Point, ...]
+    at_exit: bool = False
 
 
 @dataclass(frozen=True)
@@ -115,7 +116,7 @@ def stage_strips(plan: Plan, half_width: float = 25.0) -> tuple[StageStrip, ...]
             Point(origin.x + sense * normal.x, origin.y + sense * normal.y)
             for origin, sense in ((first, 1), (last, 1), (last, -1), (first, -1))
         )
-        strips.append(StageStrip(stage.name, (first, last), corners))
+        strips.append(StageStrip(stage.name, (first, last), corners, stage.at_exit))
     return tuple(strips)
 
 
