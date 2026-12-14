@@ -37,6 +37,8 @@ Use the applicable stock and clear limits for the model. These figures illustrat
 
 Record the approach and staging arrangement, longest scheduled train, stock lengths after uncoupling, stopping allowances and the timetable or shunting sequence. Rerun the chosen moves with the expected roads occupied. Mark every point where a movement must reverse or stand clear. Use TrackTemplate for the detailed drawing and CAD. Review the candidate’s sweep, clearances and usable lengths against those requirements.
 
+The [dimensioned ladder example](PB-002-worked-ladder.md) fits measured B6–B8 templates to a shelf and compares radius and standing length on the same drawing scale.
+
 ## Compare the published layouts
 
 East Surrey N Gauge discusses three layouts by Ian Futers and illustrates a later curved Haymarket iteration. Mears’s Victoria Park studies show how a broad S-curve consumed room for pointwork. He tried placing the three turnouts first, then fitted the platforms to that arrangement. Use the same train and staging constraints when comparing the straight and curved footprints. [East Surrey N Gauge, *The three-point trick*](https://esngblog.com/2020/10/27/the-three-point-trick/) · [Prince Street, *Variations on Victoria Park*](https://princestreet.wordpress.com/2013/08/20/variations-on-victoria-park/)
