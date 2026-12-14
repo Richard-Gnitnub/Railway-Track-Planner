@@ -4,6 +4,8 @@ import argparse
 import json
 from pathlib import Path
 
+from maryport_coastal_shelf import coastal_shelf_options
+from maryport_coastal_shelf_drawing import coastal_shelf_svg
 from maryport_east_lift_connection import existing_insert, inline_connection, short_ramp
 from maryport_east_lift_headshunt import headshunt_connection
 from maryport_se_helix import R13_SHA256, accepted_reference, compact
@@ -25,7 +27,12 @@ def build_study() -> dict:
         short_ramp(reference),
         existing_insert(reference),
     ]
-    options = connections + elevator_options(reference) + helix_options(reference)
+    options = [
+        *coastal_shelf_options(reference),
+        *connections,
+        *elevator_options(reference),
+        *helix_options(reference),
+    ]
     if len({option["id"] for option in options}) != len(options):
         raise ValueError("Wall-route options must have distinct IDs")
     return {
@@ -53,6 +60,8 @@ def main() -> None:
         ("maryport-wall-routes.html", checker_html(study)),
         ("maryport-wall-routes.svg", comparison_svg(study)),
         ("maryport-east-lift-r13.svg", east_lift_svg(study)),
+        ("maryport-coastal-shelf.svg", coastal_shelf_svg(study, single=False)),
+        ("maryport-coastal-single.svg", coastal_shelf_svg(study, single=True)),
     ):
         output = ASSETS / name
         if args.check:

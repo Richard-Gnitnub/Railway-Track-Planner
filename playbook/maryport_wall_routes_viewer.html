@@ -87,7 +87,7 @@ footer { display: grid; gap: 4px; margin: 15px 2px 0; }
 <main>
 <header>
 <h1>Maryport wall-side routes</h1>
-<p class="lead">Compare east lift connections, train elevators and helix cores on the accepted R13 plan. Separate tracks and cassettes must stay out of the viewing well. Any helix core projection is marked for review.</p>
+<p class="lead">Compare the east coastal shelf, train lifts and helix cores on the accepted R13 plan. Keep tracks and cassettes inside the shelf edge. Helix projections into the viewing well are marked for review.</p>
 </header>
 
 <fieldset class="controls">
@@ -143,6 +143,7 @@ const family = field("route-type");
 const choice = field("route-option");
 const plan = field("plan");
 const families = {
+  coastal: { title: "East coastal shelf", plural: "east coastal shelf options" },
   connection: { title: "East lift connections", plural: "east lift connections" },
   elevator: { title: "Train elevators", plural: "train elevators" },
   helix: { title: "Helices", plural: "helices" }
@@ -156,12 +157,15 @@ const statusNames = {
 };
 const checkNames = { pass: "Pass", fail: "Fail", review: "Review" };
 const shapeStyles = {
+  "shelf-extension": { title: "Proposed shelf extension", fill: "#e7c58d", stroke: "#a87833", thick: 1.3 },
   envelope: { title: "Core envelope", fill: "none", stroke: "#a86b33", thick: 1.5 },
   deck: { title: "Lift deck", fill: "#a8cdbc", stroke: "#13645b", thick: 2 },
   staging: { title: "Staging road", fill: "#d2dfeb", stroke: "#345d87", thick: 2 },
   approach: { title: "Approach", fill: "#e4dcec", stroke: "#5e4983", thick: 2, dash: "6 3" },
   guide: { title: "Lift guides", fill: "#e8d9bf", stroke: "#896335", thick: 1.4, dash: "3 2" },
+  cliff: { title: "Fixed cliff face", fill: "#bcb096", stroke: "#746345", thick: 2, dash: "4 3" },
   rail: { title: "Trial rails", fill: "none", stroke: "#13645b", thick: 2.1 },
+  "coastal-rail": { title: "Visible coastal track", fill: "none", stroke: "#1d627e", thick: 2 },
   intrusion: { title: "Projection into the well", fill: "url(#well-hatch)", stroke: "#992d29", thick: 2.4 }
 };
 

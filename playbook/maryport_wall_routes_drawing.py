@@ -39,6 +39,9 @@ def option_overlay(option: dict, project: Project) -> str:
         "guide": ("#dbca9f", GUIDE),
         "staging": ("#a1bfd7", STAGE),
         "approach": ("none", APPROACH),
+        "shelf-extension": ("#e7c58d", "#a87833"),
+        "coastal-rail": ("none", "#1d627e"),
+        "cliff": ("#b9ad98", "#72624d"),
         "rail": ("none", TEAL),
         "intrusion": ("#e0a079", COPPER),
     }
