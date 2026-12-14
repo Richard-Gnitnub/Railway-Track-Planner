@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maryport R13 · south-east helix approaches</title>
+<style>
+:root{color-scheme:light;--ink:#20342f;--muted:#4d6258;--line:#d8ded1;--paper:#f6f3e9;--card:#fffdf5;--teal:#13645b;--blue:#345d87;--copper:#9c4c2d;--bad:#992d29}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}main{max-width:1390px;margin:auto;padding:34px 24px 54px}h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.05;margin:0 0 .6rem;letter-spacing:-.026em}h2{font-size:1.25rem;margin:0 0 .55em}p{margin:0 0 .75em}.lead{color:var(--muted);font-size:1rem;margin-bottom:1.25rem}.controls{display:grid;grid-template-columns:2.15fr repeat(5,1fr);gap:12px;padding:15px 17px;background:#ecede2;border:1px solid var(--line);border-radius:14px;margin-bottom:13px}label{display:grid;align-content:start;gap:4px;font-weight:630;font-size:.89rem}select,input{font:inherit;padding:8px;color:var(--ink);border:1px solid #819184;border-radius:6px;background:var(--card);width:100%}input:disabled{color:#697a70;background:#ecede7}.tip{font-size:.86rem;color:var(--muted);margin:0 2px 10px}
+.summary{display:grid;grid-template-columns:1.06fr 1fr 1fr;gap:12px;margin:10px 0 16px}.summary>div,.card{background:var(--card);border:1px solid var(--line);border-radius:14px}.summary>div{padding:11px 15px}.summary small{display:block;color:var(--muted)}.summary strong{display:block;font-size:1.15rem}.pass{color:#12624e}.fail{color:var(--bad)}.caution{color:#80501e}
+.views{display:grid;grid-template-columns:minmax(400px,.9fr) minmax(490px,1.12fr);gap:16px;align-items:start}.card{padding:16px 17px;min-width:0}.card .sub{font-size:.87rem;color:var(--muted);margin-top:-.35rem}.graph{display:block;width:100%;height:auto}.legend{display:flex;flex-wrap:wrap;gap:6px 17px;margin:4px 0 0;font-size:.78rem;color:var(--muted)}.legend span::before{content:"";display:inline-block;width:16px;height:0;vertical-align:middle;border-top:3px solid var(--swatch);margin-right:6px}
+svg text{font:13px system-ui,sans-serif;fill:var(--ink)} svg .note{font-size:11.5px}svg .axis{font-size:10px;fill:var(--muted)}svg .pole{font-size:12px;font-weight:650}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.87rem}th,td{padding:8px 7px;text-align:left;border-bottom:1px solid var(--line)}thead{background:#eff0e5}tbody tr.active{background:#f3eadb}th button{font:inherit;font-weight:650;color:var(--teal);border:0;background:transparent;padding:0;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}th button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.notes{margin-top:16px}.notes p{max-width:110ch}.foot{font-size:.83rem;color:var(--muted);overflow-wrap:anywhere}.data{font-family:ui-monospace,monospace;font-size:.82em}a{color:var(--teal)}
+.controls [aria-invalid="true"]{border-color:var(--bad)}.input-error{color:var(--bad);margin:0 2px 10px}
+@media(max-width:1020px){.views{grid-template-columns:1fr 1fr}.controls{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:740px){main{padding:18px 13px}.views{grid-template-columns:1fr}.controls{grid-template-columns:repeat(2,1fr)}.controls label:first-child{grid-column:1/-1}.summary{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main>
+<h1>Maryport R13 · south-east helix approaches</h1>
+<p class="lead">R600 oval running north–south · 1,665 × 1,300 mm deck · 270 mm rise between helix mouths</p>
+<div class="controls" role="group" aria-label="Clearance assumptions">
+<label>Upper approach<select id="option"><option value="cassette">Separate upper cassette road</option><option value="live">Short east Up-main approach</option><option value="wall">Long wall-side Down-main approach</option></select></label>
+<label>Upper mouth below R13 (mm)<input id="mouth" type="number" min="0" max="350" step="any" value="115" required aria-describedby="input-error"></label>
+<label>R13 railhead to underside (mm)<input id="board" type="number" min="0" max="150" step="any" value="40" required aria-describedby="input-error"></label>
+<label>New deck stack (mm)<input id="stack" type="number" min="0" max="50" step="any" value="12" required aria-describedby="input-error"></label>
+<label>Stock height (mm)<input id="stock" type="number" min="1" max="160" step="any" value="70" required aria-describedby="input-error"></label>
+<label>Extra allowance (mm)<input id="reserve" type="number" min="0" max="35" step="any" value="5" required aria-describedby="input-error"></label>
+</div>
+<p class="tip">R13 railhead is the 0 mm trial datum. Change the inputs to test your stock, board underside or brackets. Select a clearance row to locate it.</p>
+<p class="input-error" id="input-error" role="status" hidden></p>
+<div class="summary" id="summary" aria-live="polite"></div>
+<div class="views">
+<section class="card">
+<h2>Plan</h2><p class="sub" id="plan-note">Existing railway and proposed leads in one room frame.</p>
+<svg id="plan" class="graph" viewBox="0 0 560 565" role="img" aria-label="Maryport room plan, with proposed upper lead, oval, lower lead and clearance position"></svg>
+<div class="legend"><span style="--swatch:#7e8980">R13 centreline</span><span style="--swatch:#13645b">Helix</span><span style="--swatch:#9c4c2d">Upper lead</span><span style="--swatch:#345d87">Lower lead</span></div>
+</section>
+<section class="card">
+<h2>Developed profile</h2><p class="sub">Chainage runs down the route. The vertical scale is exaggerated.</p>
+<svg id="profile" class="graph" viewBox="0 0 650 350" role="img" aria-label="Railhead heights, existing board underside and selected clearance"></svg>
+<div class="legend"><span style="--swatch:#957c67">Assumed R13 underside across overlap</span><span style="--swatch:#345d87">Railhead on lower lead</span></div>
+<div class="tablewrap"><table aria-label="Vertical clearance checks"><thead>
+<tr><th>Check location</th><th>Available</th><th>Margin</th></tr></thead><tbody id="checks"></tbody></table></div>
+<p class="tip" style="margin:.8rem 0 0" id="selection-note"></p>
+<p class="tip" style="margin:.45rem 0 0" id="limits-note"></p>
+</section>
+</div>
+<section class="card notes">
+<h2>Approach and operating notes</h2>
+<p id="route-notes"></p>
+<p id="route-limits"></p>
+<p>Each lap gains or loses 90 mm at 2%, before the lower approach eases to level. The nominal bare core clearance is pitch minus deck stack. The clearance table uses the tighter local envelope check where decks approach or diverge.</p>
+<p>The existing board underside is a trial obstruction across the accepted board outline. Measure the lowest actual support, joint or wiring and model any continuous opening before fitting track. The 27 mm half-width trial represents the earlier long vehicle on R600. A measured vehicle and finished support drawing are needed to certify the fit.</p>
+<p class="foot">Accepted R13 source SHA-256 <span class="data" id="sha"></span>. Overlay only. Approaches use tangent arcs or straights and 300 mm linear vertical easements. Clearance uses a nominal sampled review at 3 mm maximum station intervals. Any live takeoff needs detailed turnout geometry, fouling checks and TrackTemplate drawings.</p>
+</section>
+</main>
+<script id="data" type="application/json">@DATA@</script>
+<script>
+const data=JSON.parse(document.querySelector("#data").textContent);
+const get=id=>document.getElementById(id);
+const C={ink:"#20342f",line:"#dce2d6",base:"#7e8980",teal:"#13645b",blue:"#345d87",copper:"#9c4c2d",ok:"#12624e",bad:"#992d29",board:"#957c67"};
+const floorInfo = {
+  cassette:{
+    title:"Separate upper cassette and lower staging",
+    desc:"The upper road sits on the aisle side of the helix. A level cassette feeds the south-facing upper mouth through a 300 mm easing and 300 mm at full grade. The lower mouth also faces south. A 50 mm tangent leads into a westward R600 U-turn and then a level staging road. Both level roads give 1,250 mm usable for the historical 1,173.6 mm test consist plus 20 mm stopping.",
+    limits:"This is a continuous route between separate levels. A cassette or transfer device supplies trains from outside R13. The lower staging lies below the west-side railway. Check support positions and reach to stalled stock on the lower road."
+  },
+  live:{
+    title:"Short approach from the east Up main",
+    desc:"A hypothetical south-facing takeoff starts on the existing east Up tangent at about (2570, 2175). Two opposing R600 curves and a 260 mm intermediate straight bring the branch to the south-facing upper mouth. The profile reserves the first 180 mm level before easing down. The lower road uses the westward R600 U-turn and 1,250 mm usable staging.",
+    limits:"The takeoff is a pointwork reservation on the fixed Up centreline. The short lead runs into the existing board footprint near the takeoff and reaches the south board far too high at 2%. A structural route through the takeoff area would leave the later clearance failure."
+  },
+  wall:{
+    title:"Long wall-side approach from the north Down main",
+    desc:"A hypothetical west-facing takeoff starts on the north Down tangent at (1550, 3157.5). The 6.05 m approach runs west, south and then east to the bottom tangent of the same oval. This option puts both mouths at the south end heading east. The lower lead holds 2% round the first quarter-turn and along the east side before easing to level. The east staging road has 1,250 mm usable.",
+    limits:"The long lead gives far more separation at the first R13 rail crossing. It runs inside the accepted shelf outline and needs a continuous clear lane through the structure. The west edge beside the platform is particularly tight. Normal arrival at the north takeoff also depends on the R13 lift-out fitted and door closed. The east lower road needs access alongside the wall."
+  }
+};
+let selected="board";
+const path=(points,f)=>"M "+points.map(p=>f(p).map(v=>v.toFixed(2)).join(",")).join(" L ");
+const stroke=(d,color,width=2,extra="")=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" '+extra+'/>';
+const text=(x,y,v,k="",anchor="start")=>'<text x="'+x+'" y="'+y+'" class="'+k+'" text-anchor="'+anchor+'">'+v+'</text>';
+const polygon=(points,f,fill,outline="none")=>'<path d="'+path(points,f)+' Z" fill="'+fill+'" stroke="'+outline+'" stroke-width="1"/>';
+const dot=(x,y,color,r=4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'" stroke="#fffdf5" stroke-width="1.3"/>';
+const fmt=v=>Math.abs(v)<.005?"0.0":v.toFixed(Math.abs(v)<.1?2:1).replace("-","−");
+const signed=v=>Math.abs(v)<.005?"0.0":(v>0?"+":"")+fmt(v);
+const polarStyle='stroke-dasharray="4 3"';
+const inputDefaults={mouth:"mouth_below_r13_mm",board:"board_mm",stack:"stack_mm",stock:"stock_mm",reserve:"reserve_mm"};
+const inputs=Object.keys(inputDefaults).map(get);
+for(const field of inputs){
+  const value=data.defaults?.[inputDefaults[field.id]];
+  if(Number.isFinite(value))field.value=value;
+}
+let cassetteMouth=get("mouth").value;
+function getValue(){
+  const mode=get("option").value, p=data.options[mode];
+  const mouthField=get("mouth");
+  if(mode!=="cassette"){
+    if(!mouthField.disabled)cassetteMouth=mouthField.value;
+    mouthField.value=(-p.mouth).toFixed(1);
+  }else if(mouthField.disabled){
+    mouthField.value=cassetteMouth;
+  }
+  mouthField.disabled=mode!=="cassette";
+  const error=get("input-error");
+  const invalid=inputs.filter(field=>!field.disabled&&!field.validity.valid);
+  for(const field of inputs)field.setAttribute("aria-invalid",String(invalid.includes(field)));
+  error.hidden=!invalid.length;
+  if(invalid.length){
+    const field=invalid[0];
+    const label=field.labels[0].textContent;
+    error.textContent="Set "+label+" from "+field.min+" to "+field.max+". Results show the last valid settings.";
+    return null;
+  }
+  error.textContent="";
+  const {mouth,board,stack,stock,reserve}=Object.fromEntries(inputs.map(field=>[field.id,field.valueAsNumber]));
+  const shift=mode==="cassette"?-mouth-p.mouth:0;
+  return {mode,p,shift,board,stack,stock,reserve};
+}
+function calculations({p,shift,board,stack,stock,reserve,mode}){
+  const need=stock+reserve;
+  const roof=p.board.reduce((a,b)=>a.max_z>b.max_z?a:b);
+  const worst=(group)=>Object.entries(p.local)
+      .filter(([key])=>group.includes(key))
+      .map(([key,v])=>({...v,key})).sort((a,b)=>a.pitch-b.pitch)[0];
+  const core=worst(["core/core","core/lower"]);
+  const lead=worst(["upper/core","upper/lower"]);
+  const fixedRail=Object.entries(p.fixed_tracks)
+      .filter(([key])=>["UP","DOWN","YARD-TANGENT"].includes(key))
+      .sort((a,b)=>b[1][3]-a[1][3])[0];
+  const list=[
+    { id:"board", name:"Core under R13 shelf", room:-roof.max_z-shift-board, point:roof.point,
+      lid:-board, note:"First limiting overlap of the moving helix stock envelope and the accepted R13 board outline." },
+    { id:"rail", name:"At the first fixed rail overlap", room:-fixedRail[1][3]-shift-board, point:fixedRail[1],
+      lid:-board, note:"First proximity to "+fixedRail[0].replace("-"," ").toLowerCase()+" using the 50 mm track comparison band. The board can intervene sooner." },
+    { id:"upper", name:"Upper lead above another pass", room:lead.pitch-stack, point:lead.a[3]<lead.b[3]?lead.a:lead.b,
+      lid:Math.max(lead.a[3],lead.b[3])+shift-stack, note:"Tightest sampled separation between the upper lead and a neighbouring helix pass." },
+    { id:"lower", name:"Core laps and lower split", room:core.pitch-stack, point:core.a[3]<core.b[3]?core.a:core.b,
+      lid:Math.max(core.a[3],core.b[3])+shift-stack, note:"Tightest sampled separation within the core or where the lower lead leaves the last lap." }
+  ];
+  return {need,list,worst:[list[0],list[2],list[3]].sort((a,b)=>a.room-b.room)[0],mode};
+}
+function drawPlan(v, active){
+  const {p,mode}=v;
+  const map=([x,y])=>[75+x*.146,40+(3340-y)*.146];
+  const F=data.features;
+  const g=[polygon(F.ROOM,map,"#f9f8ed","#9ca799"),polygon(F["FIXED-BOARD"],map,"#edf0e5"),
+      polygon(F["NE-LIFT-OUT"],map,"#d8e1d0"),polygon(F["NE-DOOR-SWING"],map,"#ead3c2","#ba876b"),
+      polygon(F.PLATFORM,map,"#dcd4bc"),stroke(path(F.FASCIA,map),"#a7afa3",1)];
+  for(const points of Object.values(data.tracks))g.push(stroke(path(points,map),C.base,1.15));
+  const centre=[2050,882.5222039];
+  const [cx,cy]=map(centre), radius=650*.146, inside=550*.146, half=365.0444078*.146/2;
+  function capsule(r){
+     return "M "+(cx-r)+" "+(cy-half)+" V "+(cy+half)+" A "+r+" "+r+" 0 0 0 "+(cx+r)+" "+(cy+half)
+          +" V "+(cy-half)+" A "+r+" "+r+" 0 0 0 "+(cx-r)+" "+(cy-half)+" Z";
+  }
+  g.push('<path d="'+capsule(radius)+' '+capsule(inside)+'" fill="#b6d7c4" opacity=".78" fill-rule="evenodd"/>');
+  for(const points of Object.values(data.tracks))g.push(stroke(path(points,map),C.base,1.0));
+  g.push(stroke(path(p.core.filter(row=>row[2]<4510),map),C.teal,2.45),
+     stroke(path(p.upper,map),C.copper,2.65),stroke(path(p.lower,map),C.blue,2.65));
+  const [mx,my]=map(p.mouth_xy);
+  g.push(dot(mx,my,C.teal,6));
+  if(mode==="wall")g.push(text(mx-8,my-7,"Stacked mouths","note","end"));
+  else g.push(text(mx+17,my+5,"Stacked mouths","note"));
+  const [tx,ty]=map(p.upper_start);
+  g.push(dot(tx,ty,C.copper),text(tx+(mode==="live"?-9:10),ty+(mode==="wall"?13:1),
+      mode==="cassette"?"Upper staging":mode==="wall"?"Down takeoff":"Up takeoff","pole",mode==="live"?"end":"start"));
+  const [lx,ly]=map(p.lower_stage_end);
+  g.push(dot(lx,ly,C.blue),text(lx+(mode==="wall"?-10:10),ly+3,"Lower staging","pole",mode==="wall"?"end":"start"));
+  const [px,py]=map(active.point);
+  g.push('<circle cx="'+px+'" cy="'+py+'" r="8" fill="none" stroke="#8f392c" stroke-width="2"/>');
+  g.push(text(75,27,"North up · room 2,750 × 3,340 mm","note"));
+  g.push(stroke("M 76,542 h 73 M 76,538 v 8 M 149,538 v 8",C.ink,1.15),text(157,546,"500 mm","axis"));
+  get("plan").innerHTML=g.join("");
+}
+function drawProfile(v, active, result){
+  const {p,shift,board}=v;
+  const x0=62,x1=615,y0=35,y1=291;
+  const start=-p.length, end=p.lower.at(-1)[2], zMin=Math.floor((p.lower.at(-1)[3]+shift-45)/50)*50;
+  const zMax=25,x=s=>x0+(s-start)/(end-start)*(x1-x0),
+        y=z=>y0+(zMax-z)/(zMax-zMin)*(y1-y0);
+  const f=([,,s,z])=>[x(s),y(z+shift)];
+  const out=[];
+  for(let z=0;z>=zMin;z-=100){
+    out.push(stroke("M "+x0+" "+y(z)+" H "+x1,z===0?"#78867c":C.line,1),
+             text(x0-10,y(z)+4,z===0?"0":z+"","axis","end"));
+  }
+  for(const [s,t] of [[0,"Upper mouth"],[4500,"Lap 1"],[9000,"Lap 2"],[13500,"Lower mouth"]]){
+    out.push(stroke("M "+x(s)+" "+y0+" V "+y1,C.line,1,polarStyle),
+             text(x(s),y1+20,t,"axis","middle"));
+  }
+  for(const band of [...p.upper_board,...p.board]){
+    const [l,r]=band.range;
+    out.push(stroke("M "+x(l)+" "+y(-board)+" H "+x(r),C.board,3,polarStyle));
+  }
+  out.push(stroke(path(p.upper,f),C.copper,3),stroke(path(p.core,f),C.teal,3),
+           stroke(path(p.lower,f),C.blue,3));
+  const pz=active.point[3]+shift;
+  const xx=x(active.point[2]), yy=y(pz), top=y(active.lid);
+  const color=active.room>=result.need?C.ok:C.bad;
+  out.push(stroke("M "+xx+" "+yy+" V "+top,color,2),dot(xx,yy,color,5));
+  const tm=(top+yy)/2;
+  const align=xx>x1-100?"end":"start";
+  out.push(text(xx+(align==="end"?-12:12),tm-5,fmt(active.room)+" mm","pole",align));
+  out.push(text(x0,18,"Railhead height relative to R13 (mm)","note"),
+           text(x1,333,((end-start)/1000).toFixed(2)+" m developed route","note","end"));
+  get("profile").innerHTML=out.join("");
+}
+function refresh(){
+  const v=getValue();
+  if(!v)return;
+  const result=calculations(v);
+  const active=result.list.find(row=>row.id===selected)||result.list[0];
+  const critical=result.worst;
+  const margin=critical.room-result.need;
+  const success=margin>=0;
+  const close=success&&margin<3;
+  const stage=v.p.lower.at(-1)[3]+v.shift;
+  let outcome=margin<0&&margin>=-.1?"Marginal modeled shortfall":"Clearance fails";
+  if(success)outcome=close?"Nominal pass with a narrow margin":"Nominal clearance passes";
+  if(success&&v.mode!=="cassette")outcome="Nominal pass with support route unresolved";
+  const state=success?(close||v.mode!=="cassette"?"caution":"pass"):"fail";
+  get("summary").innerHTML="<div><small>Modeled clearance</small><strong class='"+
+     state+"'>"+outcome+"</strong></div>"+
+     "<div><small>Tightest margin · stock and allowance</small><strong class='"+state+"'>"+
+     signed(margin)+" mm</strong></div>"+
+     "<div><small>Upper mouth / level lower staging</small><strong>"+fmt(v.p.mouth+v.shift)+
+     " / "+fmt(stage)+" mm</strong></div>";
+  get("checks").innerHTML=result.list.map(row=>"<tr class='"+(row.id===selected?"active":"")+
+      "'><th scope='row'><button aria-pressed='"+(row.id===selected)+"' data-id='"+row.id+"'>"+row.name+"</button></th><td>"+fmt(row.room)+" mm</td>"+
+      "<td class='"+(row.room>=result.need?"pass":"fail")+"'>"+signed(row.room-result.need)+" mm</td></tr>").join("");
+  for(const button of get("checks").querySelectorAll("button"))button.addEventListener("click",()=>{
+      selected=button.dataset.id;refresh();get("checks").querySelector('[data-id="'+selected+'"]').focus();
+  });
+  get("selection-note").textContent=active.note+" Trial requirement "+fmt(result.need)+" mm."
+      +(close?" The tightest margin is under 3 mm.":"");
+  const structureLimit=result.list[0].room+v.board-result.need;
+  const deckLimit=Math.min(result.list[2].room,result.list[3].room)+v.stack-result.need;
+  get("limits-note").textContent=(structureLimit>=0
+      ?"At the limiting R13 overlap, underside can reach "+fmt(structureLimit)+" mm below railhead."
+      :"The core misses the R13 target by "+fmt(-structureLimit)+" mm even with zero underside depth.")
+      +(deckLimit>=0?" Maximum new deck stack at the closest pass is "+fmt(deckLimit)+" mm."
+        :" Clearances between new decks miss the target by "+fmt(-deckLimit)+" mm even with zero deck stack.");
+  get("plan-note").textContent=floorInfo[v.mode].title+".";
+  get("route-notes").textContent=floorInfo[v.mode].desc;
+  const under=v.p.upper_board.reduce((sum,band)=>sum+band.range[1]-band.range[0],0);
+  const shade=v.mode==="cassette"?"":" About "+(under/1000).toFixed(2)+" m of the upper lead lies in the accepted board outline.";
+  get("route-limits").textContent=floorInfo[v.mode].limits+shade;
+  drawPlan(v,active);
+  drawProfile(v,active,result);
+}
+get("sha").textContent=data.source;
+function openModeFromHash(){
+  const name=location.hash.slice(1);
+  if(Object.hasOwn(data.options,name))get("option").value=name;
+  refresh();
+}
+for(const field of inputs)field.addEventListener("input",refresh);
+get("option").addEventListener("change",()=>{
+  location.hash=get("option").value;
+  refresh();
+});
+window.addEventListener("hashchange",openModeFromHash);
+openModeFromHash();
+</script>
+</body></html>

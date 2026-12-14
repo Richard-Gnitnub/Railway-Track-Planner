@@ -12,7 +12,7 @@ For turnout terminology, crossing geometry and template selection, start with th
 | [PB-004](PB-004-curved-station-throat.md) | Curved station throat | Can required routes and capacity fit on the existing scenic alignment? |
 | [PB-005](PB-005-headshunt.md) | Headshunt and siding | Can the required cut stand clear of the running line while it reverses? |
 | [PB-006](PB-006-moor-street-variants.md) | Birmingham Moor Street | How much shelf space buys a short bay, locomotive release, or a working lower goods shed? |
-| [PB-007](PB-007-helices.md) | Single- and two-track helices | What footprint gives the required rise, headroom and grade? |
+| [PB-007](PB-007-helices.md) | Single- and two-track helices | What footprint gives the required rise, headroom and grade? Compare the [Maryport south-east approaches](PB-007-maryport-se-helix.md). |
 | [PB-008](PB-008-room-incline.md) | Maryport room incline | How much rise does each route provide, and which routes depend on a graded lift-out? |
 
 Use the examples as route and geometry test specifications. They contain original schematic cases, with references to historical examples. For each worked layout, save the input revision, the candidate, the route results and the before-and-after drawing. A passing candidate still requires owner acceptance.
