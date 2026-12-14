@@ -68,6 +68,49 @@ On the same **500 mm** shelf, keep the cliff-side scenic road and use the space 
 
 The single coastal route takes one train at a time. Hold an opposing train at its approach until the first one clears the route. The ends need a route into the single line from the relevant main and a way back onto the correct main. The throat work still has to establish turnout positions, any crossover or crossing, and stopping space before the single line can serve as the bypass.
 
+## Shape the coast for a Class 37 and three Mk3s
+
+Size the lift to the four vehicles **as coupled**. The Bachmann OO Class 37 lists 245 mm. Hornby lists 303 mm for the chosen Mk3 example, giving 1,154 mm when the four listed lengths are added. Oxford Rail lists 322 mm for its Mk3a example, giving a second sum of 1,211 mm. Neither catalogue sum measures the actual coupled rake. In the checker, start with the 1,174 mm compact trial or the 1,220 mm long trial, or enter the measured rake from end to end in running configuration. [Bachmann Class 37](https://www.bachmann.co.uk/product/category/153/class-37-0-centre-headcode-37305-br-blue/35-303) · [Hornby Mk3](https://uk.hornby.com/products/br-mk3-trailer-standard-opencoach-d-42168-era-8-r40003a) · [Oxford Rail Mk3a](https://uk.hornby.com/products/mk3a-coach-tso-br-intercity-swallow-12022-or763to002c)
+
+| Coupled trial | Add stopping allowance | Add end reserves | Minimum tray length |
+| --- | ---: | ---: | ---: |
+| 1,174 mm compact | 20 mm | 15 mm at each end | 1,224 mm |
+| 1,220 mm long | 20 mm | 15 mm at each end | 1,270 mm |
+
+The earlier 1,240 mm tray leaves 16 mm spare on the compact trial and comes up 30 mm short on the long trial. The checker reports length and junction clearance separately. A tray with enough standing length can still foul a route at its end.
+
+![Maryport east-wall lift proposals and the central sea-wall section for a Class 37 with three Mk3 coaches](../../playbook/assets/maryport-class37-coast.svg)
+
+### Double access from both mains
+
+The twin tray can be drawn 1,270 mm long on the common east tangent, leaving 1,240 mm usable and zero spare with the long train and stopping allowance. The double-access option tests a turnout from the Down to the coastal route as well as the connection from the Up. The added Down road crosses the Up, so the crossing needs to be on fixed rails outside the tray, with stock also clear at the dock. The south lead passes its individual plan screen. The north trial places the crossing beyond the tray but the branch still overlaps the tray by about **40 mm** after the stock allowance. A nominal **20 mm** wallward shift of the tray alone leaves about **24 mm** overlap. Moving the north toe closer to the door fails the shelf clearance check. This remains a blocked throat fit and a useful length comparison. [Double-access option in the checker](../../playbook/assets/maryport-wall-routes.html#east-class37-double)
+
+### Single east approaches and a longer lift
+
+The singled option gives each end one choice between the scenic route and the hidden lift road. It carries one rake at a time. The eastern Up aligns 14 mm closer to the wall between the fixed approach datums. The **1,280 mm single-road tray** gives **1,250 mm usable** and **10 mm spare** after the long trial plus stopping allowance. The R600 scenic leads have **324 mm** of straight at the north reverse and **447 mm** at the south. At least **3 mm** remains between the Mk3 trial envelope and the moving deck. The lower staging connection and real stock recovery still need fitting.
+
+**Start the singling at XO2 on the north board and XO1 on the south board.** Use the existing crossovers to feed the Up going east. That single line continues to the two scenic junctions. The Down east of the crossovers drops out of through service in this proposal. Mark the operational closure immediately beyond the crossover, with the final rail cut and fouling protection determined from the detailed pointwork. XO3 and its goods route stay on the active Up. The north route still uses the fitted north-east insert with the door closed.
+
+Set the route before sending a train into either singled approach, and hold opposing movements until it clears. The section around the coast remains open when the lift is down if both end turnouts are set for the scenic route. Retain the fixed R13 records for comparison and verify the new rail positions and pointwork in TrackTemplate before working on the boards. [Singled option in the checker](../../playbook/assets/maryport-wall-routes.html#east-class37-single)
+
+### Keep the wall-side road on the north board
+
+The straight road through the proposed north turnout is the wall-side **Up to Carlisle**. It lies at y = 3,157.5 mm, **52.5 mm** closer to the wall than the inner track. The accepted R13 source labels this physical line Down. The south-board single route from XO1 stays in place. [North wall-side option in the checker](../../playbook/assets/maryport-wall-routes.html#east-class37-north-wall)
+
+![The north wall-side proposal with close-ups of the single turnout replacing XO2 and the north lift approach](../../playbook/assets/maryport-class37-north-wall.svg)
+
+Replace XO2 with **one turnout**. The inner road follows its existing curve into a tangent and an R1,200 turnout curve. The branch gives a nominal **1:8** angle at the crossing. The turnout toe sits **77 mm** before the door joint. The single main runs through the fitted wall-side door insert, with the door closed for traffic. The junction farther east still selects the scenic coast or the lift. Fit the switch, vee and joints in TrackTemplate before cutting the rails.
+
+The tray stays level and runs at **1.95° in plan** along the east shelf. The **1,330 mm raw** deck gives **1,300 mm usable** after end reserves, leaving **60 mm** after the 1,220 mm coupled train and the 20 mm stop allowance. This adds 50 mm of raw and usable length to the previous singled trial. The straight starts tangentially on the existing proposed south curve about 28 mm before its former endpoint, on the east shelf. The south-board route and its connection at XO1 stay in place. The widened shelf and central sea wall stay within the existing study footprint.
+
+The trial coastal coach envelope clears the empty raised deck by **4.6 mm**. Hold coastal trains while the raised lift is occupied until passing clearance has been checked with actual stock. Check recovery access, guide structure and the lower dock before choosing a build geometry.
+
+### Leave the water below the track
+
+Use the existing bow of the single coastal road through the central scene. Follow it with a gently varying wall, set back at least 46 mm from the track centre. At the comparison section there is about **111 mm** from the fascia to the sea wall for water and shingle. Keep the track above the water and use the fixed cliff behind it to conceal the lift. Keep the scenic cap removable. Finish the cliff noses and the portals when the end pointwork and recovery paths are fitted.
+
+The scenic wall leaves 16 mm beyond a conservative 30 mm coach band at its narrowest horizontal section. That band screens a 305 × 36 mm rigid coach with 210 mm bogie centres, static throw on R600 and 2 mm allowance. The 210 mm is a rounded OO representation of the 16 m Mk3 prototype dimension. Increasing the earlier Up-only curve trial from 27 to 30 mm uses up its previous 1.9 mm north tray margin and 2.0 mm shelf margin. Measure the actual coaches, pivots and coupler swing before fitting the portals and close crossings. [British Rail Mk3 diagram dimensions](https://gbtrains.uk/stock/ic125/) · [Previous Up-only trial](https://github.com/Richard-Gnitnub/Railway-Track-Planner/pull/27)
+
 ## Measure what each helix puts into the well
 
 The checker compares a pose against each side wall for the four circular cores and for each oval variant with its long axis running either way. It screens positions every 50 mm along the wall, plus both extreme positions. Among the door-clear trials it keeps the position with the smallest overhang. A second trial puts the deck against the wall to show the effect of removing the 50 mm set-back. Each intrusion measures the greatest horizontal distance from the accepted fascia to the deck or rail at one-millimetre north–south intervals.
