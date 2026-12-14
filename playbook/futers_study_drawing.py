@@ -52,6 +52,7 @@ class Study:
     moves: tuple[Capacity, ...] = ()
     module: MovableStage | None = None
     stage_half_width: float = 25.0
+    road_labels_above: bool = False
 
     def limits(self) -> tuple[tuple[StageStrip, ...], Extent]:
         self.plan.verify()
@@ -198,7 +199,10 @@ def draw_plan(study: Study, staging: tuple[StageStrip, ...], extent: Extent) -> 
         parts.append(rail(f"M {clear_x} {clear_y - 5} v 10", TEAL, 2))
         parts.append(rail(f"M {stop_x} {stop_y - 4} v 8", INK, 1.4))
         if road.stop >= plan.length * 0.75:
-            parts.append(label(stop_x + 7, stop_y + 4, short_name(road.name), "small"))
+            if study.road_labels_above:
+                parts.append(label(stop_x - 9, stop_y - 6, short_name(road.name), "small", "end"))
+            else:
+                parts.append(label(stop_x + 7, stop_y + 4, short_name(road.name), "small"))
         elif 0 < road.stop < road.start:
             parts.append(label(stop_x - 8, stop_y - 8, short_name(road.name), "small", "end"))
 

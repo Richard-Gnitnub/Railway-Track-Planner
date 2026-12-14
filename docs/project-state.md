@@ -1,6 +1,6 @@
 # R01 development state
 
-The initial cycle proves the development environment, deterministic core, one controlled nominal edit, and its recovery and regression workflow. The first five playbooks and a read-only SVG viewer support review.
+The initial cycle proves the development environment, deterministic core, one controlled nominal edit, and its recovery and regression workflow. The [track-planning playbooks](playbooks/README.md) and a read-only SVG viewer support review.
 
 | Layout | State | Authoritative records |
 | --- | --- | --- |
