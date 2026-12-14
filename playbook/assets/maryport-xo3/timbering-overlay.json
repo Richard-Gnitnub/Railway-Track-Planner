@@ -1,0 +1,87 @@
+{
+  "accepted_r13_sha256": "8e3cad0d317b4cbb1bae9f123be0cea06c26ff3f27d83420d024dca546027f6f",
+  "source_archive_member_sha256": "0ed68f0a7b67b9c3ce41b051d12b2e7370d41ba569e63efe3b6b4451189b5840",
+  "native_export_sha256": "67bd85e9f7abdae32df3df42ac9a0720b6a0f708a5c9550f35c0544df8408306",
+  "native_source": "Templot5 5.62.a two-turnout 1:7.10 regular automatic-entry trial",
+  "native_timber_bodies": 168,
+  "method": "Intersect the four outline strokes of each rectangular timber; intersect the resulting bodies between the two templates.",
+  "source_xy_resolution_mm": 0.01,
+  "plotted_overlap_area_threshold_mm2": 0.1,
+  "plotted_overlaps": [
+    {
+      "yard_id": "1.E2",
+      "up_id": "2.X9",
+      "area_mm2": 4.14955,
+      "polygon_mm": [
+        [
+          1168.05,
+          275.0
+        ],
+        [
+          1168.05,
+          270.71959
+        ],
+        [
+          1168.89342,
+          270.67288
+        ],
+        [
+          1169.13361,
+          275.0
+        ]
+      ]
+    },
+    {
+      "yard_id": "1.E3",
+      "up_id": "2.X8",
+      "area_mm2": 1.53298,
+      "polygon_mm": [
+        [
+          1178.05,
+          275.0
+        ],
+        [
+          1178.05,
+          270.24336
+        ],
+        [
+          1178.27237,
+          270.23388
+        ],
+        [
+          1178.47136,
+          275.0
+        ]
+      ]
+    },
+    {
+      "yard_id": "1.X8",
+      "up_id": "2.E4",
+      "area_mm2": 1.04234,
+      "polygon_mm": [
+        [
+          1136.05,
+          249.07525
+        ],
+        [
+          1136.05,
+          251.0
+        ],
+        [
+          1135.58981,
+          251.0
+        ],
+        [
+          1135.41244,
+          249.13654
+        ]
+      ]
+    }
+  ],
+  "smaller_overlap": {
+    "yard_id": "1.E5",
+    "up_id": "2.X6 - C",
+    "area_mm2": 0.01084
+  },
+  "chair_footprints_in_export": false
+}

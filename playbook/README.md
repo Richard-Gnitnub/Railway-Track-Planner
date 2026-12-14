@@ -9,6 +9,7 @@ An illustrated reference for planning model railway turnouts, crossovers and jun
 | [Turnout geometry](turnout-geometry.md) | Identify the rails, toe, heel, fine point and actual nose. Read a designation, find the right radius and separate hand from facing. |
 | [Configurations and crossovers](configurations.md) | Compare ordinary, curved, spaced opposing and scissors crossovers. Trace legal moves, reverse curves and shared track. |
 | [Modelling adaptations](modelling-adaptations.md) | Choose regular, generic, curviform or parallel crossing geometry. Fit curved or Y-shaped formations and check what can be built. |
+| [Timbering straight track, turnouts and crossovers](timbering.md) | Read the tighter sleeper spacing at a panel joint, compare turnout styles and find clashes in the native XO3 timber sets. |
 | [Worked Maryport XO3 comparison](maryport-xo3-worked-example.md) | Compare regular and curviform yard-side vees against an exact, fixed layout reference. |
 | [Full Maryport XO3 fit](maryport-xo3-full-fit.md) | Compare both native two-turnout assemblies and measured joins against the frozen R13 connector. |
 | [Layout planning worksheet](planning-worksheet.md) | Record fixed alignment, required movements, candidate templates and the checks that decide between them. |
@@ -21,4 +22,4 @@ An illustrated reference for planning model railway turnouts, crossovers and jun
 
 **Templot starting point.** For an ordinary crossover between adjacent roads, start with a regular V-crossing and set the road spacing. For a branch that needs to peel away, test whether a curviform V-crossing improves the actual exit. Plot both options against the same fixed interfaces. The form of the vee and the curvature of the entire host turnout are separate choices. [Templot Companion crossing forms](https://85a.uk/templot/companion/real_track.php) · [Martin Wynne’s crossover and diverging-branch guidance](https://85a.uk/templot/archive/topics/topic_3198.php)
 
-The figures are original planning schematics. Their angles and dimensions are illustrative. See the linked Templot and wheel-and-track sources before specifying construction geometry. To regenerate the SVG assets, run `python3 illustrations.py` from the playbook directory.
+Figure captions identify schematic diagrams, prototype dimensions and measured trial geometry. To regenerate the introductory schematics, run `python3 illustrations.py` from the playbook directory.

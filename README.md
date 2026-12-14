@@ -11,7 +11,7 @@ Railway Track Planner keeps a model railway’s accepted geometry in version-con
 | Maryport turnout and lift-out operation | Modelled on R13 | Eight turnout toes connect explicit routes. Both main lines cross the fitted insert with the door closed. Removing the insert blocks both spans and clears the nominal door sweep. [Review](docs/evidence/maryport-r13/README.md) |
 | Maryport XO3 native fit | Both vee forms tested | The regular 1:7.10 automatic-entry pair fits the frozen connector best. The raised-track build uses the board seam as a drawing reference. Switch and crossing detail remains open. [Illustrated fit](playbook/maryport-xo3-full-fit.md) |
 | Barrow R17 | Native source verified | Approved FreeCAD source and independent constraints retained. Planner port mapping remains open. [Barrow source](layouts/barrow/README.md) |
-| Pointwork planning playbook | Illustrated asset set | Turnout anatomy, crossover configurations, curviform and other V-crossing forms, and a reusable planning worksheet. [Pointwork playbook](playbook/README.md) · [Worked Maryport XO3 example](playbook/maryport-xo3-worked-example.md) |
+| Pointwork planning playbook | Illustrated asset set | Turnout anatomy, crossover configurations, curviform and other V-crossing forms, and a reusable planning worksheet. [Pointwork playbook](playbook/README.md) · [Timbering chapter](playbook/timbering.md) · [Worked Maryport XO3 example](playbook/maryport-xo3-worked-example.md) |
 | Layout patterns and skills | Available | Five planning patterns and eight project skills. [Layout patterns](docs/playbooks/README.md) · [Maryport skills review](docs/skills-review.md) |
 
 ## Maryport R13 nominal operation
