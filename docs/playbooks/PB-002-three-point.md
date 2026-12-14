@@ -39,7 +39,20 @@ Record the approach and staging arrangement, longest scheduled train, stock leng
 
 The [dimensioned ladder example](PB-002-worked-ladder.md) fits measured B6–B8 templates to a shelf and compares radius and standing length on the same drawing scale.
 
-The [curved Victoria Park and Newcastle Haymarket examples](PB-002-curved-terminals.md) apply the same limits to the published track arrangements, with a 600 mm overall depth cap.
+## Compare the Futers arrangements
+
+Use the move the layout needs to choose a starting plan. The dimensioned studies use 00-BF, a 600 mm overall depth cap, a 500 mm minimum running radius and B6–B8 turnout families. The schematic studies identify what to fit and measure in TrackTemplate.
+
+| Arrangement | Move the plan illustrates | Study |
+| --- | --- | --- |
+| Victoria Park, Ian Futers | A station pilot works from a pocket beside unequal berths on a single approach. | [Dimensioned curves](PB-002-curved-terminals.md#victoria-park) |
+| Newcastle Haymarket, Ian Futers | Two approaches serve an island platform. One approach provides the reversal between platform faces. | [Dimensioned curves](PB-002-curved-terminals.md#newcastle-haymarket) |
+| Gallowgate, Ian Futers | A hidden sector plate lets the train engine reach the bypass beyond the platform. | [Dimensioned curve and release check](PB-002-gallowgate-worked.md) |
+| Fisherrow Yard, Ian Futers | Two locomotives use the Victoria Park arrangement to hand over wagons in a harbour goods yard. | [Futers’s layouts](PB-002-futers-originals.md#fisherrow-yard) |
+| Ashleigh, Ian Futers | Passenger and goods workings share a compact branch terminus with a cattle dock. | [Futers’s layouts](PB-002-futers-originals.md#ashleigh) |
+| Glen Bogle, Ian Futers | Dedicated goods roads and a three-road traverser support mixed traffic. | [Futers’s layouts](PB-002-futers-originals.md#glen-bogle) |
+| Double-track Victoria Park, East Surrey N Gauge | A fourth turnout enables a second approach to the terminus. | [Double-track approach](PB-002-futers-adaptations.md#victoria-park-with-a-double-track-approach) |
+| Newcastle Haymarket tram terminal, Chris Mears | Self-propelled trams use a symmetrical turnout to reach both faces. | [Tram terminal](PB-002-futers-adaptations.md#newcastle-haymarket-as-an-n-scale-tram-terminal) |
 
 ## Compare the published layouts
 
