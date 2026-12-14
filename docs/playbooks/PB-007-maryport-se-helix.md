@@ -45,6 +45,28 @@ Both 95 mm options give 285 mm of core rise over three turns and retain the 1,25
 
 To test a combination, select the longer oval and enter an 8 mm deck stack. With the other defaults, the active margin becomes **9.9 mm**. The assumed R13 shelf then leaves almost the same margin as the tightest new-deck gap.
 
+## Support the longer oval and reach the lower staging
+
+Open the [longer oval in the checker](../../playbook/assets/maryport-se-helix.html#cassette-longer) to see the support positions and switch between reaching in from the aisle and drawing out the staging tray. This study uses 95 mm pitch, 2.00%, and the **12 mm** railhead-to-underside stack. The lower staging sits **415 mm below the R13 trial railhead** with the upper mouth set at −115 mm.
+
+![Room plan marking trial helix and feed supports, with a transverse section through the fixed and extended lower staging](../../playbook/assets/maryport-se-helix-access.svg)
+
+### Keep the bearings beside the rail
+
+Eight trial post footprints, each 40 × 40 mm, sit inside the oval opening. Their short bearings pick up the inner edge of the deck. The closest proposed post sits **34.6 mm** outside the 27 mm half-width trial stock envelope, and the closest bearing stays **10.4 mm** outside it in plan. Extending bearing H8 by 23 mm intrudes **12.3 mm** into the envelope. The two west-side posts leave a **350 mm** span without posts in the service bay below the lowest deck. That bay is a place to check under-deck access, with the helix track above its entrance.
+
+Use two aisle-side support reservations for the upper cassette lead. F1 and F2 sit at x=1,360 mm and y=1,250 and 1,510 mm, west of the lead. The bearings end at x=1,412 mm. The tightest vertical pass is near where that lead crosses above the oval. With 70 mm stock and 5 mm allowance, the 12 mm stack leaves **5.9 mm** margin. An added **8 mm** bracket or wire duct over that stock envelope fails by **2.1 mm**. Keep cross-members and wiring off the underside at this pass.
+
+The footprints and bearing tips are space reservations. The longest interval between trial bearing stations is about **800 mm** along the helix centreline. Survey existing legs and use that interval for the carrier and deflection checks. At the default 40 mm R13 underside, even the highest reserved helix bearing sits at least 87 mm below it where the plans overlap. The real underside, brace positions, loads and fastenings need site measurements and structural design.
+
+### Reach in or draw out
+
+The straight lower road runs under the west side at x=250, from y=900 to y=2,180 mm. Reach from the fascia to the rail is **243–299 mm** in plan. Allow **326 mm** to reach the far side of stock on the straight and about **334 mm** at the covered return, including the sampling allowance. Start with a fixed road and removable front cover if a mock-up confirms comfortable recovery and coupling. Keep the front free of vertical supports and braces. With the trial 40 mm underside, the nominal opening above the lower rail is **375 mm**. Enter the depth to the lowest measured bracket or fascia edge at the working position. [NMRA layout access and maintenance guidance](https://www.nmra.com/beginners-guide-part-2-layout-planning)
+
+The draw-out alternative moves a **100 mm** wide tray **375 mm** east. That clears the most projecting fascia by **26 mm**. A 250 mm stroke leaves the rear edge about **99 mm** behind the fascia. At full travel the tray leaves **725 mm** to the oval and **665 mm** to the trial feed posts. Those are projected plan gaps with the tray extended. Survey the actual access path and keep it clear when servicing the train.
+
+Withdraw the tray only once the whole train is on it and the approach is isolated and protected. Provide positive stops in the open position and repeatable rail alignment and locking when closed. Reserve the wall-side line behind the tray for support, keeping the aisle-facing opening clear. Confirm access to both tray ends, the lower curve and the electrical connections. The 1,250 mm usable road fits the historical 1,173.6 mm train plus 20 mm stopping allowance, with **56 mm** spare.
+
 ## Verify the assets
 
 ```sh
