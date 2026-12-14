@@ -39,6 +39,8 @@ Record the approach and staging arrangement, longest scheduled train, stock leng
 
 The [dimensioned ladder example](PB-002-worked-ladder.md) fits measured B6–B8 templates to a shelf and compares radius and standing length on the same drawing scale.
 
+The [curved Victoria Park and Newcastle Haymarket examples](PB-002-curved-terminals.md) apply the same limits to the published track arrangements, with a 600 mm overall depth cap.
+
 ## Compare the published layouts
 
 East Surrey N Gauge discusses three layouts by Ian Futers and illustrates a later curved Haymarket iteration. Mears’s Victoria Park studies show how a broad S-curve consumed room for pointwork. He tried placing the three turnouts first, then fitted the platforms to that arrangement. Use the same train and staging constraints when comparing the straight and curved footprints. [East Surrey N Gauge, *The three-point trick*](https://esngblog.com/2020/10/27/the-three-point-trick/) · [Prince Street, *Variations on Victoria Park*](https://princestreet.wordpress.com/2013/08/20/variations-on-victoria-park/)
