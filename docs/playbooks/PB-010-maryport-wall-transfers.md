@@ -95,11 +95,11 @@ Set the route before sending a train into either singled approach, and hold oppo
 
 ### Keep the wall-side road on the north board
 
-The wall-side track on the north board lies at y = 3,157.5 mm, **52.5 mm** closer to the wall than the inner track. The accepted source labels these rails Down and Up respectively. This proposal follows the physical wall-side track on the north board and retains the existing south-board single route from XO1. [North wall-side option in the checker](../../playbook/assets/maryport-wall-routes.html#east-class37-north-wall)
+The straight road through the proposed north turnout is the wall-side **Up to Carlisle**. It lies at y = 3,157.5 mm, **52.5 mm** closer to the wall than the inner track. The accepted R13 source labels this physical line Down. The south-board single route from XO1 stays in place. [North wall-side option in the checker](../../playbook/assets/maryport-wall-routes.html#east-class37-north-wall)
 
-![The north wall-side proposal with a close-up of the transfer after XO2 and the north lift approach](../../playbook/assets/maryport-class37-north-wall.svg)
+![The north wall-side proposal with close-ups of the single turnout replacing XO2 and the north lift approach](../../playbook/assets/maryport-class37-north-wall.svg)
 
-Keep XO2's routing. From its shared outward leg, a **465.0 mm** run with R600 reverse curves and a 305 mm tangent shifts the single line 52.5 mm towards the wall. This leaves **21.4 mm** of straight between XO2's toe and the new curves, and **21.4 mm** between the curves and the fixed door joint. Continue over the fitted wall-side rail of the door insert. The door stays closed for this route. The two superseded parallel stretches in the transition area are out of through service. Check the actual XO2 switch footprint and rail joints in detailed design.
+Replace XO2 with **one turnout**. The inner road follows its existing curve into a tangent and an R1,200 turnout curve. The branch gives a nominal **1:8** angle at the crossing. The turnout toe sits **77 mm** before the door joint. The single main runs through the fitted wall-side door insert, with the door closed for traffic. The junction farther east still selects the scenic coast or the lift. Fit the switch, vee and joints in TrackTemplate before cutting the rails.
 
 The tray stays level and runs at **1.95° in plan** along the east shelf. The **1,330 mm raw** deck gives **1,300 mm usable** after end reserves, leaving **60 mm** after the 1,220 mm coupled train and the 20 mm stop allowance. This adds 50 mm of raw and usable length to the previous singled trial. The straight starts tangentially on the existing proposed south curve about 28 mm before its former endpoint, on the east shelf. The south-board route and its connection at XO1 stay in place. The widened shelf and central sea wall stay within the existing study footprint.
 

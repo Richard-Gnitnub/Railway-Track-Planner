@@ -178,9 +178,9 @@ def north_wall_option(reference: Reference) -> dict:
         "id": "east-class37-north-wall",
         "title": "Class 37 + 3 Mk3s · north wall-side single",
         "summary": (
-            "Keep XO2 and slew its single common road to the north wall-side track, labelled Down in R13. "
-            "Keep the previous south-board route. Split each end into a coastal road and a concealed "
-            "one-road lift. The lift stays straight and turns 1.95° towards the wall in plan."
+            "Replace XO2 with one turnout. The wall-side Up to Carlisle is the straight road through the door "
+            "insert, and the inner road joins through the diverging leg. Keep the previous south-board route. "
+            "At the east shelf the line splits into the coast and a straight concealed lift angled 1.95° in plan."
         ),
         "shapes": [
             *(
@@ -240,8 +240,8 @@ def north_wall_option(reference: Reference) -> dict:
         "detailViews": [
             {
                 "id": "north-board",
-                "label": "North board · XO2 and wall-side insert",
-                "bounds": [900, 2710, 2390, 3340],
+                "label": "North board · single turnout and door insert",
+                "bounds": [485, 2710, 2390, 3340],
             },
             *(view for view in option["detailViews"] if view["id"] in ("south-board", "south")),
             {

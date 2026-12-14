@@ -1,9 +1,10 @@
-"""Keep XO2 and drift its common road onto the north wall-side door rail."""
+"""Replace XO2 with one north turnout on the wall-side through road."""
 
-from math import cos, floor, pi, sin
+from itertools import accumulate, pairwise
+from math import atan, cos, floor, sin, tan
 
-from maryport_class37_scene import COACH_BODY_MM, coach_band
-from maryport_class37_single import anchor_station, sampled, section_trace
+from maryport_class37_scene import coach_band
+from maryport_class37_single import SAMPLE_STEP, anchor_station, sampled, section_trace
 from maryport_east_lift_connection import check, distance, shape
 from maryport_se_helix import RADIUS, STATE, Reference, compact
 from maryport_se_helix_supports import inside
@@ -13,73 +14,93 @@ from railway_track_planner.maryport_operations import MaryportOperations, load_o
 from railway_track_planner.model import Connection
 from railway_track_planner.operations import Traversal, find_traversal_path
 
+BRANCH_RADIUS = 1200.0
+TARGET_CROSSING_NUMBER = 8
+INNER_SEARCH_MM = 180.0
+OUTLINE_TOLERANCE = 0.02
 
-def _curves(toe: Point, joint: Point) -> tuple[Arc, Line, Arc]:
-    """Centre a tangent reverse curve with a full coach-body straight."""
-    offset = joint.y - toe.y
-    low, high = 0.0, pi / 4
-    for _ in range(52):
-        middle = (low + high) / 2
-        rise = 2 * RADIUS * (1 - cos(middle)) + COACH_BODY_MM * sin(middle)
-        if rise < offset:
-            low = middle
-        else:
-            high = middle
-    angle = (low + high) / 2
-    run = 2 * RADIUS * sin(angle) + COACH_BODY_MM * cos(angle)
-    margin = (joint.x - toe.x - run) / 2
-    if offset <= 0 or margin <= 0:
-        raise ValueError("The north wall-side drift no longer fits the fixed tangent window")
-    start = Pose(Point(toe.x + margin, toe.y), 0)
-    first = Arc(start, RADIUS * angle, 1 / RADIUS)
-    tangent = Line(first.end, COACH_BODY_MM)
-    last = Arc(tangent.end, RADIUS * angle, -1 / RADIUS)
-    if last.end.point.distance_to(Point(joint.x - margin, joint.y)) > 1e-6:
-        raise ValueError("The drift misses the accepted wall-side tangent")
-    return first, tangent, last
+
+def _inner_join(up: Polyline, former_inner_toe: float) -> tuple[float, Pose]:
+    """Find the imported west curve chord nearest the nominal vee heading."""
+    chords = list(pairwise(up.points))
+    stations = list(accumulate((a.distance_to(b) for a, b in chords), initial=0.0))
+    desired = atan(1 / TARGET_CROSSING_NUMBER)
+    joins = (
+        (station, up.pose_at(station))
+        for a, b in pairwise(stations)
+        if former_inner_toe - INNER_SEARCH_MM < (station := (a + b) / 2) < former_inner_toe
+    )
+    return min(joins, key=lambda candidate: abs(angle_delta(candidate[1].heading, desired)))
+
+
+def _turnout_branch(inner: Pose, wall_y: float, gauge: float) -> tuple[Line, Arc, Point]:
+    """Fit a tangent and closure arc, with the nominal vee on the tangent."""
+    heading = inner.heading
+    rise = wall_y - inner.y
+    curve_rise = BRANCH_RADIUS * (1 - cos(heading))
+    tangent = (rise - curve_rise) / sin(heading)
+    vee = (rise - gauge / 2 * (1 + 1 / cos(heading))) / sin(heading)
+    if not 0 < vee < tangent:
+        raise ValueError("The north turnout vee no longer lies on the diverging tangent")
+    lead = Line(inner, tangent)
+    closure = Arc(lead.end, BRANCH_RADIUS * heading, -1 / BRANCH_RADIUS)
+    # Offset the tangent centreline analytically to the inner branch's wall-side gauge line.
+    crossing = Point(inner.x + vee * cos(heading), wall_y - gauge / 2)
+    return lead, closure, crossing
 
 
 def _verify_moves(
-    operations: MaryportOperations, start: float, finish: float, length: float
+    operations: MaryportOperations, inner_join: float, toe_station: float, branch_length: float
 ) -> None:
-    """Test the two north feeders independently of the rest of the room loop."""
+    """Test the two west feeders against the single turnout and removable insert."""
     sections = {section.id: section for section in operations.sections}
-    inner, outer = sections["UP.route.2"], sections["DOWN.route.5"]
-    proposed = [
-        sections[route].traversal() for route in ("UP.route.1", "DOWN.route.4", "XO2.route")
+    inner = sections["UP.route.1"]
+    normal, common = sections["DOWN.route.4"], sections["DOWN.route.5"]
+    insert = sections["NE-DOWN.insert"].traversal()
+    routes = [
+        Traversal(
+            "north.inner.feeder", inner.entry, "north.inner.west", inner_join - inner.start_mm
+        ),
+        Traversal(
+            "north.turnout.diverge", "north.inner.east", "north.turnout.branch", branch_length
+        ),
+        Traversal(
+            "north.outer.normal",
+            normal.entry,
+            "north.turnout.normal",
+            toe_station - normal.start_mm,
+        ),
+        Traversal(
+            "north.outer.common", "north.turnout.common", common.exit, common.end_mm - toe_station
+        ),
     ]
-    proposed.extend(
-        (
-            Traversal("north.inner.stub", inner.entry, "north.inner.end", start - inner.start_mm),
-            Traversal("north.wall.drift", "north.drift.start", "north.drift.end", length),
-            Traversal("north.outer.stub", "north.outer.start", outer.exit, outer.end_mm - finish),
-        )
-    )
     links = (
         *operations.connections,
-        Connection("north.inner.end", "north.drift.start"),
-        Connection("north.drift.end", "north.outer.start"),
+        Connection("north.inner.west", "north.inner.east"),
+        Connection("north.turnout.normal", "north.turnout.common"),
+        Connection("north.turnout.branch", "north.turnout.common"),
     )
+    east = insert.exit
     for fitted in (True, False):
-        active = [*proposed, sections["NE-DOWN.insert"].traversal()] if fitted else proposed
-        east = "NE-DOWN.east.deck"
+        active = [*routes, insert] if fitted else routes
         ports = {east, *(port for route in active for port in (route.entry, route.exit))}
-        for west, uses_xo2 in (("UP.start", False), ("T2.common", True)):
+        for west, diverges in ((inner.entry, True), (normal.entry, False)):
             for a, b in ((west, east), (east, west)):
-                move = find_traversal_path(active, links, ports, a, b)
-                if not fitted:
-                    if move is not None:
-                        raise ValueError("The north route requires the fitted wall-side door span")
-                    continue
-                if move is None:
-                    raise ValueError("A west approach lost its route to the wall-side insert")
-                steps = {step.route for step in move.steps}
-                if "north.wall.drift" not in steps or ("XO2.route" in steps) != uses_xo2:
-                    raise ValueError("A north approach no longer follows the intended XO2 movement")
+                path = find_traversal_path(active, links, ports, a, b)
+                if (path is not None) != fitted:
+                    raise ValueError(
+                        "The north turnout movement disagrees with the door insert state"
+                    )
+                if path is not None:
+                    uses_branch = any(step.route == "north.turnout.diverge" for step in path.steps)
+                    if uses_branch != diverges:
+                        raise ValueError("The north feeder uses the wrong turnout road")
+        if find_traversal_path(active, links, ports, inner.entry, normal.entry) is not None:
+            raise ValueError("The turnout cannot link its two west feeders without a reversal")
 
 
 def north_wall_connection(reference: Reference, north_toe: Point | None = None) -> dict:
-    """Retain both feeders at XO2 and join the accepted wall-side door span."""
+    """Fit the north turnout and retain the accepted wall-side door route."""
     operations = load_operations(STATE)
     routes = {
         route.id: route.curves[0]
@@ -88,29 +109,34 @@ def north_wall_connection(reference: Reference, north_toe: Point | None = None) 
     }
     up, down = routes["UP.route"], routes["DOWN.route"]
     if not isinstance(up, Polyline) or not isinstance(down, Polyline):
-        raise ValueError("The drift fit needs the accepted sampled main lines")
-    xo2_up = next(turnout for turnout in operations.turnouts if turnout.id == "XO2-UP")
-    xo2_down = next(turnout for turnout in operations.turnouts if turnout.id == "XO2-DOWN")
+        raise ValueError("The north turnout fit needs the accepted sampled main lines")
+    former_inner = next(turnout for turnout in operations.turnouts if turnout.id == "XO2-UP")
+    former_outer = next(turnout for turnout in operations.turnouts if turnout.id == "XO2-DOWN")
     inner_joint = next(span for span in operations.lift_out_spans if span.route == "UP.route")
     outer_joint = next(span for span in operations.lift_out_spans if span.route == "DOWN.route")
-    toe = up.pose_at(xo2_up.station_mm).point
     joint = down.pose_at(outer_joint.start_mm).point
-    curves = _curves(toe, joint)
-    start, finish = curves[0].start.point, curves[-1].end.point
-    start_mm = anchor_station(reference.tracks["UP"], start)
-    finish_mm = anchor_station(reference.tracks["DOWN"], finish)
-    if (
-        abs(angle_delta(up.pose_at(start_mm).heading, curves[0].start.heading)) > 1e-6
-        or abs(angle_delta(down.pose_at(finish_mm).heading, curves[-1].end.heading)) > 1e-6
-    ):
-        raise ValueError("The north wall-side drift no longer joins two eastward tangents")
 
-    points = sampled(curves)
-    board = reference.features["FIXED-BOARD"]
-    door = compact(reference.features["NE-DOOR-SWING"], 0.02)
-    door_clear = floor(min(distance(point, door) for point in points) - coach_band(RADIUS) - 1.02)
-    if door_clear <= 0 or not all(inside(point, board) for point in points):
-        raise ValueError("The drift leaves the fixed board or approaches the door sweep")
+    inner_station, inner = _inner_join(up, former_inner.station_mm)
+    lead, closure, crossing = _turnout_branch(inner, joint.y, operations.layout.profile.gauge_mm)
+    toe = closure.end.point
+    toe_station = anchor_station(reference.tracks["DOWN"], toe)
+    if toe_station >= outer_joint.start_mm or abs(down.pose_at(toe_station).heading) > 1e-8:
+        raise ValueError("The north turnout needs the wall-side tangent west of the door joint")
+    if BRANCH_RADIUS < RADIUS:
+        raise ValueError("The north turnout closure radius is too tight")
+
+    points = sampled((lead, closure))
+    board = compact(reference.features["FIXED-BOARD"], OUTLINE_TOLERANCE)
+    door = compact(reference.features["NE-DOOR-SWING"], OUTLINE_TOLERANCE)
+    budget = coach_band(RADIUS) + SAMPLE_STEP / 2 + OUTLINE_TOLERANCE
+    board_clear, door_clear = (
+        floor(min(distance(point, outline) for point in points) - budget)
+        for outline in (board, door)
+    )
+    if min(board_clear, door_clear) <= 0 or not all(inside(point, board) for point in points):
+        raise ValueError(
+            "The north turnout branch leaves the fixed board or approaches the door sweep"
+        )
     north_end = (
         outer_joint.end_mm
         if north_toe is None
@@ -118,63 +144,57 @@ def north_wall_connection(reference: Reference, north_toe: Point | None = None) 
     )
     if north_end < outer_joint.end_mm:
         raise ValueError("The wall-side east junction lies on the removable door span")
-    length = sum(c.length for c in curves)
-    _verify_moves(operations, start_mm, finish_mm, length)
+    branch_length = lead.length + closure.length
+    _verify_moves(operations, inner_station, toe_station, branch_length)
 
-    through = [
-        *section_trace(up, xo2_up.station_mm, start_mm),
-        *points[1:],
-        *section_trace(down, finish_mm, north_end)[1:],
-    ]
-    entry_margin = start.x - toe.x
-    joint_margin = joint.x - finish.x
+    crossing_number = 1 / tan(inner.heading)
+    joint_margin = joint.x - toe.x
     return {
-        "start_xy": (start.x, start.y),
-        "end_xy": (finish.x, finish.y),
-        "usable_window": joint.x - toe.x,
-        "run_mm": finish.x - start.x,
-        "rail_mm": length,
-        "toe_margin_mm": entry_margin,
+        "inner_join_xy": (inner.x, inner.y),
+        "turnout_xy": (toe.x, toe.y),
+        "crossing_xy": (crossing.x, crossing.y),
+        "crossing_number": crossing_number,
+        "branch_radius_mm": BRANCH_RADIUS,
+        "tangent_mm": lead.length,
+        "rail_mm": branch_length,
+        "run_mm": toe.x - inner.x,
         "joint_margin_mm": joint_margin,
+        "board_clear_mm": board_clear,
         "door_clear_mm": door_clear,
         "shapes": [
             shape(
                 "single-approach",
-                "North single road from XO2 via the wall-side fitted insert",
-                compact(through),
+                "Up to Carlisle · continuous wall-side main via the fitted door insert",
+                compact(section_trace(down, former_outer.station_mm, north_end)),
             ),
-            shape(
-                "turnout",
-                "Existing XO2, with both west feeder roads",
-                compact(reference.tracks["XO2"]),
-            ),
-            shape("approach", "Plain R600 wallward drift on the fixed board", compact(points)),
+            shape("turnout", "Single north turnout · inner west feeder", compact(points)),
+            shape("withdrawn", "Former XO2 crossover", compact(reference.tracks["XO2"])),
             shape(
                 "withdrawn",
-                "Former direct outer leg east of XO2, unavailable before the drift joins",
-                compact(section_trace(down, xo2_down.station_mm, finish_mm)),
-            ),
-            shape(
-                "withdrawn",
-                "Former inner road through the door, unavailable after the wallward drift",
-                compact(section_trace(up, start_mm, inner_joint.end_mm)),
+                "Former inner east road through the door after the feeder diverges",
+                compact(section_trace(up, inner_station, inner_joint.end_mm)),
             ),
         ],
         "checks": [
             check(
-                "North wall-side single connection",
-                f"Shift {joint.y - toe.y:.1f} mm wallward on two R600 bends with a {COACH_BODY_MM} mm "
-                f"intermediate tangent. The drift uses {finish.x - start.x:.1f} of {joint.x - toe.x:.1f} mm, "
-                f"leaving {entry_margin:.1f} mm after the XO2 toe and {joint_margin:.1f} mm before the door joint. "
-                f"Its trial stock envelope clears the door sweep by at least {door_clear} mm on the fixed board.",
+                "Single north turnout",
+                f"Keep the wall-side Up to Carlisle as the straight main. The inner feeder meets it at "
+                f"({toe.x:.1f}, {toe.y:.1f}), {joint_margin:.1f} mm west of the door joint. "
+                f"The branch has a {lead.length:.0f} mm tangent and an R{BRANCH_RADIUS:.0f} closure. "
+                f"The nominal vee is 1:{crossing_number:.2f} RAM.",
                 "pass",
             ),
             check(
-                "XO2 and the fitted wall-side insert",
-                "Both west feeders reach the wall-side door rail in both directions through the common road. "
-                "The outer feeder crosses existing XO2 before the drift. Fit the wall-side insert and close the door to run. "
-                "Verify the XO2 hardware, rail-end work and actual coach swept clearance at detailed design.",
-                "review",
+                "North turnout stock envelope",
+                f"Trial stock on the new branch has at least {board_clear} mm to the fixed-board edge "
+                f"and {door_clear} mm to the door sweep.",
+                "pass",
+            ),
+            check(
+                "North-board movements and fitted insert",
+                "The outer feeder takes the normal road. The inner feeder takes the diverging road. "
+                "Both can use the fitted wall-side insert in either direction with the door closed. "
+                "Confirm switch and vee details, fouling points and coupled-stock clearance in TrackTemplate.",
             ),
         ],
     }

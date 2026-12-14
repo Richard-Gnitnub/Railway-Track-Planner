@@ -6,7 +6,7 @@ from illustrations import document, label, panel, rail
 from maryport_wall_routes_drawing import BASE, WELL, filled, option_overlay, path, plan
 
 
-def detail(study: dict, option: dict, name: str, bounds: list[int], left: int) -> str:
+def detail(study: dict, option: dict, name: str, bounds: list[int], left: int, caption: str) -> str:
     west, south, east, north = bounds
     scale = min(315 / (east - west), 366 / (north - south))
     width, height = (east - west) * scale, (north - south) * scale
@@ -36,6 +36,7 @@ def detail(study: dict, option: dict, name: str, bounds: list[int], left: int) -
             "</g>",
             rail(f"M {left + 22} 601 h {100 * scale:.2f}", BASE, 1.2),
             label(round(left + 29 + 100 * scale), 605, "100 mm", "small"),
+            label(left + 22, 635, caption, "small"),
         )
     )
 
@@ -57,15 +58,29 @@ def class37_north_wall_svg(study: dict) -> str:
         1188,
         760,
         "Maryport R13 · north wall-side approach",
-        "XO2 feeds the wall-side road before the door. The proposal keeps the south board route.",
+        "One turnout replaces XO2. The wall-side Up to Carlisle is straight through the north throat.",
         plan(study, option, 36, "Wall-side proposal", capacity + " " + status)
-        + detail(study, option, "XO2 · north board", [330, 2700, 1730, 3340], 415)
-        + detail(study, option, "North lift approach", [2180, 2000, 2750, 3010], 794)
+        + detail(
+            study,
+            option,
+            "North board turnout",
+            [330, 2700, 1730, 3340],
+            415,
+            "Straight road · Up to Carlisle",
+        )
+        + detail(
+            study,
+            option,
+            "North lift approach",
+            [2180, 2000, 2750, 3010],
+            794,
+            "East-shelf junction · coast or lift",
+        )
         + label(
             45,
             728,
-            "Grey · accepted R13   Brown · crossovers   Green · single route and lift   Purple dash · new leads   Blue · coast",
+            "Grey · accepted R13   Brown · pointwork   Green · single route and lift   Purple dash · new leads   Blue · coast",
             "small",
         ),
-        description="Whole-room comparison and close-ups of the wall-side north transfer at XO2 and the north lift approach.",
+        description="Whole-room comparison and close-ups of the turnout replacing XO2 and the north lift approach.",
     )
