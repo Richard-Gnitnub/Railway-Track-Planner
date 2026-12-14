@@ -35,11 +35,12 @@ legend { padding: 0 6px; font-weight: 700; }
 .field { display: grid; align-content: start; gap: 5px; min-width: 0; }
 label { font-weight: 650; }
 select { width: 100%; min-width: 0; background: var(--card); border: 1px solid #819287; border-radius: 7px; padding: 8px; color: var(--ink); font: inherit; }
-:is(select, button, summary):focus-visible { outline: 2px solid var(--stage); outline-offset: 3px; }
+:is(input, select, button, summary):focus-visible { outline: 2px solid var(--stage); outline-offset: 3px; }
 .study { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 14px; }
 .card { min-width: 0; background: var(--card); padding: 17px 18px; }
 .card h2 { margin-bottom: 6px; }
 .caption, .source { color: var(--muted); font-size: .88rem; }
+.plan-view-field { margin-top: 10px; max-width: 250px; }
 .map { width: 100%; height: auto; display: block; margin: 7px auto 0; max-width: 500px; }
 .map text { fill: var(--muted); font: 12px system-ui, sans-serif; }
 .levels-card { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 12px; }
@@ -63,6 +64,13 @@ select { width: 100%; min-width: 0; background: var(--card); border: 1px solid #
 .check dt { font-weight: 680; }
 .check dd { margin: 0; color: var(--muted); grid-column: 1 / -1; }
 .check .check-result { font-size: .83rem; font-weight: 700; }
+.train-fit { margin: 3px 0 13px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 11px 11px; }
+.train-fit label { display: block; }
+.train-fit input { display: block; width: 9em; max-width: 100%; margin: 3px 0 8px; border: 1px solid #819287; border-radius: 5px; padding: 5px 7px; font: inherit; color: var(--ink); background: var(--card); }
+.train-presets { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+.train-presets button { border: 1px solid #a6b3a6; border-radius: 5px; padding: 3px 7px; color: var(--ink); background: #f8f7ed; cursor: pointer; font: inherit; font-size: .83rem; }
+.train-presets button[aria-pressed="true"] { background: #e6efe5; border-color: var(--editable); }
+.train-fit output { display: block; font-weight: 680; }
 .alternatives { margin-top: 14px; }
 summary { cursor: pointer; font-weight: 700; }
 .options { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -101,7 +109,10 @@ footer { display: grid; gap: 4px; margin: 15px 2px 0; }
 <div class="study">
 <section class="card" aria-labelledby="plan-heading">
 <h2 id="plan-heading">Room plan</h2>
-<p class="caption">North up. Every option uses the same scale.</p>
+<p class="caption" id="plan-caption">North up. Full plans use the same scale.</p>
+<div id="plan-view-control" hidden>
+<div class="field plan-view-field"><label for="plan-view">Plan view</label><select id="plan-view"></select></div>
+</div>
 <svg id="plan" class="map" viewBox="0 0 486 552" role="img" aria-labelledby="plan-title plan-description"></svg>
 <ul class="legend" id="plan-legend"></ul>
 <section id="levels-card" class="levels-card" aria-labelledby="levels-heading" hidden>
@@ -119,6 +130,17 @@ footer { display: grid; gap: 4px; margin: 15px 2px 0; }
 <h2 id="option-heading"></h2>
 <p id="option-status" class="status"></p>
 <p id="option-summary" class="condition"></p>
+<fieldset class="train-fit" id="train-fit" hidden>
+<legend>Lift length check</legend>
+<label for="coupled-length">Coupled train length (mm)</label>
+<input id="coupled-length" type="number" min="0" step="any" inputmode="decimal" aria-describedby="lift-allowance">
+<div class="train-presets">
+<button type="button" data-train-mm="1174">Compact · 1,174 mm</button>
+<button type="button" data-train-mm="1220">Long · 1,220 mm</button>
+</div>
+<p id="lift-allowance" class="caption"></p>
+<output id="train-margin" for="coupled-length"></output>
+</fieldset>
 <dl id="checks" class="checks"></dl>
 </section>
 </div>
@@ -141,7 +163,12 @@ const field = id => document.getElementById(id);
 const data = JSON.parse(field("study-data").textContent);
 const family = field("route-type");
 const choice = field("route-option");
+const viewChoice = field("plan-view");
 const plan = field("plan");
+const trainLength = field("coupled-length");
+const trainPresets = Array.from(field("train-fit").querySelectorAll("[data-train-mm]"));
+const formatMm = new Intl.NumberFormat("en-GB", { maximumFractionDigits: 1 });
+let measuredTrainLength;
 const families = {
   coastal: { title: "East coastal shelf", plural: "east coastal shelf options" },
   connection: { title: "East lift connections", plural: "east lift connections" },
@@ -158,6 +185,8 @@ const statusNames = {
 const checkNames = { pass: "Pass", fail: "Fail", review: "Review" };
 const shapeStyles = {
   "shelf-extension": { title: "Proposed shelf extension", fill: "#e7c58d", stroke: "#a87833", thick: 1.3 },
+  shore: { title: "Shore and water", fill: "#bedbe1", stroke: "#75a8b3", thick: 1 },
+  "sea-wall": { title: "Sea wall", fill: "none", stroke: "#52676a", thick: 2.1 },
   envelope: { title: "Core envelope", fill: "none", stroke: "#a86b33", thick: 1.5 },
   deck: { title: "Lift deck", fill: "#a8cdbc", stroke: "#13645b", thick: 2 },
   staging: { title: "Staging road", fill: "#d2dfeb", stroke: "#345d87", thick: 2 },
@@ -166,6 +195,7 @@ const shapeStyles = {
   cliff: { title: "Fixed cliff face", fill: "#bcb096", stroke: "#746345", thick: 2, dash: "4 3" },
   rail: { title: "Trial rails", fill: "none", stroke: "#13645b", thick: 2.1 },
   "coastal-rail": { title: "Visible coastal track", fill: "none", stroke: "#1d627e", thick: 2 },
+  turnout: { title: "Turnout road", fill: "none", stroke: "#8e462e", thick: 2, dash: "2 3" },
   intrusion: { title: "Projection into the well", fill: "url(#well-hatch)", stroke: "#992d29", thick: 2.4 }
 };
 
@@ -179,6 +209,16 @@ const scale = Math.min(420 / (east - west), 469 / (north - south));
 const left = (486 - scale * (east - west)) / 2;
 const bottom = 515 - (469 - scale * (north - south)) / 2;
 const xy = ([x, y]) => [left + (x - west) * scale, bottom - (y - south) * scale];
+const detailFrame = { x: 30, y: 46, width: 426, height: 469 };
+
+function detailProjection(bounds) {
+  const [west, south, east, north] = bounds;
+  const { x, y, width, height } = detailFrame;
+  const scale = Math.min(width / (east - west), height / (north - south));
+  const left = x + (width - (east - west) * scale) / 2;
+  const bottom = y + (height + (north - south) * scale) / 2;
+  return { scale, project: ([x, y]) => [left + (x - west) * scale, bottom - (y - south) * scale] };
+}
 
 function html(tag, text, attributes = {}) {
   const node = document.createElement(tag);
@@ -194,23 +234,28 @@ function svg(tag, attributes, title) {
   return node;
 }
 
-function drawPath(points, attributes, closed = false) {
+function drawPath(points, attributes, closed = false, project = xy) {
   if (!points?.length) return null;
-  const vertices = points.map(point => xy(point).map(value => value.toFixed(2)).join(" "));
+  const vertices = points.map(point => project(point).map(value => value.toFixed(2)).join(" "));
   return svg("path", {
     d: "M " + vertices.join(" L ") + (closed ? " Z" : ""),
     "stroke-linecap": "round", "stroke-linejoin": "round", ...attributes
   });
 }
 
-function drawFeature(group, key, attributes, closed = true) {
-  const path = drawPath(data.features[key], attributes, closed);
+function drawFeature(group, key, attributes, project, closed = true) {
+  const path = drawPath(data.features[key], attributes, closed, project);
   if (path) group.append(path);
 }
 
-function drawOption(option) {
+function drawOption(option, detail) {
+  const projection = detail ? detailProjection(detail.bounds) : { scale, project: xy };
+  const { project } = projection;
+  field("plan-caption").textContent = detail
+    ? "North up. " + detail.label + " enlarged. Read distances against the scale bar."
+    : "North up. Full plans use the same scale.";
   plan.replaceChildren(
-    svg("title", { id: "plan-title" }, displayTitle(option) + " on the Maryport R13 room plan"),
+    svg("title", { id: "plan-title" }, displayTitle(option) + " · " + (detail?.label ?? "full R13 plan")),
     svg("desc", { id: "plan-description" }, option.summary)
   );
   const definitions = svg("defs", {});
@@ -220,20 +265,26 @@ function drawOption(option) {
   hatch.append(svg("rect", { width: 6, height: 6, fill: "#efd9d3" }),
     svg("path", { d: "M 0 0 V 6", stroke: "#992d29", "stroke-width": 2 }));
   definitions.append(hatch);
+  if (detail) {
+    const clip = svg("clipPath", { id: "detail-frame" });
+    clip.append(svg("rect", detailFrame));
+    definitions.append(clip);
+  }
   plan.append(definitions);
 
+  const layers = svg("g", detail ? { "clip-path": "url(#detail-frame)" } : {});
   const backdrop = svg("g", {});
-  drawFeature(backdrop, "ROOM", { fill: "#fcf7e8", stroke: "#87978b", "stroke-width": 1.2 });
-  drawFeature(backdrop, "FIXED-BOARD", { fill: "#e3e8dc", "fill-rule": "evenodd" });
-  drawFeature(backdrop, "NE-LIFT-OUT", { fill: "#d8e0d2", stroke: "#9bac9c" });
-  drawFeature(backdrop, "FASCIA", { fill: "none", stroke: "#819285", "stroke-width": 1.1 }, false);
-  drawFeature(backdrop, "NE-DOOR-SWING", { fill: "#edd5c4", stroke: "#b17e64", "stroke-width": 1.1 });
+  drawFeature(backdrop, "ROOM", { fill: "#fcf7e8", stroke: "#87978b", "stroke-width": 1.2 }, project);
+  drawFeature(backdrop, "FIXED-BOARD", { fill: "#e3e8dc", "fill-rule": "evenodd" }, project);
+  drawFeature(backdrop, "NE-LIFT-OUT", { fill: "#d8e0d2", stroke: "#9bac9c" }, project);
+  drawFeature(backdrop, "FASCIA", { fill: "none", stroke: "#819285", "stroke-width": 1.1 }, project, false);
+  drawFeature(backdrop, "NE-DOOR-SWING", { fill: "#edd5c4", stroke: "#b17e64", "stroke-width": 1.1 }, project);
   const tracks = svg("g", { "data-layer": "accepted-tracks" });
   for (const points of Object.values(data.tracks)) {
-    const rail = drawPath(points, { fill: "none", stroke: "#617266", "stroke-width": .95, opacity: .9 });
+    const rail = drawPath(points, { fill: "none", stroke: "#617266", "stroke-width": .95, opacity: .9 }, false, project);
     if (rail) tracks.append(rail);
   }
-  plan.append(backdrop, tracks);
+  layers.append(backdrop, tracks);
 
   const overlays = svg("g", { "data-layer": "trial" });
   const legendKinds = new Map();
@@ -245,26 +296,29 @@ function drawOption(option) {
         "fill-rule": "evenodd", "fill-opacity": kind === "intrusion" ? .85 : .68
       };
       if (style.dash) attributes["stroke-dasharray"] = style.dash;
-      const path = drawPath(shape.points, attributes, shape.closed);
+      const path = drawPath(shape.points, attributes, shape.closed, project);
       if (path) {
         path.append(svg("title", {}, shape.label));
         overlays.append(path);
         legendKinds.set(kind, shape.closed || legendKinds.get(kind));
         if (kind === "intrusion" && !shape.closed) {
           for (const point of [shape.points[0], shape.points.at(-1)]) {
-            const [cx, cy] = xy(point);
+            const [cx, cy] = project(point);
             overlays.append(svg("circle", { cx, cy, r: 2.5, fill: "#fffdf5", stroke: style.stroke, "stroke-width": 1.6 }));
           }
         }
       }
     }
   }
-  plan.append(overlays);
+  layers.append(overlays);
+  plan.append(layers);
+  if (detail) plan.append(svg("rect", { ...detailFrame, fill: "none", stroke: "#a6b3a6" }));
   plan.append(svg("path", { d: "M 440 31 v -16 m -4 5 l 4 -5 l 4 5", stroke: "#42564d", fill: "none" }),
     svg("text", { x: 450, y: 28 }, "N"));
-  const bar = 500 * scale;
+  const barMm = detail ? [500, 200, 100, 50, 20, 10, 5].find(mm => mm * projection.scale <= 120) ?? 1 : 500;
+  const bar = barMm * projection.scale;
   plan.append(svg("path", { d: "M 34 537 h " + bar + " m 0 -4 v 8 M 34 533 v 8", stroke: "#42564d" }),
-    svg("text", { x: 42 + bar, y: 541 }, "500 mm"));
+    svg("text", { x: 42 + bar, y: 541 }, barMm + " mm"));
 
   const legend = [
     ["Viewing well / open room", "#fcf7e8", "#a9a392"],
@@ -320,6 +374,46 @@ function candidates() {
   return data.options.filter(option => option.family === family.value);
 }
 
+function updateTrainFit() {
+  const fit = candidates().find(option => option.id === choice.value)?.trainFit;
+  if (!fit) return;
+  const length = trainLength.valueAsNumber;
+  const valid = Number.isFinite(length) && length > 0;
+  const result = field("train-margin");
+  trainLength.setAttribute("aria-invalid", String(!valid));
+  for (const preset of trainPresets) {
+    preset.setAttribute("aria-pressed", String(valid && Number(preset.dataset.trainMm) === length));
+  }
+  if (!valid) {
+    result.dataset.result = "review";
+    result.textContent = "Enter a positive coupled length in millimetres.";
+    return;
+  }
+  const margin = fit.usable_mm - fit.stop_mm - length;
+  const magnitude = Math.abs(margin);
+  const distance = magnitude < 0.05 ? "Under 0.1 mm" : formatMm.format(magnitude) + " mm";
+  result.dataset.result = margin >= 0 ? "pass" : "fail";
+  result.textContent = margin === 0 ? "Fits exactly with the stopping allowance."
+    : distance + (margin > 0 ? " spare after the stopping allowance." : " short of the required length.");
+}
+
+function drawTrainFit(option) {
+  const fit = option.trainFit;
+  field("train-fit").hidden = !fit;
+  if (!fit) return;
+  trainLength.value = measuredTrainLength ?? fit.train_mm;
+  field("lift-allowance").textContent = formatMm.format(fit.usable_mm) + " mm usable after end reserves · "
+    + formatMm.format(fit.stop_mm) + " mm stopping allowance";
+  updateTrainFit();
+}
+
+function drawPlanViews(option) {
+  const views = option.detailViews ?? [];
+  field("plan-view-control").hidden = views.length === 0;
+  viewChoice.replaceChildren(new Option("Full plan", ""), ...views.map(view => new Option(view.label, view.id)));
+  drawOption(option);
+}
+
 function selectFamily(preferred) {
   const options = candidates();
   choice.replaceChildren(...options.map(option => new Option(displayTitle(option), option.id)));
@@ -343,8 +437,9 @@ function render() {
     return entry;
   });
   field("checks").replaceChildren(...metrics);
-  drawOption(selected);
+  drawPlanViews(selected);
   drawLevels(selected);
+  drawTrainFit(selected);
 
   field("comparison-label").textContent = "Compare " + families[family.value].plural + " (" + options.length + ")";
   field("options").replaceChildren(...options.map(option => {
@@ -379,6 +474,22 @@ family.value = first.family;
 field("source").textContent = "Accepted Maryport R13 geometry SHA-256 " + data.source;
 family.addEventListener("change", () => selectFamily());
 choice.addEventListener("change", render);
+viewChoice.addEventListener("change", () => {
+  const selected = candidates().find(option => option.id === choice.value);
+  const detail = selected.detailViews?.find(view => view.id === viewChoice.value);
+  drawOption(selected, detail);
+});
+trainLength.addEventListener("input", () => {
+  if (trainLength.valueAsNumber > 0) measuredTrainLength = trainLength.valueAsNumber;
+  updateTrainFit();
+});
+for (const preset of trainPresets) {
+  preset.addEventListener("click", () => {
+    measuredTrainLength = Number(preset.dataset.trainMm);
+    trainLength.value = measuredTrainLength;
+    updateTrainFit();
+  });
+}
 window.addEventListener("hashchange", () => {
   const linked = linkedOption();
   if (!linked) return;

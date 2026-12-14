@@ -4,6 +4,10 @@ import argparse
 import json
 from pathlib import Path
 
+from maryport_class37_double import double_option
+from maryport_class37_drawing import class37_coast_svg
+from maryport_class37_scene import add_scenic_preview
+from maryport_class37_single import single_option
 from maryport_coastal_shelf import coastal_shelf_options
 from maryport_coastal_shelf_drawing import coastal_shelf_svg
 from maryport_east_lift_connection import existing_insert, inline_connection, short_ramp
@@ -28,6 +32,8 @@ def build_study() -> dict:
         existing_insert(reference),
     ]
     options = [
+        add_scenic_preview(double_option(reference)),
+        add_scenic_preview(single_option(reference)),
         *coastal_shelf_options(reference),
         *connections,
         *elevator_options(reference),
@@ -62,6 +68,7 @@ def main() -> None:
         ("maryport-east-lift-r13.svg", east_lift_svg(study)),
         ("maryport-coastal-shelf.svg", coastal_shelf_svg(study, single=False)),
         ("maryport-coastal-single.svg", coastal_shelf_svg(study, single=True)),
+        ("maryport-class37-coast.svg", class37_coast_svg(study)),
     ):
         output = ASSETS / name
         if args.check:
