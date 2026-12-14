@@ -41,18 +41,27 @@ The [dimensioned ladder example](PB-002-worked-ladder.md) fits measured B6–B8 
 
 ## Compare the Futers arrangements
 
-Use the move the layout needs to choose a starting plan. The dimensioned studies use 00-BF, a 600 mm overall depth cap, a 500 mm minimum running radius and B6–B8 turnout families. The schematic studies identify what to fit and measure in TrackTemplate.
+Use the move the layout needs to choose a starting plan. All eight studies show measured centres, calculated body clearances and standing lengths. Depth includes staging and the complete sweep of any movable deck.
 
-| Arrangement | Move the plan illustrates | Study |
-| --- | --- | --- |
-| Victoria Park, Ian Futers | A station pilot works from a pocket beside unequal berths on a single approach. | [Dimensioned curves](PB-002-curved-terminals.md#victoria-park) |
-| Newcastle Haymarket, Ian Futers | Two approaches serve an island platform. One approach provides the reversal between platform faces. | [Dimensioned curves](PB-002-curved-terminals.md#newcastle-haymarket) |
-| Gallowgate, Ian Futers | A hidden sector plate lets the train engine reach the bypass beyond the platform. | [Dimensioned curve and release check](PB-002-gallowgate-worked.md) |
-| Fisherrow Yard, Ian Futers | Two locomotives use the Victoria Park arrangement to hand over wagons in a harbour goods yard. | [Futers’s layouts](PB-002-futers-originals.md#fisherrow-yard) |
-| Ashleigh, Ian Futers | Passenger and goods workings share a compact branch terminus with a cattle dock. | [Futers’s layouts](PB-002-futers-originals.md#ashleigh) |
-| Glen Bogle, Ian Futers | Dedicated goods roads and a three-road traverser support mixed traffic. | [Futers’s layouts](PB-002-futers-originals.md#glen-bogle) |
-| Double-track Victoria Park, East Surrey N Gauge | A fourth turnout enables a second approach to the terminus. | [Double-track approach](PB-002-futers-adaptations.md#victoria-park-with-a-double-track-approach) |
-| Newcastle Haymarket tram terminal, Chris Mears | Self-propelled trams use a symmetrical turnout to reach both faces. | [Tram terminal](PB-002-futers-adaptations.md#newcastle-haymarket-as-an-n-scale-tram-terminal) |
+| Dimensioned study | Move the plan illustrates | Depth | Running-radius floor |
+| --- | --- | ---: | ---: |
+| [Victoria Park](PB-002-curved-terminals.md#victoria-park) | A station pilot works from a pocket beside unequal berths on a single approach. | 443.5 mm | 542.0 mm |
+| [Newcastle Haymarket](PB-002-curved-terminals.md#newcastle-haymarket) | Two approaches serve an island platform. One approach provides the reversal between platform faces. | 493.5 mm | 539.9 mm |
+| [Gallowgate](PB-002-gallowgate-worked.md) | A hidden sector plate lets the train engine reach the bypass beyond the platform. | 492.0 mm | 606.4 mm |
+| [Fisherrow Yard](PB-002-futers-originals.md#fisherrow-yard) | Two locomotives use the Victoria Park arrangement to hand over wagons in a harbour goods yard. | 336.4 mm | 554.3 mm |
+| [Ashleigh](PB-002-futers-originals.md#ashleigh) | A compact branch terminus shares passenger and goods workings with a cattle dock. | 366.9 mm | 631.8 mm |
+| [Glen Bogle](PB-002-futers-originals.md#glen-bogle) | Dedicated goods roads and a three-road traverser support mixed traffic. | 547.0 mm | 648.8 mm |
+| [East Surrey’s double-track Victoria Park](PB-002-futers-adaptations.md#victoria-park-with-a-double-track-approach) | A fourth turnout enables a second approach. | 423.5 mm | 667.5 mm |
+| [Chris Mears’s Haymarket tram terminal](PB-002-futers-adaptations.md#newcastle-haymarket-as-an-n-scale-tram-terminal) | Self-propelled trams use a symmetrical turnout to reach both faces. | 327.2 mm | 549.7 mm |
+
+## How the dimensioned studies are checked
+
+- **Running geometry.** The studies use 00-BF at 16.5 mm gauge, with a 500 mm minimum running radius and a 600 mm maximum depth. Ordinary turnouts use B6–B8 readbacks. The tram terminal uses a bespoke symmetrical fork with a developed 1:6 crossing angle. Fit the finished gauge faces, switch details and construction dimensions in TrackTemplate. [Turnout readbacks](../../playbook/assets/futers-b-turnouts.json) · [00-BF dimensions](https://85a.uk/00-sf/dimensions.php)
+- **Centres.** Use 50 mm as the starting point for adjacent 00-BF roads. Measure normal to the tracks. On concentric curves this is the radial difference. Provide wider spaces where a platform, the turnout alignment, or a moving deck needs them. The drawings also compare a 44.67 mm pair at the tightest measured parallel radius in each study. That is the 4 mm-scale six-foot-way reference. [Templot spacing](https://85a.uk/templot/archive/topics/topic_2945.php) · [Templot spacing by road use](https://85a.uk/templot/archive/topics/topic_2894.php)
+- **Passing and platform gaps.** Roll a rigid 260 × 37 mm body with pivots 186 mm apart. Use the inner road’s outer corner and the outer road’s inner mid-body as the facing extremes. The difference gives the smallest radial gap for independent positions along the curves. Allow 6 mm between test bodies and 3 mm between a body and a platform edge in this exercise. Where a platform sits between the tracks, the body-to-body figure includes the space occupied by that platform. Read the separate clearances to each face. [Templot dummy vehicle tool](https://85a.uk/templot/companion/dummy_vehicle_tool.php) · [NMRA clearance derivation](https://www.nmra.org/sites/default/files/standards/sandrp/General/TN/tn-7_track_center_and_obstacle_clearance_methodology_jul_2017.pdf#page=14)
+- **Standing room.** Measure between the drawn limits along the running centre-line. A light engine needs its length plus stopping room. A coupled reversal needs the full cut clear of the turnout. Confirm fitted fouling limits, stock sway, couplings and any nearby structures with the real stock in TrackTemplate.
+
+Regenerate the drawings with `.venv/bin/python playbook/futers_studies.py`. Add `--check` to verify the committed drawings and calculations.
 
 ## Compare the published layouts
 

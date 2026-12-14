@@ -60,8 +60,16 @@ def arrow(d: str, colour: str = TEAL) -> str:
 
 
 def write(name: str, width: int, height: int, title: str, subtitle: str, body: str) -> None:
-    description = f"{title}. {subtitle} Original schematic without construction dimensions."
-    markup = "\n".join(
+    (ASSETS / name).write_text(document(width, height, title, subtitle, body), encoding="utf-8")
+
+
+def document(
+    width: int, height: int, title: str, subtitle: str, body: str, *, description: str = ""
+) -> str:
+    description = (
+        description or f"{title}. {subtitle} Original schematic without construction dimensions."
+    )
+    return "\n".join(
         (
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" '
             'aria-labelledby="title description">',
@@ -79,7 +87,6 @@ def write(name: str, width: int, height: int, title: str, subtitle: str, body: s
             "",
         )
     )
-    (ASSETS / name).write_text(markup, encoding="utf-8")
 
 
 def anatomy() -> None:

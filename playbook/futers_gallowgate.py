@@ -2,15 +2,13 @@
 
 from __future__ import annotations
 
-import json
 from collections.abc import Callable
 from dataclasses import dataclass
-from itertools import pairwise
-from math import atan, ceil, cos, isclose, radians, sin
+from math import atan, cos, isclose, radians, sin
 
 from futers_curve_geometry import Plan, Road, Run, Stage, Strip, Switch, branch, horizontal
 from futers_worked import Template
-from illustrations import ASSETS, COPPER, INK, MUTED, TEAL, dot, label, panel, rail, write
+from illustrations import COPPER, INK, TEAL, dot, label, panel, rail
 
 from railway_track_planner.geometry import Arc, Line, Point, Pose
 
@@ -85,10 +83,10 @@ def station_plan(templates: dict[int, Template]) -> Plan:
         ),
         (Switch("T1", 6, first), Switch("T2", 7, second), Switch("T3", 8, third)),
         (
-            Road("Platform P", PLATFORM_Y, 1500.0, 2390.0, 500.0),
-            Road("Bypass R", BYPASS_Y, parcels_start + 8, end, RELEASE_REQUIRED),
-            Road("Parcels G", PARCELS_Y, pocket_start, 2435.0, 195.0),
-            Road("Shunter pocket H", POCKET_Y, pocket_start, 2370.0, RELEASE_REQUIRED),
+            Road("P · platform", PLATFORM_Y, 1500.0, 2390.0, 500.0),
+            Road("R · bypass", BYPASS_Y, parcels_start + 8, end, RELEASE_REQUIRED),
+            Road("G · parcels", PARCELS_Y, pocket_start, 2435.0, 195.0),
+            Road("H · shunter pocket", POCKET_Y, pocket_start, 2370.0, RELEASE_REQUIRED),
             Road(
                 "Parcels reversing lead",
                 PARCELS_Y,
@@ -98,7 +96,7 @@ def station_plan(templates: dict[int, Template]) -> Plan:
             ),
         ),
         (Stage("C", PLATFORM_Y, 520.0),),
-        (Strip("", 1490.0, 2420.0, 17.0, 37.0),),
+        (Strip("Platform", 1490.0, 2420.0, 17.0, 34.0),),
     )
 
 
@@ -109,11 +107,15 @@ def release_road(name: str, start_y: float) -> ReleaseRoad:
         Pose(Point(0, start_y), 0), APPROACH_RADIUS * ALIGNMENT_ANGLE, side / APPROACH_RADIUS
     )
     distance = -approach.end.y / sin(heading)
+    if distance <= PLATE_LENGTH:
+        raise ValueError("Approach leaves insufficient straight length for the sector plate")
     tangent = Line(approach.end, distance - PLATE_LENGTH)
     return ReleaseRoad(name, approach, tangent, Line(tangent.end, PLATE_LENGTH))
 
 
 def release_geometry() -> tuple[ReleaseRoad, ReleaseRoad, float]:
+    if APPROACH_RADIUS < 500:
+        raise ValueError("The concealed approach fails the 500 mm running radius")
     half_spacing = (BYPASS_Y - PLATFORM_Y) / 2
     platform = release_road("P", -half_spacing)
     bypass = release_road("R", half_spacing)
@@ -175,125 +177,6 @@ def screen_path(points: tuple[Point, ...], project: ScreenProjection) -> str:
     return "M " + " L ".join(f"{x:.2f} {y:.2f}" for x, y in map(project, points))
 
 
-def scene_path(points: tuple[Point, ...], plan: Plan, project: ScreenProjection) -> str:
-    sampled = []
-    for first, last in pairwise(points):
-        count = max(1, ceil(first.distance_to(last) / 12))
-        sampled.extend(
-            Point(
-                first.x + (last.x - first.x) * i / count, first.y + (last.y - first.y) * i / count
-            )
-            for i in range(count)
-        )
-    sampled.append(points[-1])
-    return screen_path(tuple(plan.project(p) for p in sampled), project)
-
-
-def filled(path: str, fill: str, stroke: str) -> str:
-    return f'<path d="{path} Z" fill="{fill}" stroke="{stroke}" stroke-width="0.9"/>'
-
-
-def draw_plan(
-    plan: Plan,
-    release: tuple[ReleaseRoad, ReleaseRoad, float],
-    module: tuple[Point, ...],
-    staging: tuple[Point, ...],
-    extent: tuple[float, float, float, float],
-) -> str:
-    left, right, _, high = extent
-    scale = 1180 / (right - left)
-
-    def xy(point: Point) -> tuple[float, float]:
-        return 58 + (point.x - left) * scale, 137 + (high - point.y) * scale
-
-    def band(x0: float, x1: float, y0: float, y1: float) -> str:
-        corners = Point(x0, y0), Point(x1, y0), Point(x1, y1), Point(x0, y1), Point(x0, y0)
-        return scene_path(corners, plan, xy)
-
-    pieces = [
-        filled(band(0, plan.length, 0, plan.depth), "#e5e9d9", "#88917e"),
-        filled(screen_path(staging, xy), "#e8e4d8", "#a19b8e"),
-        filled(screen_path(module, xy), "#efdfcd", "#95785e"),
-    ]
-    for strip in plan.strips:
-        pieces.append(filled(band(strip.x0, strip.x1, strip.y0, strip.y1), "#cbb28e", "#8f7859"))
-    pieces.extend(rail(scene_path(run.points, plan, xy), INK, 2.1) for run in plan.runs)
-    stage_start, stage_end = plan.stage_endpoints(plan.stages[0])
-    pieces.append(rail(screen_path((stage_start, stage_end), xy), MUTED, 1.8, dash="5 4"))
-    stage_x, stage_y = (round(q) for q in xy(stage_start))
-    pieces.append(label(stage_x + 26, stage_y + 64, "C · 520 mm staging", "note"))
-
-    mouth = plan.project(Point(plan.length, (PLATFORM_Y + BYPASS_Y) / 2))
-    heading = plan.length / (2 * plan.scenic_radius)
-
-    def release_xy(point: Point) -> tuple[float, float]:
-        return xy(local_point(mouth, heading, point))
-
-    for road, colour in zip(release[:2], (TEAL, COPPER), strict=True):
-        pieces.extend(
-            (
-                rail(screen_path(road.approach.sample(), release_xy), INK, 2.1),
-                rail(
-                    screen_path((road.tangent.start.point, road.tangent.end.point), release_xy),
-                    INK,
-                    2.1,
-                ),
-                rail(
-                    screen_path((road.deck.start.point, road.deck.end.point), release_xy),
-                    colour,
-                    2,
-                    dash="4 3",
-                ),
-            )
-        )
-
-    for switch in plan.switches:
-        x, y = (round(q) for q in xy(plan.project(switch.at)))
-        pieces.extend(
-            (
-                dot(x, y, TEAL, 3),
-                label(x - 3, y - 17, f"{switch.id} · B{switch.number}", "small", "middle"),
-            )
-        )
-    for x, y, name, offset, size in (
-        (1690, PLATFORM_Y, "P · passenger berth", 39, "note"),
-        (1820, BYPASS_Y, "R · bypass", 17, "small"),
-        (2080, PARCELS_Y, "G · parcels", 14, "small"),
-        (2210, POCKET_Y, "H · shunter pocket", -28, "note"),
-    ):
-        px, py = (round(q) for q in xy(plan.project(Point(x, y))))
-        pieces.append(label(px, py + offset, name, size, "middle"))
-        if abs(offset) > 25:
-            leader_start, leader_stop = (
-                (py + 5, py + offset - 18) if offset > 0 else (py - 5, py + offset + 7)
-            )
-            pieces.append(rail(f"M {px} {leader_start} V {leader_stop}", MUTED, 0.9))
-    platform = plan.roads[0]
-    for station in (platform.start, platform.stop):
-        tick = (Point(station, platform.y - 9), Point(station, platform.y + 9))
-        pieces.append(rail(scene_path(tick, plan, xy), TEAL, 1.8))
-    px, py = (round(q) for q in release_xy(Point(release[2] - 35, 0)))
-    pieces.append(label(px, py - 55, "Concealed release", "note", "middle"))
-    foot = round(153 + high * scale + 33)
-    pieces.extend(
-        (
-            rail(
-                f"M 58 {foot} h {200 * scale:.1f} m -{200 * scale:.1f} -4 v 8 m {200 * scale:.1f} -8 v 8",
-                INK,
-                1.3,
-            ),
-            label(round(69 + 200 * scale), foot + 5, "200 mm", "small"),
-            label(
-                275,
-                foot + 5,
-                f"Overall envelope {right - left:,.0f} × {high - extent[2]:.0f} mm",
-                "note",
-            ),
-        )
-    )
-    return "".join(pieces)
-
-
 def draw_release(release: tuple[ReleaseRoad, ReleaseRoad, float]) -> str:
     def xy(point: Point) -> tuple[float, float]:
         return 80 + 1.4 * point.x, 457 - 1.4 * point.y
@@ -330,37 +213,9 @@ def draw_release(release: tuple[ReleaseRoad, ReleaseRoad, float]) -> str:
 
 
 def main() -> None:
-    data = json.loads((ASSETS / "futers-b-turnouts.json").read_text(encoding="utf-8"))
-    templates = {
-        row["number"]: Template(
-            row["number"], row["minimum_radius_mm"], tuple(Point(*p) for p in row["branch_xy_mm"])
-        )
-        for row in data["turnouts"]
-    }
-    plan = station_plan(templates)
-    plan.verify()
-    staging_clear = plan.stages[0].length + (plan.switches[0].at.x - 20) * plan.scale_at(PLATFORM_Y)
-    if staging_clear < RELEASE_REQUIRED:
-        raise ValueError("The released locomotive cannot reverse clear of T1")
-    release = release_geometry()
-    module, staging, extent = geometry_extent(plan, release)
-    write(
-        "futers-gallowgate.svg",
-        1296,
-        577,
-        plan.name,
-        f"{plan.subtitle} · 00-BF · R{plan.scenic_radius:,.0f} datum",
-        draw_plan(plan, release, module, staging, extent) + draw_release(release),
-    )
-    width, depth = extent[1] - extent[0], extent[3] - extent[2]
-    minimum_radius = min(plan.minimum_radius_bound(), APPROACH_RADIUS)
-    print(
-        f"Gallowgate: overall {width:.1f} × {depth:.1f} mm, minimum radius ≥{minimum_radius:.1f} mm"
-    )
-    for road in plan.roads:
-        print(f"  {road.name}: {plan.standing_length(road):.1f} mm, requires {road.required:g}")
-    print(f"  Staging reversal clear of T1: {staging_clear:.1f} mm, requires {RELEASE_REQUIRED:g}")
-    print(f"  Sector plate: {PLATE_LENGTH - 2 * END_SETBACK:.1f} mm, requires {RELEASE_REQUIRED:g}")
+    from futers_studies import main as run_studies
+
+    run_studies()
 
 
 if __name__ == "__main__":

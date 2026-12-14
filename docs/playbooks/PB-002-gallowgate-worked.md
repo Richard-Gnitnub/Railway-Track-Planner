@@ -2,7 +2,7 @@
 
 Ian Futers described a hidden sector plate beyond Gallowgate’s platform. It let the train locomotive run round its stock while a small shunter worked the parcels vans. The published layout had three turnouts and was exhibited in ScaleSeven. The track positions, road lengths and plate dimensions below belong to this 00-BF planning study. [Futers on Gallowgate](https://www.rmweb.co.uk/topic/79664-january-2014-issue/) · [*Railway Modeller*, March 2014 plan reference](https://www.rmweb.co.uk/topic/82168-railway-modeller-march-2014-contents/) · [York Model Railway Show 2014](https://www.yorkshow.org.uk/layouts-14.htm)
 
-![Dimensioned Gallowgate-inspired plan with three curved turnouts, platform, bypass and a close-up of the two sector-plate positions](../../playbook/assets/futers-gallowgate.svg)
+![Dimensioned Gallowgate-inspired plan with three curved turnouts, track centres, platform, bypass and concealed sector plate](../../playbook/assets/futers-gallowgate.svg)
 
 ## What the three turnouts do
 
@@ -17,7 +17,9 @@ Ian Futers described a hidden sector plate beyond Gallowgate’s platform. It le
 3. Swing the plate to R. Reverse along R through T1 to C, where the locomotive must stand clear of T1.
 4. Set T1 for P. Reverse into P and couple to the other end of the standing stock.
 
-The plate forms the far end of the run-round. Its two parked positions are drawn dashed. At the throat end, the locomotive reverses on the common approach. Only the light engine needs to fit each release position.
+The plate forms the far end of the run-round. The close-up shows both aligned positions. At the throat end, the locomotive reverses on the common approach. Only the light engine needs to fit each release position.
+
+![Close-up of the platform and bypass alignments of the same sector plate](../../playbook/assets/futers-gallowgate-release.svg)
 
 ## Geometry and capacity
 
@@ -40,6 +42,8 @@ The throat and platform follow an R4,100 datum. The turnouts use the [B6–B8 re
 
 The concealed module starts with the two roads 76 mm apart. Two opposite R900 arcs and straight tangents aim them at one pivot. The 150 mm straight deck swings 16° between the two approach bearings. The depth check uses the entire 363 × 130 mm module, which encloses the sweep of the assumed 34 mm wide deck. It also includes the 520 mm tangent staging road on its 48 mm wide strip.
 
+The 76 mm approach centres leave enough straight track for the deck between the end of each arc and the pivot. With 50 mm centres and the same R900 approaches and 16° swing, only 116.7 mm remains for the 150 mm deck. The bypass and parcels roads use 66 mm centres. Parcels and the shunter pocket use 60 mm. The 24 mm platform setback leaves 4.5 mm to the swept test body.
+
 Fit the actual curved turnouts in TrackTemplate. Recheck the wheel and rail alignment at both plate positions, end gaps, locking, provisional fouling limits, and the swept envelope of the locomotive and its couplings. The nominal depth check uses the deck dimensions and allocated enclosure. Measure the actual deck, mechanism and stock during detailed design.
 
-Regenerate the drawing and check the nominal dimensions with `.venv/bin/python playbook/futers_gallowgate.py`.
+Regenerate the drawings and check the nominal dimensions with `.venv/bin/python playbook/futers_studies.py`.
