@@ -20,4 +20,4 @@ The synthetic request checks 25 options and selects a 660 mm radius. Nominal lon
 
 See the [source review](source-review.md) for exact reference repository revisions.
 
-The repository stays private. This GitHub account currently returns HTTP 403 for private-repository branch protection. Use the owner-review pull-request workflow with the `regression` check. GitHub-enforced protection requires a plan supporting private-repository protections.
+The owner approved making this repository public on 14 December 2026, including its existing history and layout source files. Use the owner-review pull-request workflow with the `regression` check.
