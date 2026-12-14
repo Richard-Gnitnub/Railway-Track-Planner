@@ -1,5 +1,7 @@
 # PB-006 — Birmingham Moor Street
 
+[Compare five Moor Street arrangements](PB-006-moor-street-variants.md), including passenger variants and two plans with a wagon lift.
+
 The Great Western used electrically driven traversers at the buffer end of its Birmingham Moor Street terminus. Each of the two traversers was 60 ft long by 32 ft 10 in wide and carried three tracks at 11 ft 2½ in centres. A locomotive drew onto the middle track from a platform. The deck then carried it sideways to the outgoing road so it could leave facing the same way. Stops, deck position and signalling were interlocked. [*Great Western Magazine*, July 1910, with original drawing](https://www.warwickshirerailways.com/gwr/moorstreet-gwr-article3.htm) · [Photograph of the traverser and release road](https://www.warwickshirerailways.com/gwr/gwrms1206.htm)
 
 The goods depot used a separate vertical system. Two 30-ton cages took wagons up to 25 ft over buffers between the goods yard and the low-level sheds. Shed B had an additional 20-ton lift. Horizontal wagon traversers and capstans distributed stock to the shed roads. [*Great Western Magazine*, May 1917, with depot section](https://www.warwickshirerailways.com/gwr/moorstreet-gwr-article2.htm)

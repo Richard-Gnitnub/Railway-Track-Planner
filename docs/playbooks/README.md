@@ -11,7 +11,7 @@ For turnout terminology, crossing geometry and template selection, start with th
 | [PB-003](PB-003-curved-crossover.md) | Curved crossover | Can a crossover join fixed alignments within the allowable curvature and clearance limits? |
 | [PB-004](PB-004-curved-station-throat.md) | Curved station throat | Can required routes and capacity fit on the existing scenic alignment? |
 | [PB-005](PB-005-headshunt.md) | Headshunt and siding | Can the required cut stand clear of the running line while it reverses? |
-| [PB-006](PB-006-moor-street.md) | Birmingham Moor Street traverser | Can a locomotive move between platform roads while its coaches stay berthed? |
+| [PB-006](PB-006-moor-street-variants.md) | Birmingham Moor Street | How much shelf space buys a short bay, locomotive release, or a working lower goods shed? |
 | [PB-007](PB-007-helices.md) | Single- and two-track helices | What footprint gives the required rise, headroom and grade? |
 | [PB-008](PB-008-room-incline.md) | Maryport room incline | How much rise does each route provide, and which routes depend on a graded lift-out? |
 
