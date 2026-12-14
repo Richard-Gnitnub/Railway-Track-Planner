@@ -1,35 +1,48 @@
 # PB-001 — Minories-style station throat
 
-## Purpose and references
+Cyril Freezer published Minories in the April 1957 *Railway Modeller*. He took inspiration from the Metropolitan Railway’s Liverpool Street station. The small terminus concentrated the pointwork in the throat, leaving the platform roads available for frequent arrivals and departures. The Model Railway Club’s EM interpretation uses longer pointwork and takes a locomotive and four coaches. [Original issue](https://pocketmags.com/railway-modeller-magazine/april-1957) · [The Model Railway Club’s Minories](https://themodelrailwayclub.org/layouts/minories/)
 
-Provide frequent arrivals and departures at a compact three-platform passenger terminus. Cyril Freezer drew inspiration from the Metropolitan Railway station at Liverpool Street. The Model Railway Club built its own EM interpretation with longer pointwork and room for a locomotive and four coaches. The club describes Freezer's crossover arrangement as limiting movements to one reverse curve. Measure each route in a new design before drawing a conclusion about reversals. [The Model Railway Club, *Minories*](https://themodelrailwayclub.org/layouts/minories/), [East Surrey N Gauge, *Minories #1*](https://esngblog.com/2023/11/04/minories-1-the-original-design-still-1/).
+The original passenger pattern places the arrival line on the platform-fan side. Arrivals run straight to P2, diverge at the final turnout to P3, or cross to P1. P1 departs straight to the departure line. P2 and P3 use the other crossover to leave. Freezer’s loco-hauled working used a fresh engine at the throat end of the train, freeing the arriving engine after departure. The study below uses a 720 mm self-propelled set and a 20 mm stopping allowance. [Published route comparison and original operation](https://www.rmweb.co.uk/topic/60091-theory-of-general-minories/page/18/) · [Freezer’s description of locomotive turnover](https://www.rmweb.co.uk/profile/6882-pacific231g/content/page/184/)
 
-## Inputs and connectivity
+## Worked 00-BF plan
 
-Take fixed approach ports for the arrival and departure roads, platform stopping and clearance limits, throat length, permitted curve radii and track centres, and lengths for each train type. Specify whether locomotive-hauled services require a pilot, a separate departure engine or a release road.
+![Dimensioned Minories-style terminus with two directional staging roads, two opposing crossovers, three platforms, clearance checks and the six-movement schedule](../../playbook/assets/minories-worked.svg)
 
-Start with two running roads and two opposing crossovers in sequence. Use the first crossover to give arriving trains access to the second road. Use the other crossover to give trains from the first road access to the departure road. Continue the first road to platform P1. Split the second road at turnout T to serve P2 and P3. Model each turnout toe, normal leg and diverging leg separately.
+Use B8 pairs for the two opposing crossovers and a B7 turnout for the fan. The approach and through roads use 60 mm centres. P2 and P3 use 90 mm centres, leaving a 42 mm island with a 24 mm setback at each edge. P1 has a side platform with the same setback. Depth includes both 760 mm staging roads and their outlines. The exercise limits are 600 mm overall depth and a 500 mm running radius. The body checks use the same test stock and allowances as the Futers studies. [Common 00-BF geometry and body checks](PB-002-three-point.md#how-the-dimensioned-studies-are-checked)
 
-## Variants and constraints
+| Check | Result |
+| --- | ---: |
+| Overall length × depth, including staging | 4,057.7 × 538.9 mm |
+| Scenic datum and conservative running-radius floor | R6,500 and R611.7 mm |
+| P1, P2 and P3 usable lengths | 1,053.8 / 819.6 / 788.4 mm |
+| Smallest body gap on the 60 mm parallel roads | 21.7 mm |
+| Smallest body gap to a platform edge | 4.8 mm |
 
-- **Straight approach.** Fit the crossovers between the fixed approach ports and the platform ladder. Adjust crossover station, separation, and the ladder position within the approved region. Test the compact and the lengthened throat against the same train and platform requirements.
-- **Curved approach.** Retain the accepted through alignments as the normal routes through the crossovers. Vary crossover positions and flexure within those alignments. Check both signed-curvature sequences and the swept envelope at the inner platform and between the two roads.
+## Six passenger moves
 
-Two crossovers give flexible access with modest pointwork. Lengthening the throat to reduce curvature consumes platform or approach space. A short platform can pass a connectivity test while failing the service plan. A locomotive behind a train at the stop blocks may need a departure locomotive or a separate release movement.
+XA is the crossover nearer the platforms. XD is the crossover nearer staging. In the table a turnout under “Diverging moves” uses its branch. The normal legs also count as occupied resources.
 
-## Example and verification
+| Movement | Diverging moves | Result |
+| --- | --- | --- |
+| A to P1 | XA | Crosses from A onto the P1 road. |
+| A to P2 | Normal | Arrives direct on the platform-fan road. |
+| A to P3 | T | Arrives on the fan’s diverging road. |
+| P1 to D | Normal | Departs direct on D. |
+| P2 to D | XD | Departs via the approach-side crossover. |
+| P3 to D | T, then XD | Joins the platform-fan road and crosses to D. |
 
-Use an original two-road schematic with crossovers XA and XD. XA carries an arrival to the second road and XD carries a departure from the first road. List every authorised passenger movement.
+A train arriving at P2 or P3 can be paired with a departure from P1 using the disjoint through-road paths. Arrival into P1 and departure off P2 or P3 use shared throat resources. The pairing table in the drawing tests those routes and berth occupations. Through-road settings must be compatible at both crossovers and actual stock must clear through the throat before using both routes together.
 
-| Movement | Required diverging moves |
-| --- | --- |
-| Arrival road to P1 | None |
-| Arrival road to P2 | XA |
-| Arrival road to P3 | XA, then T |
-| P1 to departure road | XD |
-| P2 to departure road | None |
-| P3 to departure road | T |
+**Failure cases.** Removing XA loses the arrival to P1 while the other five moves still connect. A P3 usable length of 719 mm fails the 740 mm standing requirement even though that route still connects. Reserving P2 for an arriving set blocks a departure off P2.
 
-For an illustrative 720 mm train, give P1, P2 and P3 usable lengths of 800, 750 and 745 mm. Verify that all six movements reach their intended platforms and fit. Measure usable length between clearance and stopping limits. Check that arrival to P2 conflicts with departure from P2 and that shared pointwork is reserved. Test independent routes for both resource conflict and swept-envelope overlap before allowing simultaneous movements.
+## What the curves change
 
-For each variant, inspect every route in both traversals and compare reversal count, spacing between opposing bends and minimum radius. Remove XA in a disposable case. Arrivals to P2 and P3 must fail. Reduce P3's usable length to 719 mm. Its 720 mm train must fail the capacity check even though the graph still connects.
+The published Minories route comparison singles out the arrival to P1 as the original plan’s immediate reverse bend. Other movements had separation between opposing curves. This study fits conventional regular-vee pairs between parallel developed roads, then rolls the full plan around a broad arc. It retains the passenger graph. The fitted crossover hands and curve lengths belong to this exercise. [Published curved and straight route comparison](https://www.rmweb.co.uk/topic/60091-theory-of-general-minories/page/18/)
+
+Compare the counts on the developed and rolled routes in the drawing. In the developed view a tangent separates the opposing crossover curves. In the scenic view that tangent itself carries gentle curvature. Count changes of curvature sign through the running sections, with straight intervals and switch toe deflection treated separately. The resulting numbers are specific to this worked shape. Use the length between bends and the limiting stock when choosing a throat, then check coupling sweep, fouling and pointwork fit in TrackTemplate.
+
+Each crossover leaves 260.8 mm of developed tangent between the native closure curves, including 64.7 mm between the template exit datums. These lengths become 265.5 and 65.9 mm of gently curved track in the scenic view. The two B8 exits already consume 52.0 mm of lateral space at their 300 mm datums. A 44.67 mm body-clearance comparison therefore leaves too little space for those same crossover datums.
+
+P3 to D uses both the turnout return and XD. It has three sign changes in the developed view and four after curving. A tighter R450 developed return gains 16.3 mm of P3 standing length. Its nominal radius floor drops to 419.0 mm and fails the conservative R500 check.
+
+Regenerate the drawing and route checks with `.venv/bin/python playbook/minories_worked.py`. Add `--check` to verify the committed drawing.

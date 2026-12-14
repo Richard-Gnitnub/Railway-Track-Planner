@@ -216,7 +216,9 @@ def draw_plan(study: Study, staging: tuple[StageStrip, ...], extent: Extent) -> 
     return "".join(parts)
 
 
-def study_svg(study: Study) -> str:
+def study_svg(
+    study: Study, *, additional_panel: Callable[[int], tuple[str, int]] | None = None
+) -> str:
     plan = study.plan
     staging, extent = study.limits()
     verified = tuple((gap, gap.body_gap(plan)) for gap in study.gaps)
@@ -301,6 +303,10 @@ def study_svg(study: Study) -> str:
             )
         )
     floor = 530 + height
+    if additional_panel is not None:
+        markup, panel_height = additional_panel(floor + 20)
+        body.append(markup)
+        floor += 20 + panel_height
     body.append(
         label(
             37,

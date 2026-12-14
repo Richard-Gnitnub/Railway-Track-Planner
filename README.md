@@ -12,7 +12,7 @@ Railway Track Planner keeps a model railway’s accepted geometry in version-con
 | Maryport XO3 native fit | Both vee forms tested | The regular 1:7.10 automatic-entry pair fits the frozen connector best. The raised-track build uses the board seam as a drawing reference. Switch and crossing detail remains open. [Illustrated fit](playbook/maryport-xo3-full-fit.md) |
 | Barrow R17 | Native source verified | Approved FreeCAD source and independent constraints retained. Planner port mapping remains open. [Barrow source](layouts/barrow/README.md) |
 | Pointwork planning playbook | Illustrated planning and build checks | Switch and crossing geometry, slews, complex formations, wheel and rail compatibility, and timbering. [Pointwork playbook](playbook/README.md) · [Timbering chapter](playbook/timbering.md) · [Worked Maryport XO3 example](playbook/maryport-xo3-worked-example.md) |
-| Track arrangement playbook | Eight dimensioned curved studies | Compare track centres, swept body clearance, standing lengths and staging depth for passenger, parcels and goods workings. [Futers arrangement comparison](docs/playbooks/PB-002-three-point.md#compare-the-futers-arrangements) |
+| Track arrangement playbook | Eight Futers studies and a worked Minories throat | Compare track centres, swept body clearance, standing lengths, staging depth and shared turnout routes. [Futers arrangements](docs/playbooks/PB-002-three-point.md#compare-the-futers-arrangements) · [Minories](docs/playbooks/PB-001-minories.md#worked-00-bf-plan) |
 | Project skills | Available | [Maryport skills review](docs/skills-review.md) · [Git scope](.agents/skills/railway-git-scope/SKILL.md) |
 
 ## Maryport R13 nominal operation
