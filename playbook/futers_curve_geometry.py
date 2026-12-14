@@ -1,4 +1,4 @@
-"""Centrelines and dimensions for the two curved three-turnout studies."""
+"""Centre-lines and dimensions for the curved Futers studies."""
 
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ class Run:
 @dataclass(frozen=True)
 class Switch:
     id: str
-    number: int
+    number: int | str
     at: Point
 
 

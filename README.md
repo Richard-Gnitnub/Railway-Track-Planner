@@ -12,7 +12,7 @@ Railway Track Planner keeps a model railway’s accepted geometry in version-con
 | Maryport XO3 native fit | Both vee forms tested | The regular 1:7.10 automatic-entry pair fits the frozen connector best. The raised-track build uses the board seam as a drawing reference. Switch and crossing detail remains open. [Illustrated fit](playbook/maryport-xo3-full-fit.md) |
 | Barrow R17 | Native source verified | Approved FreeCAD source and independent constraints retained. Planner port mapping remains open. [Barrow source](layouts/barrow/README.md) |
 | Pointwork planning playbook | Illustrated planning and build checks | Switch and crossing geometry, slews, complex formations, wheel and rail compatibility, and timbering. [Pointwork playbook](playbook/README.md) · [Timbering chapter](playbook/timbering.md) · [Worked Maryport XO3 example](playbook/maryport-xo3-worked-example.md) |
-| Track arrangement playbook | Three dimensioned curved studies and five schematic studies | Compare passenger, parcels and goods workings, including Gallowgate’s concealed loco release. [Futers arrangement guide](docs/playbooks/PB-002-three-point.md#compare-the-futers-arrangements) · [Victoria Park and Haymarket](docs/playbooks/PB-002-curved-terminals.md) · [Gallowgate](docs/playbooks/PB-002-gallowgate-worked.md) |
+| Track arrangement playbook | Eight dimensioned curved studies | Compare track centres, swept body clearance, standing lengths and staging depth for passenger, parcels and goods workings. [Futers arrangement comparison](docs/playbooks/PB-002-three-point.md#compare-the-futers-arrangements) |
 | Project skills | Available | [Maryport skills review](docs/skills-review.md) · [Git scope](.agents/skills/railway-git-scope/SKILL.md) |
 
 ## Maryport R13 nominal operation
@@ -41,11 +41,11 @@ Query the two operating states after setup.
 
 Use `--lift-out fitted --door open` to report the attempted-opening clashes. To query an individual insert span, add `--from-port NE-UP.east.deck --to-port NE-UP.west.deck` or use the corresponding `NE-DOWN` ports. [Maryport operating model](layouts/maryport/operations.md)
 
-## Gallowgate on a curve
+## Fisherrow Yard on a curve
 
-![Worked curved Gallowgate planning example showing the platform, bypass and concealed sector plate](playbook/assets/futers-gallowgate.svg)
+![Dimensioned Fisherrow Yard plan showing three turnouts, 50 mm goods-road centres and a locomotive pocket](playbook/assets/futers-fisherrow.svg)
 
-Three fixed turnouts serve the scene. Beyond the platform, the concealed sector plate transfers the uncoupled engine to the bypass so it can run round the standing stock. [Dimensions and movement checks](docs/playbooks/PB-002-gallowgate-worked.md) · [Other arrangements](docs/playbooks/PB-002-three-point.md#compare-the-futers-arrangements)
+Fisherrow’s 50 mm centres leave 10.4 mm between the swept test bodies. The 110 mm pocket holds a 90 mm locomotive with stopping room. [Fisherrow movement checks](docs/playbooks/PB-002-futers-originals.md#fisherrow-yard) · [All eight dimensioned studies](docs/playbooks/PB-002-three-point.md#compare-the-futers-arrangements)
 
 ## Run locally
 
