@@ -18,6 +18,7 @@ Railway Track Planner keeps a model railway’s accepted geometry in version-con
 | Maryport south-east oval | Clearance, support positions and staging access compared | The longer 95 mm oval keeps the 2% grade and leaves 5.9 mm nominal margin. Its support layout and two access options are ready to survey. [Support and access study](docs/playbooks/PB-007-maryport-se-helix.md#support-the-longer-oval-and-reach-the-lower-staging) · [Download clearance checker](playbook/assets/maryport-se-helix.html) |
 | Maryport circular helix trials | Four south-east candidates compared | The R750 single fits the 2% grade and the 350 mm staging reach trials. The R950 and twin circle need different east-side access. [Circular support and access](docs/playbooks/PB-007-maryport-circular-access.md) |
 | Maryport full-train elevator | Level transfer and staging access studied | A 1,250 mm usable tray carries the reference train 285 mm between stacked roads. The upper road is an independent cassette feed. [Elevator study](docs/playbooks/PB-009-maryport-train-elevator.md) |
+| Maryport wall-side transfers | Viewing well protected | Compare under-shelf lifts with wall-side circles and ovals. The checker shows the extent of each helix projection and checks the lift berths. [Wall-side study](docs/playbooks/PB-010-maryport-wall-transfers.md) |
 | Project skills | Available | [Maryport skills review](docs/skills-review.md) · [Git scope](.agents/skills/railway-git-scope/SKILL.md) |
 
 ## Maryport R13 nominal operation
@@ -77,6 +78,12 @@ Fisherrow’s 50 mm centres leave 10.4 mm between the swept test bodies. The 110
 ![Maryport room plan with a full-train elevator and sections through its upper and lower docks](playbook/assets/maryport-train-elevator.svg)
 
 [Full-train elevator study](docs/playbooks/PB-009-maryport-train-elevator.md) · [Offline elevator checker](playbook/assets/maryport-train-elevator.html)
+
+## Maryport wall-side transfers
+
+![Matched Maryport R13 room plans showing elevator and helix options against the fixed shelf and central viewing well](playbook/assets/maryport-wall-routes.svg)
+
+[Wall-side study](docs/playbooks/PB-010-maryport-wall-transfers.md) · [Interactive wall-side checker](playbook/assets/maryport-wall-routes.html)
 
 ## Run locally
 
