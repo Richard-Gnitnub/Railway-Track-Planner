@@ -8,6 +8,9 @@ trap 'rm -rf -- "$report_dir"' EXIT
 .venv/bin/python playbook/futers_studies.py --check
 .venv/bin/python playbook/minories_worked.py --check
 .venv/bin/python playbook/minories_permutations.py --check
+.venv/bin/python playbook/moor_street_worked.py --check
+.venv/bin/python playbook/helix_comparison.py --check
+.venv/bin/python playbook/room_incline_study.py --check
 .venv/bin/python -m pytest --junitxml="$report_dir/results.xml"
 .venv/bin/python scripts/check_test_evidence.py "$report_dir/results.xml"
 .venv/bin/python -m railway_track_planner recover layouts/demo/state.json

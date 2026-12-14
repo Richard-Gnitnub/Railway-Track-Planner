@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maryport room incline calculator</title>
+<style>
+  * { box-sizing: border-box; }
+  body { background: #f8f5ec; color: #20342f; font: 1rem/1.55 system-ui, sans-serif; }
+  main { margin: 3rem auto; max-width: 58rem; padding: 0 1.25rem 2rem; }
+  h1 { line-height: 1.1; margin-bottom: .6rem; }
+  .controls { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1.5rem 0 1rem; }
+  label { display: grid; gap: .25rem; font-weight: 650; }
+  input { padding: .5rem; width: 12rem; border: 1px solid #586b5f; border-radius: .25rem;
+           background: #fffdf6; color: inherit; font: inherit; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; background: #fffdf6; }
+  th, td { padding: .6rem; border-bottom: 1px solid #c4cdbe; text-align: left; }
+  thead { background: #e6ebe0; }
+  td { white-space: nowrap; }
+  #status { min-height: 1.55em; }
+</style>
+</head>
+<body>
+<main>
+<h1>Maryport room incline calculator</h1>
+<p>Compare three routes over the accepted R13 room survey.</p>
+<div class="controls">
+  <label>Target rise (mm)<input id="rise" value="270" required type="number" min="1" step="1"></label>
+  <label>Core grade limit (%)<input id="grade" value="2" required type="number" min=".01" step=".01"></label>
+  <label>Easement at each end (mm)<input id="ease" value="300" required type="number" min="0" step="1"></label>
+</div>
+<p id="status" aria-live="polite">The default trial uses a 2% grade limit.</p>
+<div class="table-wrap">
+  <table aria-label="Room incline options">
+    <thead><tr><th scope="col">Route</th><th scope="col">Plan run</th>
+      <th scope="col">Rise at grade limit</th><th scope="col">Grade for rise</th>
+      <th scope="col">Grade test</th></tr></thead>
+    <tbody id="results">
+      <tr><th scope="row">Open around three corners</th><td>8.75 m</td><td>169 mm</td><td>3.19%</td><td>Steeper than limit</td></tr><tr><th scope="row">One full lap</th><td>10.26 m</td><td>199 mm</td><td>2.71%</td><td>Steeper than limit</td></tr><tr><th scope="row">Two full laps</th><td>20.53 m</td><td>405 mm</td><td>1.33%</td><td>Within grade limit</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Linear changes of grade make the two easements together equivalent to one easement
+length at the core grade. The grade test uses the unrounded result.</p>
+<p>Both full-lap routes cross the door swing in plan. Stock traction, deck spacing,
+door operation and the fit against the existing railway need separate checks.</p>
+</main>
+<script id="runs" type="application/json">[8753.052837250048,10264.070449666731,20528.140899333463]</script>
+<script>
+const runs = JSON.parse(document.getElementById("runs").textContent);
+const inputs = ["rise", "grade", "ease"].map(id => document.getElementById(id));
+const rows = document.getElementById("results").rows;
+const status = document.getElementById("status");
+
+function update() {
+  if (inputs.some(input => !input.validity.valid)) {
+    status.textContent = "Enter a valid number in each field. The table shows the last valid trial.";
+    return;
+  }
+  const [rise, gradeLimit, easing] = inputs.map(input => input.valueAsNumber);
+  for (const [index, run] of runs.entries()) {
+    const cells = rows[index].cells;
+    if (easing * 2 > run) {
+      cells[2].textContent = "—";
+      cells[3].textContent = "—";
+      cells[4].textContent = "Easements overlap";
+      continue;
+    }
+    const effectiveRun = run - easing;
+    const grade = 100 * rise / effectiveRun;
+    cells[2].textContent = Math.round(effectiveRun * gradeLimit / 100) + " mm";
+    cells[3].textContent = grade.toFixed(2) + "%";
+    cells[4].textContent = grade <= gradeLimit ? "Within grade limit" : "Steeper than limit";
+  }
+  status.textContent = "Comparing " + rise + " mm at a " + gradeLimit + "% grade limit.";
+}
+
+for (const input of inputs) input.addEventListener("input", update);
+update();
+</script>
+</body>
+</html>
