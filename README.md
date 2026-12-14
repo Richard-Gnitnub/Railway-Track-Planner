@@ -13,7 +13,7 @@ Railway Track Planner keeps a model railway’s accepted geometry in version-con
 | Barrow R17 | Native source verified | Approved FreeCAD source and independent constraints retained. Planner port mapping remains open. [Barrow source](layouts/barrow/README.md) |
 | Pointwork planning playbook | Illustrated planning and build checks | Switch and crossing geometry, slews, complex formations, wheel and rail compatibility, and timbering. [Pointwork playbook](playbook/README.md) · [Timbering chapter](playbook/timbering.md) · [Worked Maryport XO3 example](playbook/maryport-xo3-worked-example.md) |
 | Track arrangement playbook | Eight Futers studies and five Minories arrangements | Compare track centres, swept body clearance, standing lengths, staging depth and shared turnout routes. [Futers arrangements](docs/playbooks/PB-002-three-point.md#compare-the-futers-arrangements) · [Minories permutations](docs/playbooks/PB-001-minories-permutations.md) |
-| Birmingham Moor Street | Locomotive release modelled | A traverser at the buffer ends releases the locomotive while the coaches stay in the platform. [Worked Moor Street plan](docs/playbooks/PB-006-moor-street.md) |
+| Birmingham Moor Street | Five curved arrangements | Compare push-pull working, locomotive release, a short bay, and two ways to model the wagon lift. [Moor Street options](docs/playbooks/PB-006-moor-street-variants.md) |
 | Helices and Maryport room incline | Grade and footprint compared | Four single-track helices, a two-track helix and three R13 room routes. The two-lap room route fits the grade trial. The doorway still needs a height survey. [Helix options](docs/playbooks/PB-007-helices.md) · [Maryport incline](docs/playbooks/PB-008-room-incline.md) |
 | Project skills | Available | [Maryport skills review](docs/skills-review.md) · [Git scope](.agents/skills/railway-git-scope/SKILL.md) |
 
@@ -51,9 +51,9 @@ Fisherrow’s 50 mm centres leave 10.4 mm between the swept test bodies. The 110
 
 ## Birmingham Moor Street
 
-![Worked model of the Moor Street terminus with a curved approach and a locomotive traverser across the platform ends](playbook/assets/moor-street-worked.svg)
+![Curved passenger terminus above a low-level goods shed, with aligned plans and a section through the wagon lift](playbook/assets/moor-street-two-level.svg)
 
-[Traverser positions, locomotive release and prototype goods lifts](docs/playbooks/PB-006-moor-street.md)
+[Compare the five Moor Street plans](docs/playbooks/PB-006-moor-street-variants.md) · [Work the lower goods shed and wagon lift](docs/playbooks/PB-006-moor-street-goods.md)
 
 ## Helices and the Maryport room incline
 

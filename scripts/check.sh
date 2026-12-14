@@ -9,6 +9,9 @@ trap 'rm -rf -- "$report_dir"' EXIT
 .venv/bin/python playbook/minories_worked.py --check
 .venv/bin/python playbook/minories_permutations.py --check
 .venv/bin/python playbook/moor_street_worked.py --check
+.venv/bin/python playbook/moor_street_passenger.py --check
+.venv/bin/python playbook/moor_street_goods.py --check
+.venv/bin/python playbook/moor_street_undercroft.py --check
 .venv/bin/python playbook/helix_comparison.py --check
 .venv/bin/python playbook/room_incline_study.py --check
 .venv/bin/python -m pytest --junitxml="$report_dir/results.xml"
