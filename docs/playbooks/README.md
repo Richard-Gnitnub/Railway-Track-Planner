@@ -7,7 +7,7 @@ For turnout terminology, crossing geometry and template selection, start with th
 | ID | Pattern | First design question |
 | --- | --- | --- |
 | [PB-001](PB-001-minories.md) | Minories-style station throat | Can every platform receive and dispatch the specified trains from the correct running lines? |
-| [PB-002](PB-002-three-point.md) | Futers-style three-turnout arrangement | What required movement does each turnout add? |
+| [PB-002](PB-002-three-point.md) | Futers-inspired three-turnout arrangements | Which berth, reversal or release move earns the next turnout? |
 | [PB-003](PB-003-curved-crossover.md) | Curved crossover | Can a crossover join fixed alignments within the allowable curvature and clearance limits? |
 | [PB-004](PB-004-curved-station-throat.md) | Curved station throat | Can required routes and capacity fit on the existing scenic alignment? |
 | [PB-005](PB-005-headshunt.md) | Headshunt and siding | Can the required cut stand clear of the running line while it reverses? |
