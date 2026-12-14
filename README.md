@@ -21,7 +21,7 @@ Railway Track Planner keeps a model railway’s accepted geometry in version-con
 | Maryport wall-side transfers | Viewing well protected | Compare under-shelf lifts with wall-side circles and ovals. The checker shows the extent of each helix projection and checks the lift berths. [Wall-side study](docs/playbooks/PB-010-maryport-wall-transfers.md) |
 | Maryport east lift feed | Two level connections screened | The headshunt extension avoids new joints in the mains. The checker compares it with an in-line Up-main lift, a steep ramp and the existing door insert. [East lift connection](docs/playbooks/PB-010-maryport-wall-transfers.md#connect-the-east-lift-to-r13) |
 | Maryport east coastal shelf | 500 mm shelf trial | Compare single- and double-track seafront scenes on the same widened shelf. Both keep the twin-track lift on the east straight. [Coastal shelf study](docs/playbooks/PB-010-maryport-wall-transfers.md#widen-the-east-shelf-for-the-coastal-pair) |
-| Maryport Class 37 and three Mk3s | Train-length and throat trials | Compare the double-access trial with single approaches from XO2 north and XO1 south. The checker includes editable coupled length and the coastal section. [Class 37 study](docs/playbooks/PB-010-maryport-wall-transfers.md#shape-the-coast-for-a-class-37-and-three-mk3s) |
+| Maryport Class 37 and three Mk3s | North wall-side comparison | Compare switching to the wall-side road after XO2 with the previous inner approach and the double-access trial. The checker has editable train length. [North-board study](docs/playbooks/PB-010-maryport-wall-transfers.md#keep-the-wall-side-road-on-the-north-board) |
 | Project skills | Available | [Maryport skills review](docs/skills-review.md) · [Git scope](.agents/skills/railway-git-scope/SKILL.md) |
 
 ## Maryport R13 nominal operation
@@ -99,6 +99,10 @@ Fisherrow’s 50 mm centres leave 10.4 mm between the swept test bodies. The 110
 ![Two east-wall lift proposals for a Class 37 and three Mk3 coaches, with a section through the single coastal road and cliff](playbook/assets/maryport-class37-coast.svg)
 
 [Double-access trial](playbook/assets/maryport-wall-routes.html#east-class37-double) · [Singled approaches](playbook/assets/maryport-wall-routes.html#east-class37-single)
+
+![North-board option showing the transfer to the wall-side rail after XO2 and the revised north lift approach](playbook/assets/maryport-class37-north-wall.svg)
+
+[Try the north wall-side option](playbook/assets/maryport-wall-routes.html#east-class37-north-wall)
 
 ## Run locally
 

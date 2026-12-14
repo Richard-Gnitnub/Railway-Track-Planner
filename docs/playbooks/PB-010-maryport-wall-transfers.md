@@ -93,6 +93,18 @@ The singled option gives each end one choice between the scenic route and the hi
 
 Set the route before sending a train into either singled approach, and hold opposing movements until it clears. The section around the coast remains open when the lift is down if both end turnouts are set for the scenic route. Retain the fixed R13 records for comparison and verify the new rail positions and pointwork in TrackTemplate before working on the boards. [Singled option in the checker](../../playbook/assets/maryport-wall-routes.html#east-class37-single)
 
+### Keep the wall-side road on the north board
+
+The wall-side track on the north board lies at y = 3,157.5 mm, **52.5 mm** closer to the wall than the inner track. The accepted source labels these rails Down and Up respectively. This proposal follows the physical wall-side track on the north board and retains the existing south-board single route from XO1. [North wall-side option in the checker](../../playbook/assets/maryport-wall-routes.html#east-class37-north-wall)
+
+![The north wall-side proposal with a close-up of the transfer after XO2 and the north lift approach](../../playbook/assets/maryport-class37-north-wall.svg)
+
+Keep XO2's routing. From its shared outward leg, a **465.0 mm** run with R600 reverse curves and a 305 mm tangent shifts the single line 52.5 mm towards the wall. This leaves **21.4 mm** of straight between XO2's toe and the new curves, and **21.4 mm** between the curves and the fixed door joint. Continue over the fitted wall-side rail of the door insert. The door stays closed for this route. The two superseded parallel stretches in the transition area are out of through service. Check the actual XO2 switch footprint and rail joints in detailed design.
+
+The tray stays level and runs at **1.95° in plan** along the east shelf. The **1,330 mm raw** deck gives **1,300 mm usable** after end reserves, leaving **60 mm** after the 1,220 mm coupled train and the 20 mm stop allowance. This adds 50 mm of raw and usable length to the previous singled trial. The straight starts tangentially on the existing proposed south curve about 28 mm before its former endpoint, on the east shelf. The south-board route and its connection at XO1 stay in place. The widened shelf and central sea wall stay within the existing study footprint.
+
+The trial coastal coach envelope clears the empty raised deck by **4.6 mm**. Hold coastal trains while the raised lift is occupied until passing clearance has been checked with actual stock. Check recovery access, guide structure and the lower dock before choosing a build geometry.
+
 ### Leave the water below the track
 
 Use the existing bow of the single coastal road through the central scene. Follow it with a gently varying wall, set back at least 46 mm from the track centre. At the comparison section there is about **111 mm** from the fascia to the sea wall for water and shingle. Keep the track above the water and use the fixed cliff behind it to conceal the lift. Keep the scenic cap removable. Finish the cliff noses and the portals when the end pointwork and recovery paths are fitted.

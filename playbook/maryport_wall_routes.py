@@ -6,6 +6,8 @@ from pathlib import Path
 
 from maryport_class37_double import double_option
 from maryport_class37_drawing import class37_coast_svg
+from maryport_class37_north_drawing import class37_north_wall_svg
+from maryport_class37_north_wall import north_wall_option
 from maryport_class37_scene import add_scenic_preview
 from maryport_class37_single import single_option
 from maryport_coastal_shelf import coastal_shelf_options
@@ -32,6 +34,7 @@ def build_study() -> dict:
         existing_insert(reference),
     ]
     options = [
+        add_scenic_preview(north_wall_option(reference)),
         add_scenic_preview(double_option(reference)),
         add_scenic_preview(single_option(reference)),
         *coastal_shelf_options(reference),
@@ -69,6 +72,7 @@ def main() -> None:
         ("maryport-coastal-shelf.svg", coastal_shelf_svg(study, single=False)),
         ("maryport-coastal-single.svg", coastal_shelf_svg(study, single=True)),
         ("maryport-class37-coast.svg", class37_coast_svg(study)),
+        ("maryport-class37-north-wall.svg", class37_north_wall_svg(study)),
     ):
         output = ASSETS / name
         if args.check:
