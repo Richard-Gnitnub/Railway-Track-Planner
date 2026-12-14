@@ -10,6 +10,9 @@ from math import acos, atan2, ceil, cos, floor, pi, sin
 from pathlib import Path
 from typing import NamedTuple
 
+from maryport_se_helix_access import access_study
+from maryport_se_helix_supports import support_study
+
 from railway_track_planner.geometry import Arc, Curve, Line, Point, Polyline, Pose, angle_delta
 from railway_track_planner.storage import digest, layout_hash, recover
 
@@ -565,6 +568,29 @@ def cassette_variants(upper: list[Curve], reference: Reference, original: dict) 
     return presets
 
 
+def check_drawer_supports(access: dict, supports: dict) -> None:
+    drawer = access["drawer"]
+    tray = drawer["open_polygon"]
+    tray_east = max(x for x, _ in tray)
+    south, north = sorted(
+        point[1] for point in (access["staging"]["start"], access["staging"]["end"])
+    )
+    candidates = []
+    for support in (*supports["supports"], *supports["feed_supports"]):
+        box = support["footprint"]
+        if min(y for _, y in box) <= north and max(y for _, y in box) >= south:
+            candidates.append((min(x for x, _ in box), support["id"]))
+    if not candidates:
+        raise ValueError("The support reservation is missing from the drawer access check")
+    support_face, support_id = min(candidates)
+    gap = min(tray_east + drawer["corridor_mm"], support_face) - tray_east
+    if gap <= 0 or gap >= drawer["corridor_mm"]:
+        raise ValueError("The trial should clear the feet with less space than to the oval alone")
+    drawer["support_face_mm"] = support_face
+    drawer["limiting_support"] = support_id
+    drawer["with_support_corridor_mm"] = gap
+
+
 def build_study() -> dict:
     reference = accepted_reference()
     feed = RAW_STAGE + EASING + UPPER_HOLD
@@ -575,7 +601,7 @@ def build_study() -> dict:
         "wall": analyse(wall_lead(), "wall", reference),
     }
     validate_trial(options)
-    return {
+    trial = {
         "source": R13_SHA256,
         "mouth": [MOUTH.x, MOUTH.y],
         "shape": [1300, 1300 + TANGENT],
@@ -593,6 +619,12 @@ def build_study() -> dict:
         "features": {key: compact(reference.features[key]) for key in FEATURES_TO_DRAW},
         "tracks": {key: compact(path) for key, path in reference.tracks.items()},
     }
+    supports = support_study(trial)
+    access = access_study(trial, fascia=reference.features["FASCIA"])
+    check_drawer_supports(access, supports)
+    trial["support_study"] = supports
+    trial["access_study"] = access
+    return trial
 
 
 def checker_html(trial: dict) -> str:
@@ -604,7 +636,7 @@ def checker_html(trial: dict) -> str:
 
 
 def main() -> None:
-    from maryport_se_helix_drawing import study_svg
+    from maryport_se_helix_drawing import study_svg, support_access_svg
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Verify the committed study assets")
@@ -613,6 +645,7 @@ def main() -> None:
     for name, content in (
         ("maryport-se-helix.html", checker_html(trial)),
         ("maryport-se-helix.svg", study_svg(trial)),
+        ("maryport-se-helix-access.svg", support_access_svg(trial)),
     ):
         output = ASSETS / name
         if args.check:
@@ -630,6 +663,11 @@ def main() -> None:
             f"{name}: upper lead {option['length']:.1f} mm, mouth {option['mouth']:.1f} mm, "
             f"lower staging {floor:.1f} mm, minimum interdeck clearance {clearance:.1f} mm"
         )
+    access = trial["access_study"]
+    print(
+        f"Longer oval staging: maximum fixed reach {access['fixed']['reach_max_mm']:.1f} mm to rail; "
+        f"open tray gap to trial supports {access['drawer']['with_support_corridor_mm']:.1f} mm in plan"
+    )
 
 
 if __name__ == "__main__":

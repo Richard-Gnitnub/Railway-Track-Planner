@@ -14,6 +14,7 @@ svg text{font:13px system-ui,sans-serif;fill:var(--ink)} svg .note{font-size:11.
 .controls [aria-invalid="true"]{border-color:var(--bad)}.input-error{color:var(--bad);margin:0 2px 10px}
 #cassette-comparison{margin:0 0 16px}#cassette-comparison table{min-width:570px}th small,td small{display:block;color:var(--muted);font-weight:400}
 .tablewrap:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#access-study{margin:0 0 16px}.study-controls{display:flex;flex-wrap:wrap;gap:10px 14px;margin-bottom:12px}.study-controls label{flex:1 1 180px}.study-controls label[hidden],.legend[hidden]{display:none}.study-controls input[aria-invalid="true"]{border-color:var(--bad)}#support-table table{min-width:460px}.jump{background:#f0f1e7;border:1px solid #819184;border-radius:6px;color:var(--teal);font:inherit;font-weight:650;padding:7px 12px;cursor:pointer}.jump:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media(max-width:1020px){.views{grid-template-columns:1fr 1fr}.controls{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:740px){main{padding:18px 13px}.views{grid-template-columns:1fr}.controls{grid-template-columns:repeat(2,1fr)}.controls label:first-child{grid-column:1/-1}.summary{grid-template-columns:1fr}}
 </style>
@@ -41,11 +42,36 @@ svg text{font:13px system-ui,sans-serif;fill:var(--ink)} svg .note{font-size:11.
 <tbody id="cassette-rows"></tbody></table></div>
 <p class="tip" style="margin-top:.85rem" id="cassette-note" aria-live="polite"></p>
 </section>
+<section class="card" id="access-study" aria-labelledby="access-heading" hidden>
+<h2 id="access-heading">Longer oval supports and lower staging</h2>
+<p class="sub">The plan marks positions to survey for the 95 mm pitch oval at 2%. Check actual supports, obstructions and access before building.</p>
+<div class="study-controls" role="group" aria-label="Support and access view">
+<label>Show on plan<select id="study-view">
+<option value="supports">Helix support positions</option>
+<option value="fixed">Fixed staging access</option>
+<option value="drawer">Draw-out tray travel</option>
+</select></label>
+<label id="access-reach-label" hidden>Working reach from fascia (mm)<input id="access-reach" type="number" min="0" max="2000" step="any" value="350" required aria-describedby="access-error"></label>
+<label id="access-travel-label" hidden>Tray travel east (mm)<input id="access-travel" type="number" min="0" max="1000" step="any" value="375" required aria-describedby="access-error"></label>
+<label id="access-drop-label" hidden>Lowest local underside below R13 (mm)<input id="access-drop" type="number" min="0" max="750" step="any" placeholder="Use R13 underside above" aria-describedby="access-error"></label>
+<label id="access-opening-label" hidden>Required hand opening above rails (mm)<input id="access-opening" type="number" min="1" max="750" step="any" value="150" required aria-describedby="access-error"></label>
+<label id="access-floor-label" hidden>Measured R13 rail height above floor (mm)<input id="access-floor" type="number" min="1" max="3500" step="any" placeholder="Optional" aria-describedby="access-error"></label>
+</div>
+<p class="input-error" id="access-error" role="status" hidden></p>
+<div id="access-results" aria-live="polite"></div>
+<div class="tablewrap" id="support-table" role="region" tabindex="0" aria-label="Scrollable support positions">
+<table><thead><tr><th scope="col">Position on plan</th><th scope="col">Room coordinates (mm)</th><th scope="col">Plan clearance</th></tr></thead>
+<tbody id="support-rows"></tbody></table>
+</div>
+<p class="tip" id="support-note" style="margin-top:.8rem" aria-live="polite"></p>
+<button type="button" class="jump" id="show-plan">Show room plan</button>
+</section>
 <div class="views">
-<section class="card">
+<section class="card" id="plan-card">
 <h2>Plan</h2><p class="sub" id="plan-note">Existing railway and proposed leads in one room frame.</p>
 <svg id="plan" class="graph" viewBox="0 0 560 565" role="img" aria-label="Maryport room plan, with proposed upper lead, oval, lower lead and clearance position"></svg>
 <div class="legend"><span style="--swatch:#7e8980">R13 centreline</span><span style="--swatch:#13645b">Helix</span><span style="--swatch:#9c4c2d">Upper lead</span><span style="--swatch:#345d87">Lower lead</span></div>
+<div class="legend" id="access-legend" hidden></div>
 </section>
 <section class="card">
 <h2>Developed profile</h2><p class="sub">Chainage runs down the route. The vertical scale is exaggerated.</p>
@@ -92,6 +118,7 @@ const floorInfo = {
 let selected=null;
 let cassetteId="original";
 let renderedMode;
+let selectedSupport=null;
 const path=(points,f)=>"M "+points.map(p=>f(p).map(v=>v.toFixed(2)).join(",")).join(" L ");
 const stroke=(d,color,width=2,extra="")=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" '+extra+'/>';
 const text=(x,y,v,k="",anchor="start")=>'<text x="'+x+'" y="'+y+'" class="'+k+'" text-anchor="'+anchor+'">'+v+'</text>';
@@ -162,7 +189,178 @@ function calculations({p,shift,board,stack,stock,reserve,mode}){
   ];
   return {need,list,worst:[list[0],list[2],list[3]].sort((a,b)=>a.room-b.room)[0],mode};
 }
-function drawPlan(v, active){
+const accessFields=["reach","travel","drop","opening","floor"].map(key=>get("access-"+key));
+const supports=data.support_study;
+const access=data.access_study;
+if(access){
+  get("access-reach").value=access.fixed.reach_limit_mm;
+  get("access-travel").value=access.drawer.travel_mm;
+  get("access-opening").value=access.workspace.opening_target_mm;
+}
+const planColours={post:"#5a527e",shoe:"#a66418",bay:"#887bab",tray:"#2b6f7e",bad:"#992d29"};
+const supportPosts=supports?[...supports.supports,...(supports.feed_supports??[])]:[];
+function postById(id){
+  return supportPosts.find(post=>post.id===id)??supports.failed_case;
+}
+function supportView(v){
+  const example=supports.failed_case;
+  const currentId=selectedSupport??supports.supports[0].id;
+  const chosen=postById(currentId);
+  const feedCount=(supports.feed_supports??[]).length;
+  get("access-results").innerHTML="<p><strong>"+supports.supports.length+
+    " inboard post positions</strong>"+(feedCount?" and "+feedCount+" upper feed bearings":"")+
+    " · "+dimension(supports.service_bay.opening_mm)+
+    " mm post-free bay in plan for reaching equipment below the lowest turn.</p>";
+  const rows=supportPosts.map(post=>"<tr class='"+(post===chosen?"active":"")+
+    "'><th scope='row'><button data-support='"+escapeHtml(post.id)+"' aria-pressed='"+(post===chosen)+
+    "'>"+escapeHtml(post.id)+"</button></th><td>"+post.center.map(fmt).join(", ")+
+    "</td><td>"+fmt(Math.min(post.support_clearance_mm,post.shoe_clearance_mm))+
+    " mm</td></tr>");
+  if(example)rows.push("<tr class='"+(example===chosen?"active":"")+
+    "'><th scope='row'><button data-support='"+escapeHtml(example.id)+"' aria-pressed='"+(example===chosen)+
+    "'>Intruding shoe example</button></th><td>"+example.center.map(fmt).join(", ")+
+    "</td><td class='fail'>"+signed(example.clearance_mm)+" mm</td></tr>");
+  get("support-rows").innerHTML=rows.join("");
+  for(const button of get("support-rows").querySelectorAll("button"))button.addEventListener("click",()=>{
+      selectedSupport=button.dataset.support;
+      refresh();
+      get("support-rows").querySelector('[data-support="'+selectedSupport+'"]').focus({preventScroll:true});
+  });
+  let note;
+  if(chosen===example){
+    note="The red shoe extends into the reserved stock envelope. Keep attachment hardware clear of that envelope.";
+  }else{
+    const head=Number.isFinite(chosen.r13_clearance_mm)&&Number.isFinite(chosen.top_z_mm)?
+      " Trial clearance from post head to R13 underside: "+fmt(-v.board-chosen.top_z_mm-v.shift)+" mm.":"";
+    note=chosen.id+" · trial shoe clearance "+fmt(chosen.shoe_clearance_mm)+" mm from the stock envelope."+head;
+  }
+  if(Number.isFinite(supports.critical?.available_mm)){
+    const margin=supports.critical.available_mm-v.stock-v.reserve;
+    note+=" The 12 mm reference stack has "+signed(margin)+
+      " mm margin at the upper-feed overlap with the current stock and allowance.";
+    if(Number.isFinite(supports.critical.extra_drop_example_mm)){
+      note+=" A "+fmt(supports.critical.extra_drop_example_mm)+" mm projection there would leave "+
+        signed(margin-supports.critical.extra_drop_example_mm)+" mm.";
+    }
+  }
+  if(v.stack!==12)note+=" The structural overlay uses the 12 mm reference stack.";
+  get("support-note").textContent=note;
+  return {kind:"supports",chosen};
+}
+function stagingView(v,kind){
+  const invalid=accessFields.find(field=>!field.closest("label").hidden&&!field.validity.valid);
+  if(invalid){
+    get("access-error").textContent="Enter a valid "+invalid.labels[0].textContent.toLowerCase()+".";
+    get("access-error").hidden=false;
+    get("access-results").textContent="";
+    get("support-note").textContent="";
+    return null;
+  }
+  const {fixed,drawer,staging}=access;
+  const defaulted=id=>get(id).valueAsNumber;
+  const floor=defaulted("access-floor");
+  const rail=staging.railhead_mm+v.shift;
+  const drop=defaulted("access-drop");
+  const opening=-rail-(Number.isFinite(drop)?drop:v.board);
+  const openingTarget=defaulted("access-opening");
+  const openingStatus=opening>=openingTarget?"pass":"fail";
+  const floorNote=Number.isFinite(floor)?" Lower railhead: "+fmt(floor+rail)+" mm above that floor height.":"";
+  const openingText="<p>Railhead "+fmt(rail)+" mm relative to R13. <strong class='"+openingStatus+"'>"+
+    fmt(opening)+" mm</strong> nominal opening above rails against a "+fmt(openingTarget)+
+    " mm trial target."+floorNote+"</p>";
+  if(kind==="fixed"){
+    const reach=defaulted("access-reach");
+    const curve=access.return_recovery;
+    const half=data.clearance_model.stock_half;
+    const stageFar=fixed.reach_max_mm+half;
+    const returnFar=curve?curve.reach_mm+curve.sampled_allowance_mm+half:0;
+    const need=Math.max(stageFar,returnFar);
+    const result=need<=reach?"pass":"fail";
+    get("access-results").innerHTML="<p><strong>"+fmt(fixed.reach_min_mm)+"–"+fmt(fixed.reach_max_mm)+
+      " mm</strong> from fascia to staging rail centre. Allow "+fmt(stageFar)+" mm to the far side of the stock"+
+      (curve?" and "+fmt(returnFar)+" mm on the U-return":"")+
+      ". <strong class='"+result+"'>"+signed(reach-need)+" mm</strong> against your "+fmt(reach)+
+      " mm reach limit.</p>"+openingText;
+    get("support-note").textContent="Keep the marked strip clear along staging and the U-return. The trial far-side estimates include the stock half-width and a sampling allowance on the return. A removable frontage gives direct access once actual supports and the lowest local underside have been surveyed.";
+    return {kind};
+  }
+  const travel=defaulted("access-travel");
+  const fascia=drawer.fascia_clearance_mm+travel-drawer.travel_mm;
+  const corridor=drawer.corridor_mm+drawer.travel_mm-travel;
+  const postStrip=drawer.with_support_corridor_mm+drawer.travel_mm-travel;
+  const fasciaStatus=fascia<0?"fail":fascia<(drawer.rear_reserve_mm??0)?"caution":"pass";
+  const corridorStatus=corridor>0?"caution":"fail";
+  const postText=Number.isFinite(postStrip)?" The projected strip to the upper feed posts is "+
+    "<strong class='"+(postStrip>0?"caution":"fail")+"'>"+signed(postStrip)+" mm</strong> if they run to the floor.":"";
+  get("access-results").innerHTML="<p><strong>"+fmt(travel)+" mm</strong> tray travel · "+
+    "<strong class='"+fasciaStatus+"'>"+signed(fascia)+" mm</strong> behind tray to fascia · "+
+    "<strong class='"+corridorStatus+"'>"+signed(corridor)+" mm</strong> plan strip to oval at tray height."+
+    postText+"</p>"+openingText;
+  const reserve=drawer.travel_with_reserve_mm?
+    " Its "+fmt(drawer.rear_reserve_mm)+" mm reserve takes "+fmt(drawer.travel_with_reserve_mm)+" mm travel.":"";
+  get("support-note").textContent="The trial tray needs at least "+fmt(drawer.minimum_travel_mm)+
+    " mm to clear the fascia."+reserve+" Once a train is fully on the tray, isolate the lead and secure the train before moving the tray. Survey real supports and room to stand. The plan gaps are measured in projection.";
+  return {kind,travel};
+}
+function renderAccess(v){
+  const section=get("access-study");
+  section.hidden=!(v.mode==="cassette"&&cassetteId==="longer"&&supports&&access);
+  get("access-legend").hidden=section.hidden;
+  if(section.hidden)return null;
+  const kind=get("study-view").value;
+  get("support-table").hidden=kind!=="supports";
+  for(const field of accessFields){
+    const shown=kind==="fixed"?field.id!=="access-travel":kind==="drawer"?field.id!=="access-reach":false;
+    field.closest("label").hidden=!shown;
+    field.setAttribute("aria-invalid",String(shown&&!field.validity.valid));
+  }
+  get("access-error").hidden=true;
+  const legends={supports:[["post","Support post"],["shoe","Edge shoe"],["bay","Post-free bay"],["bad","Limiting overlap"]],
+                 fixed:[["tray","Fascia-to-rail reach"]],drawer:[["tray","Tray and travel envelope"]]};
+  get("access-legend").innerHTML=legends[kind].map(([colour,caption])=>
+    '<span style="--swatch:'+planColours[colour]+'">'+caption+'</span>').join("");
+  return kind==="supports"?supportView(v):stagingView(v,kind);
+}
+function accessOnPlan(overlay,map){
+  if(!overlay)return [];
+  if(overlay.kind==="supports"){
+    const [west,south,east,north]=supports.service_bay.bounds;
+    const bay=[[west,south],[east,south],[east,north],[west,north]];
+    const answer=[polygon(bay,map,"#efebf5",planColours.bay)];
+    for(const post of supportPosts){
+      answer.push(polygon(post.shoe,map,planColours.shoe),polygon(post.footprint,map,planColours.post));
+    }
+    if(supports.critical?.limiting_points?.length===2){
+      answer.push(stroke(path(supports.critical.limiting_points,map),planColours.bad,1.7,'stroke-dasharray="3 3"'));
+    }
+    const post=overlay.chosen;
+    if(post===supports.failed_case)answer.push(polygon(post.shoe,map,"#dba89b",planColours.bad));
+    const [x,y]=map(post.center);
+    answer.push('<circle cx="'+x+'" cy="'+y+'" r="9" fill="none" stroke="'+planColours.post+'" stroke-width="2"/>');
+    answer.push(text(x+13,y-9,escapeHtml(post===supports.failed_case?"Intrusion":post.id),"pole"));
+    return answer;
+  }
+  const {fixed,drawer,staging}=access;
+  const [[x,y0],[,y1]]=[staging.start,staging.end];
+  if(overlay.kind==="fixed"){
+    const from=[x,fixed.limiting_y],to=[fixed.limiting_fascia_x,fixed.limiting_y];
+    const paths=[polygon(fixed.polygon,map,"#d4e9e8",planColours.tray),
+            stroke(path([from,to],map),planColours.tray,2.5),
+            dot(...map(to),planColours.tray),
+            text(...map([fixed.limiting_fascia_x+36,fixed.limiting_y+45]),fmt(fixed.reach_max_mm)+" mm to rails","pole")];
+    const curve=access.return_recovery;
+    if(curve)paths.push(stroke(path([curve.point,curve.fascia],map),planColours.tray,2,'stroke-dasharray="4 3"'));
+    return paths;
+  }
+  const half=drawer.width_mm/2,travel=overlay.travel;
+  const swept=[[x-half,y0],[x+half+travel,y0],[x+half+travel,y1],[x-half,y1]];
+  const opened=drawer.closed_polygon.map(([x,y])=>[x+travel,y]);
+  return [polygon(swept,map,"#d4e9e8",planColours.tray),polygon(opened,map,"#a9d0d4",planColours.tray),
+          ...(supports.feed_supports??[]).map(post=>polygon(post.footprint,map,planColours.post)),
+          stroke(path([[x,y0],[x+travel,y0]],map),planColours.tray,2.5),
+          text(...map([x+travel+half+34,y1-180]),fmt(travel)+" mm draw","pole")];
+}
+function drawPlan(v, active,overlay){
   const {p,mode}=v;
   const map=([x,y])=>[75+x*.146,40+(3340-y)*.146];
   const F=data.features;
@@ -180,6 +378,7 @@ function drawPlan(v, active){
   }
   g.push('<path d="'+capsule(radius)+' '+capsule(inside)+'" fill="#b6d7c4" opacity=".78" fill-rule="evenodd"/>');
   for(const points of Object.values(data.tracks))g.push(stroke(path(points,map),C.base,1.0));
+  g.push(...accessOnPlan(overlay,map));
   g.push(stroke(path(p.core.filter(row=>row[2]<v.coreRun/3+10),map),C.teal,2.45),
      stroke(path(p.upper,map),C.copper,2.65),stroke(path(p.lower,map),C.blue,2.65));
   const [mx,my]=map(p.mouth_xy);
@@ -309,7 +508,7 @@ function refresh(){
   const shade=v.mode==="cassette"?"":" About "+(under/1000).toFixed(2)+" m of the upper lead lies in the accepted board outline.";
   get("route-limits").textContent=floorInfo[v.mode].limits+shade;
   if(v.preset)drawCassetteComparison(v);
-  drawPlan(v,active);
+  drawPlan(v,active,renderAccess(v));
   drawProfile(v,active,result);
 }
 get("sha").textContent=data.source;
@@ -336,6 +535,9 @@ function setLocation(mode,id){
   else location.hash=hash;
 }
 for(const field of inputs)field.addEventListener("input",refresh);
+for(const field of accessFields)field.addEventListener("input",refresh);
+get("study-view").addEventListener("change",refresh);
+get("show-plan").addEventListener("click",()=>get("plan-card").scrollIntoView({block:"nearest"}));
 get("option").addEventListener("change",()=>{
   setLocation(get("option").value,cassetteId);
 });

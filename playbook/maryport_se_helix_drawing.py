@@ -190,6 +190,7 @@ def study_svg(trial: dict) -> str:
         ("live", "Short Up-main approach", "Fails under the existing shelf"),
         ("wall", "Long Down-main approach", "Requires a continuous clear corridor"),
     )
+
     parts = []
     for index, (key, title, outcome) in enumerate(cards):
         left = 36 + index * 435
@@ -250,5 +251,184 @@ def study_svg(trial: dict) -> str:
             "railway is grey, the upper lead is copper, the helix is green and the lower lead "
             "is blue. A comparison below the plans shows the clearance gains for a shallower "
             "deck stack and greater pitch on the original or lengthened cassette oval."
+        ),
+    )
+
+
+def support_access_svg(trial: dict) -> str:
+    """Show the proposed posts and the two ways to service the west staging road."""
+    access = trial["access_study"]
+    supports = trial["support_study"]
+    longer = trial["cassette_options"]["longer"]
+    features = trial["features"]
+    staging, fixed, drawer = (access[name] for name in ("staging", "fixed", "drawer"))
+    scale = 0.16
+
+    def coordinates(point: Sequence[float]) -> tuple[float, float]:
+        return 70 + point[0] * scale, 200 + (3340 - point[1]) * scale
+
+    route = longer["route"]
+    short, long = longer["footprint_mm"]
+    hx, hy = coordinates((2750 - 50 - short / 2, 50 + long / 2))
+    half = (long - short) * scale / 2
+    outline = capsule(hx, hy, half, short * scale / 2)
+    opening = capsule(hx, hy, half, (short / 2 - 2 * trial["clearance_model"]["deck_half"]) * scale)
+    parts = [
+        panel(36, 114, 538, 722),
+        panel(594, 114, 540, 722),
+        label(59, 150, "Support reservations and tray travel", "heading"),
+        label(59, 176, "North up · coordinates from the west and south walls", "small"),
+        filled(features["ROOM"], coordinates, "#faf8ef", "#a3b0a0"),
+        filled(features["FIXED-BOARD"], coordinates, "#e9ede1"),
+        filled(features["NE-LIFT-OUT"], coordinates, "#d4dfcd"),
+        filled(features["NE-DOOR-SWING"], coordinates, "#e9d2be", "#bc896d"),
+        rail(path(features["FASCIA"], coordinates), "#96a393", 1.2),
+        f'<path d="{outline} {opening}" fill="#b2d5c3" fill-rule="evenodd" opacity=".9"/>',
+        *(
+            rail(path(points, coordinates), FIXED_TRACK, 0.85)
+            for points in trial["tracks"].values()
+        ),
+        filled(drawer["sweep_polygon"], coordinates, "#dce8ee", "#91a9b8"),
+        filled(drawer["open_polygon"], coordinates, "#bdcfdc", BLUE),
+        rail(path(route["upper"], coordinates), COPPER, 2.5),
+        rail(
+            path([p for p in route["core"] if p[2] <= longer["core_run_mm"] / 3], coordinates),
+            TEAL,
+            2.4,
+        ),
+        rail(path(route["lower"], coordinates), BLUE, 2.5),
+    ]
+    for support in (*supports["supports"], *supports["feed_supports"]):
+        parts.append(filled(support["footprint"], coordinates, "#dcb37f", "#795627"))
+    rail_xy = (staging["start"][0], fixed["limiting_y"])
+    fascia_xy = (fixed["limiting_fascia_x"], fixed["limiting_y"])
+    rx, ry = coordinates(rail_xy)
+    fx, _ = coordinates(fascia_xy)
+    parts.extend(
+        (
+            rail(f"M {rx:.1f} {ry:.1f} H {fx:.1f}", "#234f7a", 1.9, dash="3 3"),
+            dot(round(rx), round(ry), BLUE, 4),
+            label(
+                round((rx + fx) / 2),
+                round(ry + 17),
+                f"{fixed['reach_max_mm']:.0f} mm",
+                "small",
+                "middle",
+            ),
+            label(59, 768, "Grey · R13 track and shelf     Green · longer oval", "small"),
+            label(59, 792, "Ochre · post footprint     Blue shading · tray travel", "small"),
+            rail("M 60 813 h 80 M 60 809 v 8 M 140 809 v 8", FIXED_TRACK, 1),
+            label(149, 817, "500 mm", "small"),
+        )
+    )
+
+    parts.extend(
+        (
+            label(618, 150, "West staging access", "heading"),
+            label(618, 176, "Schematic section at the deepest reach", "small"),
+        )
+    )
+    fascia_x = fixed["limiting_fascia_x"]
+
+    def sx(value: float) -> float:
+        return 629 + value * 0.59
+
+    top = 247
+    rail_level = top - staging["railhead_mm"] * 0.49
+    overhead = top + trial["defaults"]["board_mm"] * 0.49
+    fx = sx(fascia_x)
+    rx = sx(staging["start"][0])
+    tray_centre = sx(staging["start"][0] + drawer["travel_mm"])
+    width = drawer["width_mm"] * 0.59
+    parts.extend(
+        (
+            f'<rect x="{sx(0):.1f}" y="{top}" width="{fx - sx(0):.1f}" height="{overhead - top:.1f}" '
+            'fill="#dedfd1" stroke="#9ea994"/>',
+            rail(f"M {sx(0):.1f} {top - 20} V {rail_level + 28:.1f}", FIXED_TRACK, 1.3),
+            label(641, top - 12, "R13 railhead datum", "small"),
+            label(round(fx), top - 12, "Aisle-side fascia", "small", "end"),
+            rail(f"M {rx - width / 2:.1f} {rail_level + 6:.1f} h {width:.1f}", BLUE, 4),
+            dot(round(rx), round(rail_level), BLUE, 4),
+            rail(
+                f"M {tray_centre - width / 2:.1f} {rail_level + 6:.1f} h {width:.1f}",
+                BLUE,
+                3,
+                dash="4 3",
+            ),
+            dot(round(tray_centre), round(rail_level), BLUE, 4),
+            rail(f"M {rx:.1f} {rail_level - 28:.1f} H {fx:.1f}", BLUE, 1.5, dash="4 3"),
+            label(
+                round((rx + fx) / 2),
+                round(rail_level - 36),
+                f"{fixed['reach_max_mm']:.0f} mm reach",
+                "small",
+                "middle",
+            ),
+            rail(f"M {rx:.1f} {rail_level + 34:.1f} H {tray_centre:.1f}", BLUE, 1.1, dash="4 3"),
+            label(
+                round((rx + tray_centre) / 2),
+                round(rail_level + 52),
+                f"{drawer['travel_mm']:.0f} mm tray travel",
+                "small",
+                "middle",
+            ),
+            label(round(rx), round(rail_level + 20), "Fixed rail", "small", "middle"),
+            label(round(tray_centre), round(rail_level + 20), "Tray rail out", "small", "middle"),
+            rail(
+                f"M 1106 {overhead:.1f} V {rail_level:.1f} "
+                f"M 1102 {overhead:.1f} h 8 M 1102 {rail_level:.1f} h 8",
+                FIXED_TRACK,
+                1,
+            ),
+            label(
+                1097,
+                round((overhead + rail_level) / 2),
+                f"{abs(staging['railhead_mm']) - trial['defaults']['board_mm']:.0f} mm opening",
+                "small",
+                "end",
+            ),
+            label(618, 559, "Fixed road", "label"),
+            label(
+                618,
+                587,
+                f"{fixed['reach_min_mm']:.0f}–{fixed['reach_max_mm']:.0f} mm from fascia to track along the staging.",
+                "note",
+            ),
+            label(
+                618,
+                610,
+                f"Railhead {abs(staging['railhead_mm']):.0f} mm below R13 at the trial feed height.",
+                "note",
+            ),
+            label(618, 655, "Drawer trial", "label"),
+            label(
+                618,
+                683,
+                f"{drawer['fascia_clearance_mm']:.0f} mm clearance behind the open tray.",
+                "note",
+            ),
+            label(
+                618,
+                706,
+                f"{drawer['with_support_corridor_mm']:.0f} mm projected beyond the tray to the feed posts.",
+                "note",
+            ),
+            label(618, 757, "Confirm the open face, lowest brackets and existing frame.", "small"),
+            label(618, 781, "Post sizes and tray travel describe model envelopes.", "small"),
+            label(
+                618, 805, "Survey actual floor access before locating permanent supports.", "small"
+            ),
+        )
+    )
+    return document(
+        1170,
+        860,
+        "Maryport R13 · longer oval supports and staging",
+        "95 mm pitch · 2.00% grade · 12 mm new deck stack · R13 fixed",
+        "".join(parts),
+        description=(
+            "Room plan marking the longer south-east helix, proposed support footprints, "
+            "lower staging and a tray stroke towards the aisle. A transverse section "
+            "shows the existing shelf, lower railhead, reach and tray movement."
         ),
     )
