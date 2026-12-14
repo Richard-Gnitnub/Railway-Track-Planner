@@ -592,6 +592,12 @@ def check_drawer_supports(access: dict, supports: dict) -> None:
 
 
 def build_study() -> dict:
+    from maryport_circular_access import circle_access, dual_course
+    from maryport_circular_drawer import drawer_trial
+    from maryport_circular_routes import single_courses
+    from maryport_se_helix_access import rectangle
+    from maryport_se_helix_supports import shapes_overlap
+
     reference = accepted_reference()
     feed = RAW_STAGE + EASING + UPPER_HOLD
     cassette_upper = [Line(pt(1450, MOUTH.y + feed, -pi / 2), feed)]
@@ -624,6 +630,21 @@ def build_study() -> dict:
     check_drawer_supports(access, supports)
     trial["support_study"] = supports
     trial["access_study"] = access
+    circles = single_courses(reference)
+    circles["dual"] = dual_course(reference)
+    for course in circles.values():
+        course["access"] = circle_access(trial, course, reference.features["FASCIA"])
+        for stage in course["access"]["staging"]:
+            x, south = stage["start"]
+            _, north = stage["end"]
+            if shapes_overlap(
+                rectangle(x - STOCK_HALF, x + STOCK_HALF, south, north),
+                reference.features["NE-DOOR-SWING"],
+            ):
+                stage["door_sweep_overlap"] = True
+                stage["reach_fits"] = False
+        course["drawer"] = drawer_trial(course, trial, reference.features["FASCIA"])
+    trial["circular_study"] = circles
     return trial
 
 
@@ -636,7 +657,7 @@ def checker_html(trial: dict) -> str:
 
 
 def main() -> None:
-    from maryport_se_helix_drawing import study_svg, support_access_svg
+    from maryport_se_helix_drawing import circular_access_svg, study_svg, support_access_svg
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Verify the committed study assets")
@@ -646,6 +667,7 @@ def main() -> None:
         ("maryport-se-helix.html", checker_html(trial)),
         ("maryport-se-helix.svg", study_svg(trial)),
         ("maryport-se-helix-access.svg", support_access_svg(trial)),
+        ("maryport-se-circular-access.svg", circular_access_svg(trial)),
     ):
         output = ASSETS / name
         if args.check:

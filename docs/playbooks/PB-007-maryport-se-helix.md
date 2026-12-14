@@ -6,6 +6,8 @@ An independent upper cassette feed gives the south-east oval a conditional **1.5
 
 Download the [standalone clearance checker](../../playbook/assets/maryport-se-helix.html) and open it in a browser. Choose an approach and enter stock height, extra clearance allowance, existing underside depth and new deck stack. The independent feed also lets you set its upper mouth below R13 and select a cassette clearance option. Select a clearance row to locate the constraint in plan and profile.
 
+The same checker includes a [circular access comparison](PB-007-maryport-circular-access.md) for the R600, R750 and R950 singles and the R750/R810 twin-track circle.
+
 ## Work the approaches
 
 The R600 oval runs north–south, with **50 mm** from the outer deck edge to the south and east walls. Its deck occupies **1,665 mm north–south by 1,300 mm east–west**. Two 365 mm straights connect the semicircles. Each of the three turns runs 4,500 mm horizontally and rises or falls 90 mm at 2%. The two helix mouths share their plan position and bearing, with **270 mm** between their railheads. The approaches use tangent straights and arcs and 300 mm linear transitions between level track and grade. [Helix geometry and pitch](PB-007-helices.md)
