@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maryport R13 · train elevator study</title>
+<style>
+:root{color-scheme:light;--ink:#20342f;--muted:#4d6258;--line:#d8ded1;--paper:#f6f3e9;--card:#fffdf5;--teal:#13645b;--blue:#345d87;--copper:#9c4c2d;--bad:#992d29}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1320px;margin:auto;padding:34px 24px 48px}
+h1{font-size:clamp(1.85rem,4vw,3.05rem);line-height:1.08;letter-spacing:-.025em;margin:0 0 .55rem}
+h2{font-size:1.22rem;margin:0 0 .5rem}
+p{margin:0 0 .75rem} p:last-child{margin-bottom:0}
+.lead,.caption,.tip{color:var(--muted)}
+.lead{margin:0 0 1.25rem}.caption,.tip{font-size:.88rem}
+.card,.summary-item{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.card{min-width:0;padding:16px 18px}
+.controls{border:1px solid var(--line);background:#ebede2;border-radius:14px;padding:10px 16px 15px;margin:0}
+legend{font-weight:700;padding:0 5px}
+.inputs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 14px}
+label{font-size:.91rem;font-weight:650}
+.inputs label,.controls-secondary label{display:grid;gap:4px;align-content:start}
+input[type="number"],select{width:100%;padding:7px 8px;border:1px solid #829285;border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
+input[aria-invalid="true"]{border-color:var(--bad)}
+button{background:#e7efe7;border:1px solid #758d80;color:var(--teal);border-radius:6px;padding:7px 11px;font:inherit;font-weight:700;cursor:pointer}
+button:hover{background:#dce9df}
+:is(button,input,select):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.feedback{margin:.5rem 0 0;color:var(--bad)}
+.summary,.drawings,.readiness{display:grid;gap:12px;margin:15px 0}
+.summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+.summary-item{padding:10px 14px}
+.summary-item strong{display:block;font-size:1.22rem}
+.summary-item span{font-size:.86rem;color:var(--muted)}
+.pass{color:var(--teal)}.fail{color:var(--bad)}
+.drawings{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr)}
+.graph{display:block;width:100%;height:auto;margin:0 auto;max-width:585px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 15px;margin-top:6px;font-size:.82rem;color:var(--muted)}
+.legend span:before{content:"";display:inline-block;width:15px;border-top:3px solid var(--swatch);vertical-align:middle;margin-right:6px}
+.operation{margin-top:15px}
+.controls-secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.switches{display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:14px}
+.switches label{display:flex;align-items:center;gap:5px}
+input[type="checkbox"]{accent-color:var(--teal);width:1rem;height:1rem}
+.readiness{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:0}
+.readiness>div{padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#f5f4e9}
+.readiness strong{display:block}.readiness span{font-size:.88rem;display:block;margin-top:3px}
+.card-header{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;align-items:start}
+.notes{margin-top:14px}
+.source{overflow-wrap:anywhere;font-size:.81rem;color:var(--muted)}
+svg text{font:13px system-ui,sans-serif;fill:var(--ink)}
+svg text.small{font-size:11px}
+svg text.label{font-weight:660}
+svg text.colour{fill:var(--blue)}
+@media(max-width:740px){main{padding:20px 12px}.inputs{grid-template-columns:repeat(2,minmax(0,1fr))}.drawings{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.summary,.readiness{grid-template-columns:minmax(0,1fr)}.card{padding:13px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Maryport R13 · full-train elevator</h1>
+<p class="lead">Independent upper feed and lower staging use the same north landing. Test the level separation, train fit and movement rules on the fixed R13 plan.</p>
+<fieldset class="controls">
+<legend>Trial dimensions</legend>
+<div class="inputs">
+<label>Train over couplings (mm)<input id="train" type="number" min="1" max="4000" step="any" required aria-describedby="geometry-error"></label>
+<label>Stock height (mm)<input id="stock" type="number" min="1" max="500" step="any" required aria-describedby="geometry-error"></label>
+<label>R13 railhead to lowest underside (mm)<input id="board" type="number" min="0" max="500" step="any" required aria-describedby="geometry-error"></label>
+<label>Upper railhead below R13 (mm)<input id="upper" type="number" min="1" max="1000" step="any" required aria-describedby="geometry-error"></label>
+<label>Lower railhead below R13 (mm)<input id="lower" type="number" min="1" max="1500" step="any" required aria-describedby="geometry-error"></label>
+</div>
+<p class="feedback" id="geometry-error" role="alert" hidden></p>
+</fieldset>
+<div class="summary" aria-live="polite" id="summary"></div>
+<div class="drawings">
+<section class="card">
+<h2>Room plan</h2>
+<p class="caption">North up. Both rail landings share one horizontal alignment.</p>
+<svg class="graph" id="room-plan" viewBox="0 0 490 565" role="img" aria-label="Maryport accepted R13 plan with the proposed lift and same-end holding roads"></svg>
+<div class="legend"><span style="--swatch:#788579">Accepted R13</span><span style="--swatch:#13645b">Lift deck</span><span style="--swatch:#345d87">Staged track overlaid</span><span style="--swatch:#a57d49">Frame reservation</span></div>
+</section>
+<section class="card">
+<h2>Railhead elevation</h2>
+<p class="caption" id="elevation-caption">North is right. Railhead heights use accepted R13 as the 0 mm trial datum.</p>
+<svg class="graph" id="elevation" viewBox="0 0 680 420" role="img" aria-label="Elevation of the lift cage, current position and upper and lower rail landings"></svg>
+<p class="tip" id="dimension-note"></p>
+</section>
+</div>
+<section class="card operation">
+<div class="card-header"><div><h2>Movement check</h2><p class="caption">Simulation only. Circuits, stops, guides and the lift mechanism need separate design and tests.</p></div><button id="reset" type="button">Reset trial</button></div>
+<div class="controls-secondary">
+<label>Preview deck position<select id="position"><option value="upper">Upper dock</option><option value="transit">Between levels</option><option value="lower">Lower dock</option></select></label>
+<label>Requested rail landing<select id="requested"><option value="upper">Upper holding road</option><option value="lower">Lower staging road</option></select></label>
+</div>
+<div class="switches">
+<label><input type="checkbox" id="latched" checked> Dock locked</label>
+<label><input type="checkbox" id="aboard" checked> Whole train on deck</label>
+<label><input type="checkbox" id="road-clear" checked> Receiving track clear</label>
+<label><input type="checkbox" id="secured"> Train restrained</label>
+<label><input type="checkbox" id="protected"> Both landings protected by stops</label>
+</div>
+<div class="readiness" aria-live="polite" id="readiness"></div>
+</section>
+<section class="card notes">
+<h2>How the trial fits</h2>
+<p id="comparison"></p>
+<p id="access" hidden></p>
+<p id="west-placement"></p>
+<p>The lower and upper roads share the north end of the deck, so the train reverses direction on departure at the other level. A separately planned transfer is needed to load stock from R13. Check actual shelf depth, leg positions, frame anchorage, maintenance access and positive dock alignment before committing to a mechanism.</p>
+<p class="source" id="source"></p>
+</section>
+</main>
+<script type="application/json" id="trial">{"source":"8e3cad0d317b4cbb1bae9f123be0cea06c26ff3f27d83420d024dca546027f6f","features":{"ROOM":[[0.0,0.0],[2750.0,0.0],[2750.0,3340.0],[0.0,3340.0],[0.0,0.0]],"FASCIA":[[768.33001,2890.0],[2154.89265,2889.76754],[2174.03503,2887.50131],[2192.74266,2882.85467],[2211.55374,2875.51388],[2228.46389,2866.26113],[2244.08156,2854.96269],[2258.16064,2841.79659],[2270.47926,2826.97033],[2280.84331,2810.71754],[2288.74685,2794.14657],[2294.85461,2775.86374],[2298.62366,2756.95976],[2299.99462,2737.73251],[2300.0,846.41532],[2298.69375,812.8785],[2296.07091,789.40185],[2291.57071,763.81034],[2286.02725,740.84727],[2279.12094,718.25667],[2269.97953,693.9336],[2260.29735,672.38626],[2249.34436,651.45627],[2237.15974,631.2185],[2222.38626,609.84278],[2207.76214,591.29103],[2192.05512,573.64671],[2175.32139,556.97293],[2155.79999,539.82383],[2137.10912,525.37792],[2117.58809,512.07523],[2097.30672,499.96331],[2076.33755,489.08551],[2054.7556,479.48073],[2012.3397,464.85811],[1989.42386,459.12254],[1966.20612,454.76717],[1921.55878,450.3462],[1055.8747757113777,450.0378962319382],[1006.8636530536922,451.50835982655155],[964.6059346926061,455.82914986054163],[937.803827942747,460.6040389754325],[911.6876257728497,467.06526887876106],[886.6126108636901,475.1659552494937],[862.8635580413368,484.74610684394094],[840.5884246244235,495.5681488980059],[817.6670262685877,508.6155205281014],[763.7952079013722,545.0967562569372],[739.960220095227,563.4123546029208],[717.5070078946737,582.4357586029125],[696.7598071971438,602.0463397283896],[676.81392845525,623.1075931588124],[658.073485138154,645.2482855401628],[640.596792631477,668.3995207960627],[624.4382338569907,692.4892583035311],[609.6480900471199,717.4425370646486],[587.3010559756951,762.7073532617474],[569.4483669058054,809.925729029243],[556.5691176447068,857.2329455809058],[547.2564498064683,909.871708694219],[527.4037467516297,1063.6054653714157],[512.4431919922846,1211.304231051114],[501.53337142195784,1361.1292598337525],[494.88617934725045,1511.2038355357354],[492.5743544144687,1641.9657239729918],[493.46475246180563,1770.9777340504736],[497.5040347294747,1899.9295690575204],[504.8100578031962,2030.5076607461604],[514.0637237158162,2146.931405440748],[525.3382891936028,2257.0],[531.6305560118515,2291.0],[550.8856982729088,2366.0],[554.48079147626,2388.0],[556.3391830237636,2410.0],[556.449238339175,2442.0],[550.76278,2598.43288],[550.00312,2667.09267],[550.61983,2688.10984],[552.96869,2707.55169],[557.38318,2727.96768],[563.72845,2747.86838],[571.94641,2767.07165],[581.28489,2784.28489],[592.90251,2801.64378],[606.12581,2817.81304],[619.87348,2831.7595],[635.85125,2845.21356],[651.93458,2856.38625],[668.95435,2866.07285],[687.98652,2874.67964],[706.50044,2881.0622],[726.79319,2886.01244],[747.46612,2889.00082],[768.33001,2890.0]],"FIXED-BOARD":[[0.0,3340.0],[1600.0,3340.0],[1600.0,2890.0],[768.33001,2890.0],[742.27255,2888.43946],[715.31974,2883.46684],[689.20229,2875.15659],[664.33179,2863.63968],[641.10016,2849.0976],[619.87348,2831.7595],[600.98628,2811.89862],[585.44625,2790.92402],[571.94641,2767.07165],[564.1879,2749.09088],[557.72371,2729.22848],[553.41336,2710.12551],[550.72206,2689.41181],[550.00141,2672.45358],[550.61542,2606.06175],[556.5064841609532,2440.0],[556.0000914489731,2404.0],[553.8152435109387,2383.0],[549.8409969870207,2361.0],[528.6126217848797,2277.0],[522.2775155369321,2230.2335573614137],[512.6393453618126,2130.941739531968],[504.8100578031962,2030.5076607461604],[498.98372950424766,1931.7078182088035],[494.9544006127403,1831.0496519533506],[493.0001006882288,1742.703604957951],[492.52874270284656,1652.5698668122807],[493.5946162682743,1562.4411985429012],[496.19741135548924,1472.3438157385556],[500.2404566072393,1384.0686941413499],[505.8842938422123,1294.110592606641],[513.0614779191494,1204.2618254521196],[521.7699212214369,1114.548526852002],[541.0799356597178,954.8748215822995],[549.2158117594754,896.807324740338],[555.7223009375073,861.1104272542674],[564.4274979765257,826.3670412415313],[575.3753744974429,792.648933383622],[588.595199286237,759.7551189136016],[604.5268904817776,726.8881453842824],[625.5888288712051,690.6742825713085],[649.4975827612242,656.273401827014],[676.0979708012369,623.9087843462358],[705.2173414109394,593.7904948222263],[738.5681925148414,564.5357040074924],[776.919770009647,535.6368019882337],[818.176984628197,508.30498625298424],[853.2311057110261,489.2011254948421],[892.0197183014667,473.25113403654757],[932.4529705561716,461.7747964204835],[975.9916232218734,454.3093961380798],[1023.9161870866956,450.6631957002484],[1905.02525,450.0],[1938.06333,451.38418],[1968.53912,455.14012],[1998.63104,461.25218],[2030.39988,470.42668],[2059.11734,481.29813],[2086.90348,494.36761],[2113.59036,509.55613],[2140.91589,528.17724],[2166.58808,549.01877],[2188.78865,570.23235],[2210.77532,594.93086],[2229.27573,619.43832],[2247.00464,647.35098],[2261.32336,674.51447],[2274.33306,704.91477],[2284.09742,734.02728],[2291.0783,761.4996],[2295.73149,787.06373],[2298.69375,812.8785],[2299.98191,841.19461],[2300.0,2508.181818181818],[2345.0,2545.0],[2346.6600187158256,2855.8996160202873],[2440.7724239685867,2945.428406765894],[2535.0,3340.0],[2750.0,3340.0],[2750.0,0.0],[0.0,0.0],[0.0,3340.0]],"NE-LIFT-OUT":[[1600.0,3072.0],[1830.590084236216,3071.9489025678],[1888.641101170046,3070.2305354247164],[1926.6495561450445,3066.753731907128],[1963.4663525475676,3061.351486664676],[1999.9435967459858,3053.9773061418314],[2036.8866528967378,3044.388681166736],[2080.437250835249,3030.2154986540586],[2122.951240769114,3013.194457899184],[2164.250096247764,2993.3970345088374],[2204.1490732637008,2970.911333902916],[2242.472924664905,2945.835096169493],[2279.795277194553,2917.680769533392],[2314.4325776604533,2887.717582085967],[2346.6600187158256,2855.8996160202873],[2440.7724239685867,2945.428406765894],[2418.396150604768,2968.123242232157],[2393.973433268288,2990.9098104558066],[2369.407805851153,3011.9726341149585],[2343.9926855420213,3032.002230177473],[2317.77148485257,3050.964330720341],[2290.7905974545542,3068.8262609194626],[2263.0936211270064,3085.559158324123],[2234.728950889111,3101.1334505667974],[2205.7446807087485,3115.5218149066527],[2176.191536331858,3128.700240428569],[2146.1190795622288,3140.64667129023],[2115.5781645474954,3151.3408503534856],[2084.6212497757087,3160.7632983516837],[2052.2865728671377,3169.1397951040603],[2020.6483444506325,3175.9321119890774],[1988.7564714615467,3181.4112471083463],[1937.9626620872075,3187.3722035258875],[1886.0457624627354,3190.0740982806915],[1600.0,3190.5],[1600.0,3072.0]],"NE-DOOR-SWING":[[1660.0,3340.0],[2450.0,3340.0],[2449.276648402212,3306.8492656023445],[2446.501110759056,3267.15722808463],[2441.652056155057,3227.664847541496],[2434.7427755118306,3188.48036984293],[2425.7922066873616,3149.7111969186244],[2414.8248825686524,3111.4635923767523],[2404.1663917972905,3080.0646910724918],[2389.583688623855,3043.044342348152],[2373.083475187367,3006.8379284403013],[2357.9010056230936,2977.3593422026975],[2338.0065249091103,2942.901090815879],[2316.335903352732,2909.5312599371273],[2292.9485386213387,2877.3413139533723],[2267.9085338560235,2846.4194832690605],[2245.8288132305697,2821.681246352501],[2217.940361548838,2793.301751742625],[2188.6048620327856,2766.4207190306934],[2157.9027212475003,2741.111827258891],[2125.918091626795,2717.444446340366],[2098.347702343586,2699.0225011822067],[2064.241905678635,2678.5296710856765],[2029.1103379634546,2659.8498851824606],[1999.1198487376082,2645.7054521916234],[1962.3596416544283,2630.4788758621266],[1931.15153886787,2619.2740220432884],[1893.1011658194752,2607.6408555614466],[1854.4941065929581,2598.0150345888505],[1815.436180454115,2590.422942831704],[1782.6207009879122,2585.664924752595],[1743.0149200455353,2581.8513218025337],[1709.8944807139835,2580.2604330185764],[1660.0,2580.0],[1660.0,3340.0]],"PLATFORM":[[178.47232,1008.23491],[169.08863,1093.14138],[160.77381,1180.68322],[148.95833,1343.56056],[141.86508,1506.71178],[139.5,1670.0],[141.86508,1833.28822],[148.95833,1996.43944],[160.77381,2159.31678],[169.08863,2246.85862],[178.47232,2331.76509],[111.84322,2303.82509],[95.86301,2139.47],[89.23199,2050.79916],[83.98473,1962.03568],[79.27355,1847.80984],[76.85379,1733.5125],[76.85379,1606.4875],[79.27355,1492.19016],[83.98473,1377.96432],[90.98543,1263.85592],[100.27284,1149.91084],[111.84322,1036.17491]]},"tracks":{"DOWN":[[1060.0,182.5],[993.743437599456,183.9679247744599],[937.8491216389433,189.83169474684428],[909.3730978656024,194.8250454427166],[880.3984271851697,201.27618304074394],[818.6522282884473,219.12240229129281],[762.23099,239.98869],[730.21102,254.07168],[703.28417,267.26113],[676.87721,281.46288],[646.77689,299.28364],[621.62579,315.60661],[593.0911,335.83976],[569.36586,354.17362],[542.58968,376.68239],[499.09495,417.94959],[478.55325,439.7912],[455.65618,466.23611],[436.9781,489.69131],[416.33076,517.92775],[396.95363,547.05052],[381.3845,572.67511],[353.21804,625.60358],[340.66128,652.83123],[327.3302,685.17147],[307.85108,741.87542],[299.73917,770.74086],[291.66781,804.77705],[280.9308928013916,866.3097684469227],[260.39467,1022.25485],[244.04552,1181.21933],[234.1332,1310.68188],[227.04519,1445.33057],[223.22731,1580.11163],[222.64367,1709.95178],[225.2497,1844.76172],[231.4074,1984.45483],[240.6733,2118.9712],[253.72788,2258.18923],[269.63101,2392.08323],[286.82906,2510.70914],[293.82,2544.98356],[302.32133,2578.91491],[312.3164,2612.43666],[322.05771,2640.79373],[340.66128,2687.16877],[359.88167,2727.82663],[381.3845,2767.32489],[407.86847,2809.6963],[436.9781,2850.30869],[468.59695,2888.99958],[499.09495,2922.05041],[535.12493,2956.67088],[569.36586,2985.82638],[609.28708,3015.87689],[651.02819,3043.34354],[690.01331,3065.76329],[730.21102,3085.92832],[776.13877,3105.61025],[822.0658448486423,3121.9918217769427],[870.7082685036249,3136.272271343848],[909.3730978656024,3145.1749545572834],[946.9507126274912,3151.475955639232],[984.6137182001628,3155.418481695488],[1024.468717012367,3157.242321189948],[1881.290703344106,3157.170044852508],[1914.6842492609376,3155.936661313394],[1946.039423621084,3153.4948670977406],[1977.2646597470457,3149.7406765025885],[2008.305050603487,3144.6806909664283],[2039.1060141904281,3138.3238080618366],[2069.6133895212497,3130.681205849817],[2099.773531860375,3121.7663232240902],[2129.5334070531717,3111.594836279894],[2175.1077535035947,3093.229474278868],[2219.3817491033365,3071.919361903613],[2262.165365113952,3047.7559644424077],[2301.664964770321,3021.9708929860467],[2339.465502946372,2993.7537422329315],[2376.873204806708,2961.8951261716506],[2412.114556855721,2927.655460846628],[2445.0382994300267,2891.181706574374],[2475.5031202947234,2852.630412620813],[2503.3782611706583,2812.1670452750427],[2527.590859041985,2771.6844763429144],[2550.053956463431,2727.984169364055],[2569.607393710111,2682.9067840400135],[2586.167245331838,2636.645797344113],[2599.662434669054,2589.3997663937294],[2609.6806909664283,2543.305050603487],[2615.281518497054,2508.3704906648827],[2619.2285600460914,2473.210661169535],[2621.5152611384565,2437.903904903401],[2622.4134024848086,2398.600491676762],[2622.2031542569425,993.1915715167963],[2620.7721921312695,957.2064002092999],[2618.0038450988704,923.4243685290082],[2613.850185907095,889.7845628657972],[2608.3182259062496,856.34376699774],[2601.417303009643,823.1584287756407],[2593.159065931248,790.2845648394216],[2583.5574545227455,757.7776660623906],[2572.6286762431446,725.6926038830002],[2556.3017772164503,684.3117788738155],[2537.7681052140806,643.871164234851],[2517.0815475762524,604.4883425562884],[2493.166426387454,564.4894192989468],[2468.2658758368507,527.6261192222379],[2440.0885311336274,490.5062575751715],[2409.860129996151,455.03668402411995],[2379.1809680926112,422.8228774318368],[2345.2279290724427,390.9005024494435],[2311.1856600905126,362.2637387909824],[2273.921569504474,334.27741291534903],[2236.930866682568,309.5665202764725],[2198.6619736779166,286.8854237759241],[2159.2261587193298,266.30006954480257],[2118.7380829045715,247.87031026566285],[2075.32169103711,230.9332561997212],[2018.7999975432708,212.96798039639077],[1959.0567349738858,198.6917577416583],[1898.4168682932836,188.90020399974458],[1837.216557044952,183.64759904321693],[1780.0311406165854,182.50701192615077],[1060.0,182.5]],"GOODS-SIDING":[[1250.0,285.0],[1179.7205412471344,286.11885250077273],[1125.3699544123335,290.4680384043898],[1070.1813771780157,299.31985774268065],[1014.6480460153405,313.03145318612104],[956.7289840081299,332.3358942443868],[897.7869546889608,356.9191676765564],[837.0971424890456,387.12458391897917],[777.5471034051504,421.4783586793091],[724.0001585027958,456.71084488764143],[675.6153981371423,493.28585852514937],[635.9715335537226,528.5841705840947],[599.3230316289232,567.3622263340994],[565.4290567225539,610.2007215274416],[534.8220792879383,656.9709689996955],[509.1338997224898,705.1794292115387],[487.3827522672108,756.6685610810667],[470.3962501927019,809.919869643126],[458.3908069862055,863.8928863743239],[443.5791047053878,967.3706946269559],[430.00193530830984,1079.5218478905217],[418.11518011618136,1199.4743870957898],[408.9188023692295,1319.6631271970348],[402.41741859119793,1440.0277342032462],[398.61429243582097,1560.5077858393388],[397.5003894605543,1672.0470943829052],[398.66148996620905,1781.7867746089487],[402.0607959283625,1891.4799388876502],[407.6968928510878,2001.0809424504641],[415.56743548031955,2110.544178878134],[425.8218961343455,2221.3088722348944],[438.23482757204965,2330.793022434353],[452.88733803105606,2440.0]],"HEADSHUNT":[[1709.308735529908,285.0],[1798.8561344429368,286.05761559366704],[1834.6264060261494,289.05418383036573],[1870.1767143472525,294.0208052784411],[1907.5493273682634,301.4308421837127],[1944.423580974,311.01782669269966],[1980.6727830089249,322.7488199493229],[2016.0595743385504,336.5357096876643]],"PLATFORM-LINE":[[388.8681,560.08433],[363.59181,601.52142],[337.61324,648.94928],[308.02497,707.67276],[283.94405,760.00417],[256.1245,829.89762],[237.90512,880.68058],[223.6968,927.69546],[212.81708,974.19739],[205.08557,1022.4983],[195.65415,1108.66504],[186.49282,1208.76393],[179.12641,1309.01089],[173.85266,1403.09828],[170.35702,1490.98165],[168.23958,1578.90903],[167.50088,1673.14121],[168.23958,1761.09097],[170.56101,1855.29745],[174.4645,1949.45164],[179.53418,2037.25827],[187.01285,2137.49692],[196.28627,2237.58549],[205.39238,2319.88391],[213.30383,2368.24956],[224.35543,2414.72962],[238.65119,2461.55592],[256.80272,2511.87744],[284.24746,2580.70916],[308.35617,2633.01214],[337.96257,2691.71628],[363.59181,2738.47858],[388.8681,2779.91567]],"UP":[[1092.0,235.0],[1029.3044444444445,236.44624879444123],[970.8355555555555,242.3378992002066],[904.2655555555556,254.06920826938813],[843.3311111111111,269.4871617365783],[791.2022222222222,287.5912450507113],[737.30456,311.69436],[689.17695,337.87268],[639.05946,370.43094],[591.75284,406.95338],[547.56989,447.1985],[506.80271,490.90023],[469.72086,537.76962],[436.5695,587.49679],[407.56783,639.75295],[382.90759,694.19261],[372.25761,722.11927],[361.2799,755.21515],[346.15342,813.03378],[335.3589177225118,874.2112264043255],[314.83874,1030.20944],[299.00658,1184.08861],[289.39501,1308.47044],[282.39426,1438.02395],[278.45135,1567.70654],[277.56848,1697.44606],[279.74614,1827.1703],[285.2456,1961.79039],[294.04093,2096.23537],[305.62061,2225.46011],[321.49608,2364.27747],[339.51694,2492.73459],[351.8842,2551.20556],[361.2799,2584.78485],[370.59341,2613.18518],[386.70886,2655.01718],[405.34455,2695.78893],[423.96953,2731.01768],[447.16915,2769.37653],[472.66411,2806.24972],[500.35955,2841.50006],[530.15245,2874.99644],[561.93199,2906.61424],[595.57994,2936.23584],[630.97113,2963.75107],[667.97392,2989.05755],[706.45064,3012.06116],[746.25818,3032.67631],[786.6233333333333,3050.566846827873],[825.0155555555556,3064.7407605998173],[865.5211111111112,3076.7417905043967],[912.7188888888888,3087.690865075375],[962.3822222222223,3096.4461314796536],[1008.1711111111111,3101.9619810550075],[1052.5511111111111,3104.5844599352386],[1838.9154475277817,3104.884071187615],[1903.5967121803653,3102.2300268009835],[1964.0564692119756,3094.7281931755588],[1993.9965937583781,3089.078966554093],[2025.5177325983582,3081.704035320896],[2083.8236978774225,3064.0384150107725],[2128.2204950411106,3046.866881369948],[2171.3947591398855,3026.818936699713],[2213.160368352794,3003.9810065604415],[2253.337273490758,2978.451543982732],[2291.7522741784906,2950.340605041936],[2328.23976551156,2919.769374412621],[2361.308263714205,2888.228591906676],[2393.569890532978,2853.2268119379673],[2423.465077987352,2816.183392373361],[2450.864949607909,2777.2580253083147],[2474.711484616361,2738.274832743359],[2496.8883504321884,2696.1544838777763],[2516.2533768218877,2652.669625376249],[2532.723082247332,2608.0077180147096],[2546.2264667360055,2562.3612967604354],[2556.705317957888,2515.9271407646465],[2562.618154729618,2480.233410628138],[2566.570603557541,2446.1857483284857],[2568.910705842537,2411.9893890417575],[2569.9023207483215,2372.0111175414168],[2569.7876040315455,1019.2049120850492],[2568.5487389700943,986.8738293847466],[2566.0020992141544,954.6194172789237],[2557.3611496427056,892.5423339442567],[2551.0022149468755,860.8185822135273],[2543.363334178194,829.3784808310468],[2524.9693211524464,769.4627853110569],[2509.0912280745533,727.9078504808117],[2491.798310251236,689.1250040870221],[2472.468133575098,651.3162954219868],[2450.092021919658,612.8684596477924],[2426.766990790333,577.3847013341034],[2400.3446034912727,541.596660063944],[2371.970209667781,507.3356001900062],[2341.7318750354766,474.7078578960478],[2311.215395019387,445.1799282585695],[2277.6099384085587,416.0320340891117],[2242.4334073270006,388.80083673012007],[2205.794979309992,363.5708537539342],[2169.562629304674,341.4265318103661],[2130.39904513784,320.32818771080576],[2090.121285517869,301.4435768190772],[2050.749789335069,285.53636243138385],[1993.1625274348366,266.4913905112754],[1934.295776234438,251.87259125435617],[1874.4892008249662,241.76431610995894],[1814.0878891460493,236.22489050164882],[1761.5285026122501,235.00550262105241],[1092.0,235.0]],"XO1":[[412.35735437,523.67606729],[440.99727293,486.43049562],[470.09496345,453.34998301],[501.31113682,422.39292033],[534.55876623,393.79340358],[569.05260136,368.12808162],[605.14606968,345.02453635],[647.7815101,321.57466576],[689.64365328,301.98874784],[735.09262257,284.65405445],[796.13210454,265.49948955],[834.96828193,255.47137939],[875.54103193,247.5822118],[927.46396402,240.52432964],[983.85443474,235.94159405],[1035.5837964,234.16729081],[1092.19701801,235.0]],"XO2":[[412.35735437,2816.32393271],[440.99727293,2853.56950438],[470.09496345,2886.65001699],[501.31113682,2917.60707967],[534.55876623,2946.20659642],[569.05260136,2971.87191838],[605.14606968,2994.97546365],[647.7815101,3018.42533424],[689.64365328,3038.01125216],[735.09262257,3055.34594555],[796.13210454,3074.50051045],[834.96828193,3084.52862061],[875.54103193,3092.4177882],[927.46396402,3099.47567036],[983.85443474,3104.05840595],[1035.5837964,3105.83270919],[1092.19701801,3105.0]],"XO3":[[1436.0,234.99999999999997],[1362.5591026046072,237.60226564798683],[1288.0683353349439,243.24969043902738],[1192.08086648078,255.99233323703422],[1143.3414864611607,265.226145255562],[1091.2469953411219,279.2950845982608],[1027.997968681322,301.28263890858966],[968.9988766192159,324.85165871311636],[896.0,357.7388501548668]],"YARD-TANGENT":[[1250.0,285.0],[1709.308735529908,285.0]]},"deck":{"x_mm":1450,"south_mm":240,"north_mm":1520,"length_mm":1280,"width_mm":120.0,"reserve_mm":15,"usable_mm":1250,"polygon":[[1390.0,240],[1510.0,240],[1510.0,1520],[1390.0,1520]]},"stage":{"x_mm":1450,"south_mm":1521,"north_mm":2801,"length_mm":1280,"width_mm":120.0,"reserve_mm":15,"usable_mm":1250,"polygon":[[1390.0,1521],[1510.0,1521],[1510.0,2801],[1390.0,2801]],"gap_mm":1,"reach_mm":60.0,"door_clearance_mm":150.0},"guide":{"polygon":[[1350.0,240],[1550.0,240],[1550.0,1520],[1350.0,1520]],"width_mm":200,"length_mm":1280,"door_clearance_mm":1065.692,"posts":[{"id":"south-west","center":[1365.0,650],"polygon":[[1350.0,635.0],[1380.0,635.0],[1380.0,665.0],[1350.0,665.0]],"under_shelf":false,"door_clearance_mm":1935.362,"deck_gap_mm":10.0,"r13_stock_projections":[]},{"id":"south-east","center":[1535.0,650],"polygon":[[1520.0,635.0],[1550.0,635.0],[1550.0,665.0],[1520.0,665.0]],"under_shelf":false,"door_clearance_mm":1918.157,"deck_gap_mm":10.0,"r13_stock_projections":[]},{"id":"north-west","center":[1365.0,1480],"polygon":[[1350.0,1465.0],[1380.0,1465.0],[1380.0,1495.0],[1350.0,1495.0]],"under_shelf":false,"door_clearance_mm":1120.547,"deck_gap_mm":10.0,"r13_stock_projections":[]},{"id":"north-east","center":[1535.0,1480],"polygon":[[1520.0,1465.0],[1550.0,1465.0],[1550.0,1495.0],[1520.0,1495.0]],"under_shelf":false,"door_clearance_mm":1090.562,"deck_gap_mm":10.0,"r13_stock_projections":[]}]},"clearance":{"deck_over_shelf_length_mm":210.0,"guide_over_shelf_length_mm":210.0,"stage_over_shelf_length_mm":0,"shelf_spans_mm":{"deck":[240,450.0],"guide":[240,450.0],"stage":null},"door_gap_mm":150.0,"aisle_y_mm":900,"guide_west_gap_mm":801.277,"guide_east_gap_mm":750.0,"stage_west_gap_mm":797.571,"stage_east_gap_mm":775.771,"stage_north_gap_mm":89.0,"upper_under_shelf_mm":90,"lower_under_shelf_mm":375,"upper_margin_mm":15,"lower_margin_mm":300,"under_upper_stage_mm":273,"lower_stage_margin_mm":198,"remaining_mm":56.356,"straight_required_mm":3842,"straight_shortfall_mm":502.0,"room_ns_mm":3340.0},"plan_tracks":{"deck":[{"id":"UP","centre_gap_mm":5.0},{"id":"XO3","centre_gap_mm":3.79},{"id":"YARD-TANGENT","centre_gap_mm":0}],"guide":[{"id":"UP","centre_gap_mm":5.0},{"id":"XO3","centre_gap_mm":1.667},{"id":"YARD-TANGENT","centre_gap_mm":0}],"stage":[]},"levels":{"upper_mm":-130,"lower_mm":-415,"travel_mm":285},"defaults":{"board_mm":40,"stock_mm":70,"reserve_mm":5,"stack_mm":12,"train_mm":1173.644,"stop_mm":20},"placements":{"central":{"deck":{"x_mm":1450,"south_mm":240,"north_mm":1520,"length_mm":1280,"width_mm":120.0,"reserve_mm":15,"usable_mm":1250,"polygon":[[1390.0,240],[1510.0,240],[1510.0,1520],[1390.0,1520]]},"stage":{"x_mm":1450,"south_mm":1521,"north_mm":2801,"length_mm":1280,"width_mm":120.0,"reserve_mm":15,"usable_mm":1250,"polygon":[[1390.0,1521],[1510.0,1521],[1510.0,2801],[1390.0,2801]],"gap_mm":1,"reach_mm":60.0,"door_clearance_mm":150.0},"guide":{"polygon":[[1350.0,240],[1550.0,240],[1550.0,1520],[1350.0,1520]],"width_mm":200,"length_mm":1280,"door_clearance_mm":1065.692,"posts":[{"id":"south-west","center":[1365.0,650],"polygon":[[1350.0,635.0],[1380.0,635.0],[1380.0,665.0],[1350.0,665.0]],"under_shelf":false,"door_clearance_mm":1935.362,"deck_gap_mm":10.0,"r13_stock_projections":[]},{"id":"south-east","center":[1535.0,650],"polygon":[[1520.0,635.0],[1550.0,635.0],[1550.0,665.0],[1520.0,665.0]],"under_shelf":false,"door_clearance_mm":1918.157,"deck_gap_mm":10.0,"r13_stock_projections":[]},{"id":"north-west","center":[1365.0,1480],"polygon":[[1350.0,1465.0],[1380.0,1465.0],[1380.0,1495.0],[1350.0,1495.0]],"under_shelf":false,"door_clearance_mm":1120.547,"deck_gap_mm":10.0,"r13_stock_projections":[]},{"id":"north-east","center":[1535.0,1480],"polygon":[[1520.0,1465.0],[1550.0,1465.0],[1550.0,1495.0],[1520.0,1495.0]],"under_shelf":false,"door_clearance_mm":1090.562,"deck_gap_mm":10.0,"r13_stock_projections":[]}]},"clearance":{"deck_over_shelf_length_mm":210.0,"guide_over_shelf_length_mm":210.0,"stage_over_shelf_length_mm":0,"shelf_spans_mm":{"deck":[240,450.0],"guide":[240,450.0],"stage":null},"door_gap_mm":150.0,"aisle_y_mm":900,"guide_west_gap_mm":801.277,"guide_east_gap_mm":750.0,"stage_west_gap_mm":797.571,"stage_east_gap_mm":775.771,"stage_north_gap_mm":89.0},"plan_tracks":{"deck":[{"id":"UP","centre_gap_mm":5.0},{"id":"XO3","centre_gap_mm":3.79},{"id":"YARD-TANGENT","centre_gap_mm":0}],"guide":[{"id":"UP","centre_gap_mm":5.0},{"id":"XO3","centre_gap_mm":1.667},{"id":"YARD-TANGENT","centre_gap_mm":0}],"stage":[]}},"west":{"deck":{"x_mm":650,"south_mm":240,"north_mm":1520,"length_mm":1280,"width_mm":120.0,"reserve_mm":15,"usable_mm":1250,"polygon":[[590.0,240],[710.0,240],[710.0,1520],[590.0,1520]]},"stage":{"x_mm":650,"south_mm":1521,"north_mm":2801,"length_mm":1280,"width_mm":120.0,"reserve_mm":15,"usable_mm":1250,"polygon":[[590.0,1521],[710.0,1521],[710.0,2801],[590.0,2801]],"gap_mm":1,"reach_mm":60.0,"door_clearance_mm":950.0},"guide":{"polygon":[[550.0,240],[750.0,240],[750.0,1520],[550.0,1520]],"width_mm":200,"length_mm":1280,"door_clearance_mm":1397.033,"posts":[{"id":"south-west","center":[565.0,650],"polygon":[[550.0,635.0],[580.0,635.0],[580.0,665.0],[550.0,665.0]],"under_shelf":true,"door_clearance_mm":2198.551,"deck_gap_mm":10.0,"r13_stock_projections":[{"id":"GOODS-SIDING","centre_gap_mm":1.303}]},{"id":"south-east","center":[735.0,650],"polygon":[[720.0,635.0],[750.0,635.0],[750.0,665.0],[720.0,665.0]],"under_shelf":false,"door_clearance_mm":2120.218,"deck_gap_mm":10.0,"r13_stock_projections":[]},{"id":"north-west","center":[565.0,1480],"polygon":[[550.0,1465.0],[580.0,1465.0],[580.0,1495.0],[550.0,1495.0]],"under_shelf":false,"door_clearance_mm":1530.89,"deck_gap_mm":10.0,"r13_stock_projections":[]},{"id":"north-east","center":[735.0,1480],"polygon":[[720.0,1465.0],[750.0,1465.0],[750.0,1495.0],[720.0,1495.0]],"under_shelf":false,"door_clearance_mm":1416.095,"deck_gap_mm":10.0,"r13_stock_projections":[]}]},"clearance":{"deck_over_shelf_length_mm":516.606,"guide_over_shelf_length_mm":651.87,"stage_over_shelf_length_mm":3.369,"shelf_spans_mm":{"deck":[240,756.606],"guide":[240,891.87],"stage":[2797.631,2801]},"door_gap_mm":950.0,"aisle_y_mm":900,"guide_west_gap_mm":1.277,"guide_east_gap_mm":1550.0,"stage_west_gap_mm":-2.429,"stage_east_gap_mm":1575.771,"stage_north_gap_mm":0},"plan_tracks":{"deck":[{"id":"DOWN","centre_gap_mm":0},{"id":"GOODS-SIDING","centre_gap_mm":0},{"id":"UP","centre_gap_mm":0},{"id":"XO1","centre_gap_mm":0}],"guide":[{"id":"DOWN","centre_gap_mm":0},{"id":"GOODS-SIDING","centre_gap_mm":0},{"id":"UP","centre_gap_mm":0},{"id":"XO1","centre_gap_mm":0}],"stage":[]}}},"counterexamples":{"deeper_underside":{"board_mm":60,"upper_under_shelf_mm":70,"lower_under_shelf_mm":355,"upper_margin_mm":-5,"lower_margin_mm":280,"under_upper_stage_mm":273,"lower_stage_margin_mm":198},"nominal_berth_length_train":{"train_mm":1250,"remaining_mm":-20}}}</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("trial").textContent);
+const field=id=>document.getElementById(id);
+const {deck,stage,guide,levels,defaults,clearance}=data;
+const ink="#42564d",teal="#13645b",blue="#345d87",copper="#9c4c2d",guideInk="#a57d49";
+const n=v=>new Intl.NumberFormat("en-GB",{maximumFractionDigits:1}).format(v);
+const mm=v=>n(v)+" mm";
+const signed=v=>(v>=0?"+":"−")+mm(Math.abs(v));
+const fixed=v=>Number(v.toFixed(2));
+const line=(x1,y1,x2,y2,color,width=1,extra="")=>'<line x1="'+fixed(x1)+'" y1="'+fixed(y1)+'" x2="'+fixed(x2)+'" y2="'+fixed(y2)+'" stroke="'+color+'" stroke-width="'+width+'" '+extra+'/>';
+const box=(x,y,w,h,fill,extra="")=>'<rect x="'+fixed(x)+'" y="'+fixed(y)+'" width="'+fixed(w)+'" height="'+fixed(h)+'" fill="'+fill+'" '+extra+'/>';
+const label=(x,y,text,cls="",anchor="start")=>'<text x="'+fixed(x)+'" y="'+fixed(y)+'" class="'+cls+'" text-anchor="'+anchor+'">'+text+'</text>';
+const path=(points,f)=>points.map((p,i)=>(i?"L ":"M ")+f(p).map(fixed).join(" ")).join(" ");
+const stroke=(d,c,w=1,extra="")=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" '+extra+'/>';
+const polygon=(points,f,fill,edge="none")=>'<path d="'+path(points,f)+' Z" fill="'+fill+'" stroke="'+edge+'" stroke-width="1"/>';
+const colours={upper:teal,lower:blue,transit:copper};
+const dimensionInputs={
+  train:defaults.train_mm,stock:defaults.stock_mm,board:defaults.board_mm,
+  upper:-levels.upper_mm,lower:-levels.lower_mm
+};
+const inputNames={train:"train length",stock:"stock height",board:"R13 underside",upper:"upper railhead",lower:"lower railhead"};
+
+function plotPlan(){
+  const f=([x,y])=>[32+x*.155,538-y*.155];
+  const F=data.features;
+  const s=[polygon(F.ROOM,f,"#faf8ee","#87978b")];
+  for(const key of ["FIXED-BOARD","NE-LIFT-OUT"])if(F[key])s.push(polygon(F[key],f,"#e6e9de"));
+  if(F.PLATFORM)s.push(polygon(F.PLATFORM,f,"#e5d8bf"));
+  if(F.FASCIA)s.push(stroke(path(F.FASCIA,f),"#a4b2a3"));
+  if(F["NE-DOOR-SWING"])s.push(polygon(F["NE-DOOR-SWING"],f,"#ead7c7","#bb8b72"));
+  for(const points of Object.values(data.tracks))s.push(stroke(path(points,f),"#788579",1.05));
+  s.push(polygon(guide.polygon,f,"#e5d7be",guideInk),polygon(deck.polygon,f,"#bbdacc",teal),
+         polygon(stage.polygon,f,"#d8e2ec",blue));
+  for(const post of guide.posts??[])s.push(polygon(post.polygon,f,"#846039"));
+  const deckRoad=path([[deck.x_mm,deck.south_mm],[deck.x_mm,deck.north_mm]],f);
+  const stageRoad=path([[stage.x_mm,stage.south_mm],[stage.x_mm,stage.north_mm]],f);
+  s.push(stroke(deckRoad,teal,2.6),stroke(stageRoad,blue,2.6));
+  const [a,b]=f([deck.x_mm,deck.north_mm]);
+  s.push(box(a-3.2,b-3.2,6.4,6.4,"#fffdf5",'stroke="'+teal+'" stroke-width="1.2" transform="rotate(45 '+a+' '+b+')"'));
+  const [c,d]=f([stage.x_mm,(stage.south_mm+stage.north_mm)/2]);
+  s.push(line(c+11,d,c+25,d,blue),label(c+29,d+4,"Upper / lower road","label"));
+  const [e,g]=f([deck.x_mm,(deck.south_mm+deck.north_mm)/2]);
+  s.push(line(e+11,g,e+25,g,teal),label(e+29,g+4,"Train deck","label"));
+  const [nx,ny]=f([2550,500]);
+  s.push(line(nx,ny,nx,ny-22,ink),stroke("M "+(nx-4)+" "+(ny-17)+" L "+nx+" "+(ny-23)+" L "+(nx+4)+" "+(ny-17),ink),label(nx,ny-28,"N","small","middle"));
+  field("room-plan").innerHTML=s.join("");
+}
+
+function plotElevation(values){
+  const {upper,lower,board,stock,position,trainAboard}=values;
+  const deckRail=position==="upper"?upper:position==="lower"?lower:(upper+lower)/2;
+  const x=y=>55+(y-deck.south_mm+105)*.211;
+  const z=level=>86-level*242/Math.max(343,Math.abs(lower)+45);
+  const south=x(deck.south_mm),north=x(deck.north_mm);
+  const stageSouth=x(stage.south_mm),stageNorth=x(stage.north_mm);
+  const yUpper=z(upper),yLower=z(lower),yDeck=z(deckRail),yR13=z(0),yBoard=z(-board);
+  const endShelf=x(deck.south_mm+clearance.deck_over_shelf_length_mm);
+  const colour=colours[position];
+  const s=[line(39,yR13,stageNorth+8,yR13,"#8b988b",1,'stroke-dasharray="5 5"'),
+           label(39,yR13-11,"R13 railhead · 0 mm","small"),
+           box(39,yR13,Math.max(0,endShelf-39),Math.max(1,yBoard-yR13),"#e6e9de",'stroke="#a8b1a5"'),
+           label(39,yR13-28,"Existing shelf projection","label"),
+           line(south-3,yUpper-11,south-3,yLower+14,guideInk,1,'stroke-dasharray="4 4"'),
+           line(north+3,yUpper-11,north+3,yLower+14,guideInk,1,'stroke-dasharray="4 4"')];
+  for(const [height,kind,y] of [[upper,"upper",yUpper],[lower,"lower",yLower]]){
+    s.push(line(stageSouth,y,stageNorth,y,colours[kind],2.3),
+           label(stageSouth+10,y+19,(kind==="upper"?"Upper holding road · ":"Lower staging · ")+"−"+mm(-height),"label"));
+  }
+  s.push(box(south,yDeck,north-south,3.5,colour),
+         label(south+2,yDeck+21,"Deck · "+(position==="transit"?"between levels":"at "+position+" dock"),"label"));
+  if(trainAboard && deck.usable_mm>=values.train+defaults.stop_mm){
+    const inset=(deck.length_mm-values.train)/2;
+    const height=Math.max(5,yDeck-z(deckRail+stock));
+    s.push(box(x(deck.south_mm+inset),yDeck-height,values.train*.211,height,colour,'fill-opacity=".32" rx="2"'));
+  }
+  const heightX=48;
+  s.push(line(heightX,yUpper,heightX,yLower,ink,1),
+         line(heightX-4,yUpper,heightX+4,yUpper,ink),line(heightX-4,yLower,heightX+4,yLower,ink),
+         label(heightX,(yUpper+yLower)/2-5,mm(upper-lower),"small","middle"),
+         label(south,385,"South","small"),label(stageNorth,385,"North","small","end"));
+  field("elevation").innerHTML=s.join("");
+}
+
+function readDimensions(){
+  const invalid=Object.keys(dimensionInputs).find(id=>!field(id).validity.valid);
+  if(invalid)return {error:"Enter "+inputNames[invalid]+" within the indicated limits."};
+  const values=Object.fromEntries(Object.keys(dimensionInputs).map(id=>[id,Number(field(id).value)]));
+  values.upper=-values.upper;
+  values.lower=-values.lower;
+  if(values.lower>=values.upper)return {error:"Set the lower railhead below the upper railhead."};
+  return {values};
+}
+
+function summary(title,value,detail,state=""){
+  return '<div class="summary-item"><span>'+title+'</span><strong class="'+state+'">'+value+'</strong><span>'+detail+'</span></div>';
+}
+
+function permission(title,reason){
+  return '<div><strong class="'+(reason?"fail":"pass")+'">'+title+' · '+(reason?"blocked":"permitted in this trial")+'</strong><span>'+
+     (reason||"The selected conditions are satisfied.")+'</span></div>';
+}
+
+function update(){
+  const {error,values}=readDimensions();
+  const problem=field("geometry-error");
+  problem.hidden=!error;
+  problem.textContent=error||"";
+  for(const id of Object.keys(dimensionInputs)){
+    const input=field(id),pair=values===undefined&&id==="lower"&&error?.startsWith("Set the lower");
+    input.setAttribute("aria-invalid",String(!input.validity.valid||pair));
+  }
+  const position=field("position").value;
+  field("latched").disabled=position==="transit";
+  if(error){
+    field("summary").innerHTML=summary("Trial dimensions","Incomplete","Correct the highlighted input.","fail");
+    field("readiness").innerHTML=permission("Rail transfer","Complete the trial dimensions.")+
+       permission("Release for lift travel","Complete the trial dimensions.");
+    field("elevation").innerHTML=label(34,75,"Complete the trial dimensions to draw the section.","label");
+    field("dimension-note").textContent="";
+    return;
+  }
+  const {train,stock,board,upper,lower}=values;
+  const margin=Math.min(deck.usable_mm,stage.usable_mm)-train-defaults.stop_mm;
+  const headroom=-board-upper;
+  const interStage=upper-lower-defaults.stack_mm;
+  const available=Math.min(headroom,interStage);
+  const needed=stock+defaults.reserve_mm;
+  const clearanceMargin=available-needed;
+  const trainAboard=field("aboard").checked;
+  field("summary").innerHTML=summary("Lift travel",mm(upper-lower),"Railhead separation")+
+    summary("Train fit",signed(margin),mm(Math.min(deck.usable_mm,stage.usable_mm))+" usable · "+mm(defaults.stop_mm)+" stop allowance",margin>=0?"pass":"fail")+
+    summary("Tightest vertical margin",signed(clearanceMargin),mm(available)+" opening · "+mm(needed)+" required",clearanceMargin>=0?"pass":"fail");
+  plotElevation({...values,position,trainAboard});
+  field("dimension-note").textContent="Opening below the R13 shelf at upper dock "+mm(headroom)+
+    "; below upper staging "+mm(interStage)+". The "+mm(defaults.reserve_mm)+" stock allowance applies to both.";
+
+  const locked=field("latched").checked;
+  const secured=field("secured").checked;
+  const protectedLandings=field("protected").checked;
+  const roadClear=field("road-clear").checked;
+  const unsafeProfile=clearanceMargin<0?"The vertical envelope fails.":"";
+  const oversize=margin<0?"The train and stopping allowance exceed the usable length.":"";
+  const rail=position==="transit"?"The deck is between levels.":
+    field("requested").value!==position?"The requested road is at the other level.":
+    !locked?"Lock and verify the deck at this dock.":
+    !roadClear?"The receiving track is occupied.":
+    protectedLandings?"The landing stops are still protecting both roads.":
+    secured?"Release the stock restraint for rail transfer.":oversize||unsafeProfile;
+  const move=position==="transit"?"The deck is already between levels.":
+    !locked?"Start from a confirmed and locked dock.":
+    oversize||unsafeProfile||(!trainAboard?"Confirm the whole train is on the deck.":
+    !secured?"Restrain the train before releasing the dock.":
+    !protectedLandings?"Protect both fixed landings with stops.":"");
+  field("readiness").innerHTML=permission("Rail transfer",rail)+permission("Release for lift travel",move);
+}
+
+function restore(){
+  for(const [id,number] of Object.entries(dimensionInputs))field(id).value=number;
+  field("position").value="upper";
+  field("requested").value="upper";
+  field("latched").checked=true;
+  field("aboard").checked=true;
+  field("road-clear").checked=true;
+  field("secured").checked=false;
+  field("protected").checked=false;
+  update();
+}
+
+field("comparison").textContent="Straight-through holding roads and the deck need "+
+  mm(clearance.straight_required_mm)+" in the north–south direction. That exceeds the room by "+
+  mm(clearance.straight_shortfall_mm)+". The north holding roads stack above one another, so their "+mm(stage.length_mm)+
+  " length uses one strip in plan. The lift-deck footprint is "+mm(deck.length_mm)+" × "+mm(deck.width_mm)+".";
+if(Number.isFinite(clearance.guide_west_gap_mm)){
+  const access=field("access");
+  access.hidden=false;
+  access.textContent="At the lift access section, the plan leaves "+mm(clearance.guide_west_gap_mm)+
+    " west of the guide envelope and "+mm(clearance.guide_east_gap_mm)+" east. The lower staging rail centre is "+
+    mm(stage.reach_mm)+" from its deck edge. The nearest part of the study sits "+
+    mm(clearance.door_gap_mm)+" outside the door sweep in plan. Only "+
+    mm(clearance.stage_north_gap_mm)+" remains to the north fascia, so the trial has no walk-through at that end.";
+}
+const westPlacement=data.placements.west;
+field("west-placement").textContent="Shifting the lift to x = "+mm(westPlacement.deck.x_mm)+
+  " opens the east aisle. A guide upright projects below the fixed shelf, and the lower staging deck crosses the west fascia by "+
+  mm(-westPlacement.clearance.stage_west_gap_mm)+".";
+field("source").textContent="Accepted Maryport R13 geometry SHA-256 "+data.source;
+for(const id of Object.keys(dimensionInputs))field(id).addEventListener("input",update);
+for(const id of ["position","requested","latched","aboard","road-clear","secured","protected"])field(id).addEventListener("change",update);
+field("reset").addEventListener("click",restore);
+plotPlan();
+restore();
+</script>
+</body>
+</html>
