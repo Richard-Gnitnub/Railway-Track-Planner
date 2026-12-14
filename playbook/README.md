@@ -8,8 +8,8 @@ An illustrated reference for planning model railway turnouts, crossovers and jun
 | --- | --- |
 | [Turnout geometry](turnout-geometry.md) | Identify the rails, toe, heel, fine point and actual nose. Read a designation, find the right radius and separate hand from facing. |
 | [Configurations and crossovers](configurations.md) | Compare ordinary, curved, spaced opposing and scissors crossovers. Trace legal moves, reverse curves and shared track. |
-| [Modelling adaptations](modelling-adaptations.md) | Choose regular, generic, curviform or parallel crossing geometry. Fit curved or Y-shaped formations and check what can be built. |
-| [Timbering straight track, turnouts and crossovers](timbering.md) | Read the tighter sleeper spacing at a panel joint, compare turnout styles and find clashes in the native XO3 timber sets. |
+| [Modelling adaptations](modelling-adaptations.md) | Choose V-crossing geometry, fit curved or Y-shaped formations, and check how slew length affects minimum radius. |
+| [Timbering straight track, turnouts and crossovers](timbering.md) | Read sleeper spacing at a panel joint, compare equalised and other turnout timber angles, and check shared chair support against the XO3 example. |
 | [Worked Maryport XO3 comparison](maryport-xo3-worked-example.md) | Compare regular and curviform yard-side vees against an exact, fixed layout reference. |
 | [Full Maryport XO3 fit](maryport-xo3-full-fit.md) | Compare both native two-turnout assemblies and measured joins against the frozen R13 connector. |
 | [Layout planning worksheet](planning-worksheet.md) | Record fixed alignment, required movements, candidate templates and the checks that decide between them. |

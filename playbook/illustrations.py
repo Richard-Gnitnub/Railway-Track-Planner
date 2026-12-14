@@ -1,6 +1,7 @@
 """Generate the original planning schematics with the Python standard library."""
 
 from html import escape
+from math import atan, cos, degrees, pi
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -390,9 +391,123 @@ def configurations() -> None:
     )
 
 
+def track_slew() -> None:
+    run_mm = 320
+    offset_mm = 10
+    start_x, end_x = 90, 1018
+    base_y, rise = 248, 104
+
+    def plot_x(station_mm: int) -> float:
+        return start_x + (end_x - start_x) * station_mm / run_mm
+
+    body = [
+        panel(0, 0, 1112, 335),
+        rail(f"M 36 {base_y} H 1076 M 36 {base_y - rise} H 1076", LINE, 1.3, dash="4 5"),
+        rail(f"M 36 {base_y} H {start_x} M {end_x} {base_y - rise} H 1076", INK, 4),
+        label(36, 236, "Near approach", "note"),
+        label(1076, 109, "Far approach", "note", "end"),
+        label(1076, 133, f"+{offset_mm} mm", "note", "end"),
+        label(1076, 236, "0 mm", "note", "end"),
+    ]
+    for station in (0, 80, 240, run_mm):
+        x = round(plot_x(station))
+        body.extend(
+            (
+                rail(f"M {x} 91 V 270", LINE, 1.3, dash="4 5"),
+                label(x, 292, f"{station}", "note", "middle"),
+            )
+        )
+    for length, colour, dash, legend_x in (
+        (run_mm, TEAL, "", 94),
+        (run_mm // 2, COPPER, "8 6", 570),
+    ):
+        start = (run_mm - length) // 2
+        points = []
+        for station in range(0, run_mm + 1, 4):
+            fraction = min(1.0, max(0.0, (station - start) / length))
+            y = base_y - rise * (1 - cos(pi * fraction)) / 2
+            points.append(f"{plot_x(station):.2f},{y:.2f}")
+        minimum_radius = 2 * length**2 / (pi**2 * offset_mm)
+        body.extend(
+            (
+                rail(f"M {legend_x - 58} 37 H {legend_x - 12}", colour, 4, dash=dash),
+                label(
+                    legend_x,
+                    43,
+                    f"{length} mm slew · min. radius ≈ {minimum_radius:,.0f} mm",
+                    "note",
+                ),
+                rail("M " + " L ".join(points), colour, 4, dash=dash),
+                dot(round(plot_x(start)), base_y, colour),
+                dot(round(plot_x(start + length)), base_y - rise, colour),
+            )
+        )
+    body.append(label(554, 317, "Distance along approach direction (mm)", "small", "middle"))
+    write(
+        "track-slew.svg",
+        1200,
+        471,
+        "Same 10 mm slew, different radii",
+        "Both centre-lines meet the same fixed approaches and headings. Sideways offset exaggerated.",
+        group(44, 111, "".join(body)),
+    )
+
+
+def timber_equalising() -> None:
+    ratio = 7.10
+    vee_angle = degrees(atan(1 / ratio))
+    half_angle = vee_angle / 2
+    cards = (
+        ("Square-on", 0.0, "Square to the main leg"),
+        ("Equalised at the vee", half_angle, f"{half_angle:.1f}° off square to each leg"),
+        ("Angled-on", vee_angle, "Square to the turnout leg"),
+    )
+    body = []
+    for index, (title, skew, note) in enumerate(cards):
+        body.append(
+            group(
+                44 + 377 * index,
+                112,
+                "".join(
+                    (
+                        panel(0, 0, 358, 207),
+                        label(22, 35, title, "heading"),
+                        label(22, 60, f"{skew:.1f}° from square-on", "note"),
+                        '<rect x="177" y="77" width="13" height="92" rx="3" '
+                        f'fill="#ead0ba" stroke="{COPPER}" stroke-width="1.6" '
+                        f'transform="rotate({-skew:.5f} 183.5 123)"/>',
+                        rail("M 31 139 H 324", INK, 3),
+                        rail(f"M 31 139 L 324 {139 - (324 - 31) / ratio:.4f}", TEAL, 3),
+                        label(22, 189, note, "label"),
+                    )
+                ),
+            )
+        )
+    body.extend(
+        (
+            rail("M 46 355 H 77", INK, 3),
+            label(87, 360, "Main leg", "note"),
+            rail("M 186 355 H 217", TEAL, 3),
+            label(227, 360, "Turnout leg", "note"),
+            rail("M 348 355 H 379", COPPER, 4),
+            label(389, 360, "Timber axis", "note"),
+        )
+    )
+    write(
+        "timbering-equalising.svg",
+        1200,
+        383,
+        "What equalising a timber angle means",
+        f"Straight 1:{ratio:.2f} RAM vee with an {vee_angle:.1f}° included angle.",
+        "".join(body),
+    )
+
+
 if __name__ == "__main__":
     ASSETS.mkdir(exist_ok=True)
     anatomy()
     curving()
     crossing_types()
     configurations()
+    track_slew()
+    timber_equalising()

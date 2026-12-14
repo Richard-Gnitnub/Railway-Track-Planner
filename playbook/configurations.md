@@ -32,6 +32,8 @@ Follow the centreline in one travel direction. Assign positive signed curvature 
 
 Where space permits, separate opposing bends with a straight or ease the curvature towards zero before it changes sign. A straight lets adjacent vehicles align if it is long enough for the stock and coupling geometry. An easement controls how quickly the curvature changes. Either arrangement still needs testing over the full route between its fixed approaches. Use the limiting stock for centre throw, end overhang and coupler swing. Check it against structures and against moving or standing stock on the adjacent road. Check both directions and coupled vehicles straddling the reversal. [NMRA, layout planning and easements](https://www.nmra.com/beginners-guide-part-2-layout-planning) · [NMRA RP-7, track centres and obstacle clearances](https://www.nmra.org/sites/default/files/standards/sandrp/General/RP/rp-7_track_centers_and_obstacle_clearances_july_2017.pdf#page=1)
 
+For a sideways shift on plain track between parallel approaches, compare slew length and minimum radius. [Slew geometry and worked example](modelling-adaptations.md)
+
 ## Planning workflow
 
 1. List origin, destination, travel direction and whether each movement may reverse. Mark simultaneous moves and the longest or most restrictive stock.
