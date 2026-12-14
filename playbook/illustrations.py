@@ -608,6 +608,111 @@ def crossing_gauges() -> None:
     )
 
 
+def three_turnout_arrangements() -> None:
+    cards = (
+        (
+            "One turnout",
+            "Two berths share one approach.",
+            "M 40 120 H 508 M 165 120 C 221 120 245 185 303 185 H 508",
+            ((165, 120),),
+            ((76, 106, "C · Staging"), (466, 106, "A · Berth"), (466, 171, "B · Berth")),
+        ),
+        (
+            "Two turnouts",
+            "Add a spur to one of the berth roads.",
+            "M 40 120 H 508 M 165 120 C 212 120 220 174 281 174 H 508 "
+            "M 329 174 C 376 174 380 222 440 222 H 508",
+            ((165, 120), (329, 174)),
+            (
+                (76, 106, "C · Staging"),
+                (466, 106, "A · Berth"),
+                (466, 160, "B · Berth"),
+                (455, 208, "S · Pilot spur"),
+            ),
+        ),
+        (
+            "Three turnouts · ladder",
+            "Split the same side of the first fork twice.",
+            "M 40 105 H 508 M 146 105 C 181 105 191 144 225 144 H 508 "
+            "M 245 144 C 278 144 280 184 323 184 H 508 "
+            "M 350 184 C 389 184 391 226 438 226 H 508",
+            ((146, 105), (245, 144), (350, 184)),
+            (
+                (76, 91, "C · Staging"),
+                (466, 91, "A · Berth"),
+                (466, 130, "B · Berth"),
+                (466, 170, "S1 · Spur"),
+                (466, 212, "S2 · Spur"),
+            ),
+        ),
+        (
+            "Three turnouts · paired forks",
+            "Split both arms of the first fork.",
+            "M 40 105 H 508 M 146 105 C 189 105 204 171 250 171 H 508 "
+            "M 305 105 C 348 105 364 140 412 140 H 508 "
+            "M 305 171 C 348 171 364 214 412 214 H 508",
+            ((146, 105), (305, 105), (305, 171)),
+            (
+                (76, 91, "C · Staging"),
+                (486, 91, "A1"),
+                (486, 126, "A2"),
+                (486, 157, "B1"),
+                (486, 200, "B2"),
+            ),
+        ),
+        (
+            "Run-round and spur",
+            "Rejoin the two roads and keep a service spur.",
+            "M 40 120 H 508 M 150 120 C 195 120 190 174 236 174 H 309 "
+            "C 355 174 359 120 403 120 "
+            "M 270 174 C 315 174 331 222 397 222 H 508",
+            ((150, 120), (403, 120), (270, 174)),
+            (
+                (76, 106, "C · Approach"),
+                (278, 106, "P · Standing road"),
+                (479, 106, "H · Loco lead"),
+                (208, 197, "R · Bypass"),
+                (455, 208, "S · Spur"),
+            ),
+        ),
+        (
+            "Reverse-entry yard",
+            "Draw into H, then reverse into the yard.",
+            "M 40 104 H 508 M 266 104 C 223 104 225 151 180 151 H 40 "
+            "M 180 151 C 146 151 150 188 116 188 H 40 "
+            "M 116 188 C 84 188 92 226 68 226 H 40",
+            ((266, 104), (180, 151), (116, 188)),
+            (
+                (76, 90, "C · Staging"),
+                (458, 90, "H · Headshunt"),
+                (50, 138, "Y1"),
+                (50, 175, "Y2"),
+                (50, 213, "Y3"),
+            ),
+        ),
+    )
+    parts = []
+    for index, (title, description, track, turnouts, roads) in enumerate(cards):
+        drawing = [
+            panel(0, 0, 546, 252),
+            label(24, 35, title, "heading"),
+            label(24, 59, description, "note"),
+            rail(track, INK, 3.8),
+        ]
+        for number, (x, y) in enumerate(turnouts, start=1):
+            drawing.extend((dot(x, y), label(x, y - 14, f"T{number}", "small", "middle")))
+        drawing.extend(label(x, y, name, "note", "middle") for x, y, name in roads)
+        parts.append(group(44 + 566 * (index % 2), 113 + 270 * (index // 2), "".join(drawing)))
+    write(
+        "three-turnout-arrangements.svg",
+        1200,
+        929,
+        "What can three turnouts do?",
+        "Six original track arrangements. Dots mark turnouts. Track lengths are schematic.",
+        "".join(parts),
+    )
+
+
 if __name__ == "__main__":
     ASSETS.mkdir(exist_ok=True)
     anatomy()
@@ -618,3 +723,4 @@ if __name__ == "__main__":
     timber_equalising()
     diamond_crossing()
     crossing_gauges()
+    three_turnout_arrangements()
