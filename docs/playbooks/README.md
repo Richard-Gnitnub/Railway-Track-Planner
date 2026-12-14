@@ -14,5 +14,6 @@ For turnout terminology, crossing geometry and template selection, start with th
 | [PB-006](PB-006-moor-street-variants.md) | Birmingham Moor Street | How much shelf space buys a short bay, locomotive release, or a working lower goods shed? |
 | [PB-007](PB-007-helices.md) | Single- and two-track helices | What footprint gives the required rise, headroom and grade? Compare the [Maryport south-east approaches](PB-007-maryport-se-helix.md). |
 | [PB-008](PB-008-room-incline.md) | Maryport room incline | How much rise does each route provide, and which routes depend on a graded lift-out? |
+| [PB-009](PB-009-maryport-train-elevator.md) | Full-train elevator | Can one level tray hold the longest train and reach lower staging with room for the guides and stock recovery? |
 
 Use the examples as route and geometry test specifications. They contain original schematic cases, with references to historical examples. For each worked layout, save the input revision, the candidate, the route results and the before-and-after drawing. A passing candidate still requires owner acceptance.

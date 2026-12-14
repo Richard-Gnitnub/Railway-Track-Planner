@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maryport R13 · train elevator study</title>
+<style>
+:root{color-scheme:light;--ink:#20342f;--muted:#4d6258;--line:#d8ded1;--paper:#f6f3e9;--card:#fffdf5;--teal:#13645b;--blue:#345d87;--copper:#9c4c2d;--bad:#992d29}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1320px;margin:auto;padding:34px 24px 48px}
+h1{font-size:clamp(1.85rem,4vw,3.05rem);line-height:1.08;letter-spacing:-.025em;margin:0 0 .55rem}
+h2{font-size:1.22rem;margin:0 0 .5rem}
+p{margin:0 0 .75rem} p:last-child{margin-bottom:0}
+.lead,.caption,.tip{color:var(--muted)}
+.lead{margin:0 0 1.25rem}.caption,.tip{font-size:.88rem}
+.card,.summary-item{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.card{min-width:0;padding:16px 18px}
+.controls{border:1px solid var(--line);background:#ebede2;border-radius:14px;padding:10px 16px 15px;margin:0}
+legend{font-weight:700;padding:0 5px}
+.inputs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 14px}
+label{font-size:.91rem;font-weight:650}
+.inputs label,.controls-secondary label{display:grid;gap:4px;align-content:start}
+input[type="number"],select{width:100%;padding:7px 8px;border:1px solid #829285;border-radius:6px;background:var(--card);color:var(--ink);font:inherit}
+input[aria-invalid="true"]{border-color:var(--bad)}
+button{background:#e7efe7;border:1px solid #758d80;color:var(--teal);border-radius:6px;padding:7px 11px;font:inherit;font-weight:700;cursor:pointer}
+button:hover{background:#dce9df}
+:is(button,input,select):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.feedback{margin:.5rem 0 0;color:var(--bad)}
+.summary,.drawings,.readiness{display:grid;gap:12px;margin:15px 0}
+.summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+.summary-item{padding:10px 14px}
+.summary-item strong{display:block;font-size:1.22rem}
+.summary-item span{font-size:.86rem;color:var(--muted)}
+.pass{color:var(--teal)}.fail{color:var(--bad)}
+.drawings{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr)}
+.graph{display:block;width:100%;height:auto;margin:0 auto;max-width:585px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 15px;margin-top:6px;font-size:.82rem;color:var(--muted)}
+.legend span:before{content:"";display:inline-block;width:15px;border-top:3px solid var(--swatch);vertical-align:middle;margin-right:6px}
+.operation{margin-top:15px}
+.controls-secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.switches{display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:14px}
+.switches label{display:flex;align-items:center;gap:5px}
+input[type="checkbox"]{accent-color:var(--teal);width:1rem;height:1rem}
+.readiness{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:0}
+.readiness>div{padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#f5f4e9}
+.readiness strong{display:block}.readiness span{font-size:.88rem;display:block;margin-top:3px}
+.card-header{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;align-items:start}
+.notes{margin-top:14px}
+.source{overflow-wrap:anywhere;font-size:.81rem;color:var(--muted)}
+svg text{font:13px system-ui,sans-serif;fill:var(--ink)}
+svg text.small{font-size:11px}
+svg text.label{font-weight:660}
+svg text.colour{fill:var(--blue)}
+@media(max-width:740px){main{padding:20px 12px}.inputs{grid-template-columns:repeat(2,minmax(0,1fr))}.drawings{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.summary,.readiness{grid-template-columns:minmax(0,1fr)}.card{padding:13px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Maryport R13 · full-train elevator</h1>
+<p class="lead">Independent upper feed and lower staging use the same north landing. Test the level separation, train fit and movement rules on the fixed R13 plan.</p>
+<fieldset class="controls">
+<legend>Trial dimensions</legend>
+<div class="inputs">
+<label>Train over couplings (mm)<input id="train" type="number" min="1" max="4000" step="any" required aria-describedby="geometry-error"></label>
+<label>Stock height (mm)<input id="stock" type="number" min="1" max="500" step="any" required aria-describedby="geometry-error"></label>
+<label>R13 railhead to lowest underside (mm)<input id="board" type="number" min="0" max="500" step="any" required aria-describedby="geometry-error"></label>
+<label>Upper railhead below R13 (mm)<input id="upper" type="number" min="1" max="1000" step="any" required aria-describedby="geometry-error"></label>
+<label>Lower railhead below R13 (mm)<input id="lower" type="number" min="1" max="1500" step="any" required aria-describedby="geometry-error"></label>
+</div>
+<p class="feedback" id="geometry-error" role="alert" hidden></p>
+</fieldset>
+<div class="summary" aria-live="polite" id="summary"></div>
+<div class="drawings">
+<section class="card">
+<h2>Room plan</h2>
+<p class="caption">North up. Both rail landings share one horizontal alignment.</p>
+<svg class="graph" id="room-plan" viewBox="0 0 490 565" role="img" aria-label="Maryport accepted R13 plan with the proposed lift and same-end holding roads"></svg>
+<div class="legend"><span style="--swatch:#788579">Accepted R13</span><span style="--swatch:#13645b">Lift deck</span><span style="--swatch:#345d87">Staged track overlaid</span><span style="--swatch:#a57d49">Frame reservation</span></div>
+</section>
+<section class="card">
+<h2>Railhead elevation</h2>
+<p class="caption" id="elevation-caption">North is right. Railhead heights use accepted R13 as the 0 mm trial datum.</p>
+<svg class="graph" id="elevation" viewBox="0 0 680 420" role="img" aria-label="Elevation of the lift cage, current position and upper and lower rail landings"></svg>
+<p class="tip" id="dimension-note"></p>
+</section>
+</div>
+<section class="card operation">
+<div class="card-header"><div><h2>Movement check</h2><p class="caption">Simulation only. Circuits, stops, guides and the lift mechanism need separate design and tests.</p></div><button id="reset" type="button">Reset trial</button></div>
+<div class="controls-secondary">
+<label>Preview deck position<select id="position"><option value="upper">Upper dock</option><option value="transit">Between levels</option><option value="lower">Lower dock</option></select></label>
+<label>Requested rail landing<select id="requested"><option value="upper">Upper holding road</option><option value="lower">Lower staging road</option></select></label>
+</div>
+<div class="switches">
+<label><input type="checkbox" id="latched" checked> Dock locked</label>
+<label><input type="checkbox" id="aboard" checked> Whole train on deck</label>
+<label><input type="checkbox" id="road-clear" checked> Receiving track clear</label>
+<label><input type="checkbox" id="secured"> Train restrained</label>
+<label><input type="checkbox" id="protected"> Both landings protected by stops</label>
+</div>
+<div class="readiness" aria-live="polite" id="readiness"></div>
+</section>
+<section class="card notes">
+<h2>How the trial fits</h2>
+<p id="comparison"></p>
+<p id="access" hidden></p>
+<p id="west-placement"></p>
+<p>The lower and upper roads share the north end of the deck, so the train reverses direction on departure at the other level. A separately planned transfer is needed to load stock from R13. Check actual shelf depth, leg positions, frame anchorage, maintenance access and positive dock alignment before committing to a mechanism.</p>
+<p class="source" id="source"></p>
+</section>
+</main>
+<script type="application/json" id="trial">@DATA@</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("trial").textContent);
+const field=id=>document.getElementById(id);
+const {deck,stage,guide,levels,defaults,clearance}=data;
+const ink="#42564d",teal="#13645b",blue="#345d87",copper="#9c4c2d",guideInk="#a57d49";
+const n=v=>new Intl.NumberFormat("en-GB",{maximumFractionDigits:1}).format(v);
+const mm=v=>n(v)+" mm";
+const signed=v=>(v>=0?"+":"−")+mm(Math.abs(v));
+const fixed=v=>Number(v.toFixed(2));
+const line=(x1,y1,x2,y2,color,width=1,extra="")=>'<line x1="'+fixed(x1)+'" y1="'+fixed(y1)+'" x2="'+fixed(x2)+'" y2="'+fixed(y2)+'" stroke="'+color+'" stroke-width="'+width+'" '+extra+'/>';
+const box=(x,y,w,h,fill,extra="")=>'<rect x="'+fixed(x)+'" y="'+fixed(y)+'" width="'+fixed(w)+'" height="'+fixed(h)+'" fill="'+fill+'" '+extra+'/>';
+const label=(x,y,text,cls="",anchor="start")=>'<text x="'+fixed(x)+'" y="'+fixed(y)+'" class="'+cls+'" text-anchor="'+anchor+'">'+text+'</text>';
+const path=(points,f)=>points.map((p,i)=>(i?"L ":"M ")+f(p).map(fixed).join(" ")).join(" ");
+const stroke=(d,c,w=1,extra="")=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" '+extra+'/>';
+const polygon=(points,f,fill,edge="none")=>'<path d="'+path(points,f)+' Z" fill="'+fill+'" stroke="'+edge+'" stroke-width="1"/>';
+const colours={upper:teal,lower:blue,transit:copper};
+const dimensionInputs={
+  train:defaults.train_mm,stock:defaults.stock_mm,board:defaults.board_mm,
+  upper:-levels.upper_mm,lower:-levels.lower_mm
+};
+const inputNames={train:"train length",stock:"stock height",board:"R13 underside",upper:"upper railhead",lower:"lower railhead"};
+
+function plotPlan(){
+  const f=([x,y])=>[32+x*.155,538-y*.155];
+  const F=data.features;
+  const s=[polygon(F.ROOM,f,"#faf8ee","#87978b")];
+  for(const key of ["FIXED-BOARD","NE-LIFT-OUT"])if(F[key])s.push(polygon(F[key],f,"#e6e9de"));
+  if(F.PLATFORM)s.push(polygon(F.PLATFORM,f,"#e5d8bf"));
+  if(F.FASCIA)s.push(stroke(path(F.FASCIA,f),"#a4b2a3"));
+  if(F["NE-DOOR-SWING"])s.push(polygon(F["NE-DOOR-SWING"],f,"#ead7c7","#bb8b72"));
+  for(const points of Object.values(data.tracks))s.push(stroke(path(points,f),"#788579",1.05));
+  s.push(polygon(guide.polygon,f,"#e5d7be",guideInk),polygon(deck.polygon,f,"#bbdacc",teal),
+         polygon(stage.polygon,f,"#d8e2ec",blue));
+  for(const post of guide.posts??[])s.push(polygon(post.polygon,f,"#846039"));
+  const deckRoad=path([[deck.x_mm,deck.south_mm],[deck.x_mm,deck.north_mm]],f);
+  const stageRoad=path([[stage.x_mm,stage.south_mm],[stage.x_mm,stage.north_mm]],f);
+  s.push(stroke(deckRoad,teal,2.6),stroke(stageRoad,blue,2.6));
+  const [a,b]=f([deck.x_mm,deck.north_mm]);
+  s.push(box(a-3.2,b-3.2,6.4,6.4,"#fffdf5",'stroke="'+teal+'" stroke-width="1.2" transform="rotate(45 '+a+' '+b+')"'));
+  const [c,d]=f([stage.x_mm,(stage.south_mm+stage.north_mm)/2]);
+  s.push(line(c+11,d,c+25,d,blue),label(c+29,d+4,"Upper / lower road","label"));
+  const [e,g]=f([deck.x_mm,(deck.south_mm+deck.north_mm)/2]);
+  s.push(line(e+11,g,e+25,g,teal),label(e+29,g+4,"Train deck","label"));
+  const [nx,ny]=f([2550,500]);
+  s.push(line(nx,ny,nx,ny-22,ink),stroke("M "+(nx-4)+" "+(ny-17)+" L "+nx+" "+(ny-23)+" L "+(nx+4)+" "+(ny-17),ink),label(nx,ny-28,"N","small","middle"));
+  field("room-plan").innerHTML=s.join("");
+}
+
+function plotElevation(values){
+  const {upper,lower,board,stock,position,trainAboard}=values;
+  const deckRail=position==="upper"?upper:position==="lower"?lower:(upper+lower)/2;
+  const x=y=>55+(y-deck.south_mm+105)*.211;
+  const z=level=>86-level*242/Math.max(343,Math.abs(lower)+45);
+  const south=x(deck.south_mm),north=x(deck.north_mm);
+  const stageSouth=x(stage.south_mm),stageNorth=x(stage.north_mm);
+  const yUpper=z(upper),yLower=z(lower),yDeck=z(deckRail),yR13=z(0),yBoard=z(-board);
+  const endShelf=x(deck.south_mm+clearance.deck_over_shelf_length_mm);
+  const colour=colours[position];
+  const s=[line(39,yR13,stageNorth+8,yR13,"#8b988b",1,'stroke-dasharray="5 5"'),
+           label(39,yR13-11,"R13 railhead · 0 mm","small"),
+           box(39,yR13,Math.max(0,endShelf-39),Math.max(1,yBoard-yR13),"#e6e9de",'stroke="#a8b1a5"'),
+           label(39,yR13-28,"Existing shelf projection","label"),
+           line(south-3,yUpper-11,south-3,yLower+14,guideInk,1,'stroke-dasharray="4 4"'),
+           line(north+3,yUpper-11,north+3,yLower+14,guideInk,1,'stroke-dasharray="4 4"')];
+  for(const [height,kind,y] of [[upper,"upper",yUpper],[lower,"lower",yLower]]){
+    s.push(line(stageSouth,y,stageNorth,y,colours[kind],2.3),
+           label(stageSouth+10,y+19,(kind==="upper"?"Upper holding road · ":"Lower staging · ")+"−"+mm(-height),"label"));
+  }
+  s.push(box(south,yDeck,north-south,3.5,colour),
+         label(south+2,yDeck+21,"Deck · "+(position==="transit"?"between levels":"at "+position+" dock"),"label"));
+  if(trainAboard && deck.usable_mm>=values.train+defaults.stop_mm){
+    const inset=(deck.length_mm-values.train)/2;
+    const height=Math.max(5,yDeck-z(deckRail+stock));
+    s.push(box(x(deck.south_mm+inset),yDeck-height,values.train*.211,height,colour,'fill-opacity=".32" rx="2"'));
+  }
+  const heightX=48;
+  s.push(line(heightX,yUpper,heightX,yLower,ink,1),
+         line(heightX-4,yUpper,heightX+4,yUpper,ink),line(heightX-4,yLower,heightX+4,yLower,ink),
+         label(heightX,(yUpper+yLower)/2-5,mm(upper-lower),"small","middle"),
+         label(south,385,"South","small"),label(stageNorth,385,"North","small","end"));
+  field("elevation").innerHTML=s.join("");
+}
+
+function readDimensions(){
+  const invalid=Object.keys(dimensionInputs).find(id=>!field(id).validity.valid);
+  if(invalid)return {error:"Enter "+inputNames[invalid]+" within the indicated limits."};
+  const values=Object.fromEntries(Object.keys(dimensionInputs).map(id=>[id,Number(field(id).value)]));
+  values.upper=-values.upper;
+  values.lower=-values.lower;
+  if(values.lower>=values.upper)return {error:"Set the lower railhead below the upper railhead."};
+  return {values};
+}
+
+function summary(title,value,detail,state=""){
+  return '<div class="summary-item"><span>'+title+'</span><strong class="'+state+'">'+value+'</strong><span>'+detail+'</span></div>';
+}
+
+function permission(title,reason){
+  return '<div><strong class="'+(reason?"fail":"pass")+'">'+title+' · '+(reason?"blocked":"permitted in this trial")+'</strong><span>'+
+     (reason||"The selected conditions are satisfied.")+'</span></div>';
+}
+
+function update(){
+  const {error,values}=readDimensions();
+  const problem=field("geometry-error");
+  problem.hidden=!error;
+  problem.textContent=error||"";
+  for(const id of Object.keys(dimensionInputs)){
+    const input=field(id),pair=values===undefined&&id==="lower"&&error?.startsWith("Set the lower");
+    input.setAttribute("aria-invalid",String(!input.validity.valid||pair));
+  }
+  const position=field("position").value;
+  field("latched").disabled=position==="transit";
+  if(error){
+    field("summary").innerHTML=summary("Trial dimensions","Incomplete","Correct the highlighted input.","fail");
+    field("readiness").innerHTML=permission("Rail transfer","Complete the trial dimensions.")+
+       permission("Release for lift travel","Complete the trial dimensions.");
+    field("elevation").innerHTML=label(34,75,"Complete the trial dimensions to draw the section.","label");
+    field("dimension-note").textContent="";
+    return;
+  }
+  const {train,stock,board,upper,lower}=values;
+  const margin=Math.min(deck.usable_mm,stage.usable_mm)-train-defaults.stop_mm;
+  const headroom=-board-upper;
+  const interStage=upper-lower-defaults.stack_mm;
+  const available=Math.min(headroom,interStage);
+  const needed=stock+defaults.reserve_mm;
+  const clearanceMargin=available-needed;
+  const trainAboard=field("aboard").checked;
+  field("summary").innerHTML=summary("Lift travel",mm(upper-lower),"Railhead separation")+
+    summary("Train fit",signed(margin),mm(Math.min(deck.usable_mm,stage.usable_mm))+" usable · "+mm(defaults.stop_mm)+" stop allowance",margin>=0?"pass":"fail")+
+    summary("Tightest vertical margin",signed(clearanceMargin),mm(available)+" opening · "+mm(needed)+" required",clearanceMargin>=0?"pass":"fail");
+  plotElevation({...values,position,trainAboard});
+  field("dimension-note").textContent="Opening below the R13 shelf at upper dock "+mm(headroom)+
+    "; below upper staging "+mm(interStage)+". The "+mm(defaults.reserve_mm)+" stock allowance applies to both.";
+
+  const locked=field("latched").checked;
+  const secured=field("secured").checked;
+  const protectedLandings=field("protected").checked;
+  const roadClear=field("road-clear").checked;
+  const unsafeProfile=clearanceMargin<0?"The vertical envelope fails.":"";
+  const oversize=margin<0?"The train and stopping allowance exceed the usable length.":"";
+  const rail=position==="transit"?"The deck is between levels.":
+    field("requested").value!==position?"The requested road is at the other level.":
+    !locked?"Lock and verify the deck at this dock.":
+    !roadClear?"The receiving track is occupied.":
+    protectedLandings?"The landing stops are still protecting both roads.":
+    secured?"Release the stock restraint for rail transfer.":oversize||unsafeProfile;
+  const move=position==="transit"?"The deck is already between levels.":
+    !locked?"Start from a confirmed and locked dock.":
+    oversize||unsafeProfile||(!trainAboard?"Confirm the whole train is on the deck.":
+    !secured?"Restrain the train before releasing the dock.":
+    !protectedLandings?"Protect both fixed landings with stops.":"");
+  field("readiness").innerHTML=permission("Rail transfer",rail)+permission("Release for lift travel",move);
+}
+
+function restore(){
+  for(const [id,number] of Object.entries(dimensionInputs))field(id).value=number;
+  field("position").value="upper";
+  field("requested").value="upper";
+  field("latched").checked=true;
+  field("aboard").checked=true;
+  field("road-clear").checked=true;
+  field("secured").checked=false;
+  field("protected").checked=false;
+  update();
+}
+
+field("comparison").textContent="Straight-through holding roads and the deck need "+
+  mm(clearance.straight_required_mm)+" in the north–south direction. That exceeds the room by "+
+  mm(clearance.straight_shortfall_mm)+". The north holding roads stack above one another, so their "+mm(stage.length_mm)+
+  " length uses one strip in plan. The lift-deck footprint is "+mm(deck.length_mm)+" × "+mm(deck.width_mm)+".";
+if(Number.isFinite(clearance.guide_west_gap_mm)){
+  const access=field("access");
+  access.hidden=false;
+  access.textContent="At the lift access section, the plan leaves "+mm(clearance.guide_west_gap_mm)+
+    " west of the guide envelope and "+mm(clearance.guide_east_gap_mm)+" east. The lower staging rail centre is "+
+    mm(stage.reach_mm)+" from its deck edge. The nearest part of the study sits "+
+    mm(clearance.door_gap_mm)+" outside the door sweep in plan. Only "+
+    mm(clearance.stage_north_gap_mm)+" remains to the north fascia, so the trial has no walk-through at that end.";
+}
+const westPlacement=data.placements.west;
+field("west-placement").textContent="Shifting the lift to x = "+mm(westPlacement.deck.x_mm)+
+  " opens the east aisle. A guide upright projects below the fixed shelf, and the lower staging deck crosses the west fascia by "+
+  mm(-westPlacement.clearance.stage_west_gap_mm)+".";
+field("source").textContent="Accepted Maryport R13 geometry SHA-256 "+data.source;
+for(const id of Object.keys(dimensionInputs))field(id).addEventListener("input",update);
+for(const id of ["position","requested","latched","aboard","road-clear","secured","protected"])field(id).addEventListener("change",update);
+field("reset").addEventListener("click",restore);
+plotPlan();
+restore();
+</script>
+</body>
+</html>
