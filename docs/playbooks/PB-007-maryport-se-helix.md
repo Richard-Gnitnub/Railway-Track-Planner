@@ -2,9 +2,9 @@
 
 An independent upper cassette feed gives the south-east oval a conditional **1.5 mm** clearance margin in the worked case. The short Up-main approach reaches the existing shelf too high. The long Down-main approach gains more drop, with a clear structural route through the existing shelf footprint still to resolve. All three options are planning overlays on [accepted Maryport R13](../../layouts/maryport/state.json).
 
-![Matched Maryport plans and railhead profiles comparing the cassette feed, short Up-main lead and long Down-main lead](../../playbook/assets/maryport-se-helix.svg)
+![Matched Maryport approaches and railhead profiles, with a comparison of four cassette clearance designs](../../playbook/assets/maryport-se-helix.svg)
 
-Download the [standalone clearance checker](../../playbook/assets/maryport-se-helix.html) and open it in a browser. Choose an approach and enter stock height, extra clearance allowance, existing underside depth and new deck stack. The independent feed also lets you set its upper mouth below R13. Select a clearance row to locate the constraint in plan and profile.
+Download the [standalone clearance checker](../../playbook/assets/maryport-se-helix.html) and open it in a browser. Choose an approach and enter stock height, extra clearance allowance, existing underside depth and new deck stack. The independent feed also lets you set its upper mouth below R13 and select a cassette clearance option. Select a clearance row to locate the constraint in plan and profile.
 
 ## Work the approaches
 
@@ -25,6 +25,25 @@ The R600 oval runs north–south, with **50 mm** from the outer deck edge to the
 Use R13 railhead as the trial zero. Enter the distance down to the lowest underside, beam, wire or bracket wherever the new track overlaps the existing shelf. The default is **40 mm**, with **70 mm** stock, **5 mm** extra allowance and a **12 mm** new railhead-to-underside assembly. Nominal space within the regular core is 90 − 12 = 78 mm. The clearance check also compares separate passes at bends and joins. A projection of 2 mm below the assumed new assembly exceeds the independent route’s tightest margin.
 
 The overlay samples the new centrelines at intervals of at most 3 mm against the R13 board outline and track bands. The provisional stock half-width is 27 mm and the new deck half-width is 50 mm. The rail-overlap row and the shelf row measure different plan constraints. Use the shelf row to test a continuous underside and survey any open route through a board footprint separately. The input dimensions describe the review case. Site heights, support positions, vehicle sweep and coupler motion need measurement. Fit pointwork and construction details in TrackTemplate. [R13 acceptance and geometry hash](../../layouts/maryport/decisions/r13-owner-baseline.json) · [Around-room incline alternative](PB-008-room-incline.md)
+
+## Increase cassette clearance
+
+The controlling space is between new decks. The original layout offers **76.5 mm** there and **85.0 mm** below the existing shelf. Lowering the entire cassette route opens more space under R13, while the 76.5 mm gap between new decks stays the same.
+
+The checker compares these designs using 70 mm stock, 5 mm vertical allowance, 40 mm R13 underside depth and a 115 mm upper mouth drop for the default trial. The plan and profile update for the selected design. Use the deck-stack field to try a measured assembly. The comparison rows use the stack specified for each design.
+
+| Cassette design | Pitch / grade | North–south deck length | Clear below the limiting new deck | Tightest margin | Lower staging railhead relative to R13 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original, 12 mm stack | 90 mm / 2.00% | 1,665 mm | 76.5 mm | +1.5 mm | −400.0 mm |
+| 8 mm stack | 90 mm / 2.00% | 1,665 mm | 80.5 mm | +5.5 mm | −400.0 mm |
+| 95 mm pitch, original footprint | 95 mm / 2.11% | 1,665 mm | 81.4 mm | +6.4 mm | −415.8 mm |
+| 95 mm pitch, longer oval | 95 mm / 2.00% | 1,790 mm | 80.9 mm | +5.9 mm | −415.0 mm |
+
+An 8 mm stack needs enough stiffness within that full railhead-to-underside dimension. Place supports outside the swept envelope where possible, and include the lowest fasteners and wiring in the measurement. A measured 10 mm stack on the original route would give about **3.5 mm** margin.
+
+Both 95 mm options give 285 mm of core rise over three turns and retain the 1,250 mm usable staging roads. For the 2.11% option, test the longest set starting uphill on R600. To stay at 2.00%, add 125 mm to each oval straight. The deck reaches 125 mm farther north and the tightest point moves to the upper approach over the oval. The 2.00% option puts the lower staging 15 mm below the original proposal. Verify reach to the lower rails and space around the longer oval.
+
+To test a combination, select the longer oval and enter an 8 mm deck stack. With the other defaults, the active margin becomes **9.9 mm**. The assumed R13 shelf then leaves almost the same margin as the tightest new-deck gap.
 
 ## Verify the assets
 

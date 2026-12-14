@@ -106,14 +106,15 @@ def extend(curves: list[Curve], length: float, radius: float | None = None) -> N
     curves.append(new)
 
 
-def loop() -> list[Curve]:
+def loop(lap_run: float = RUN) -> list[Curve]:
+    straight = (lap_run - 2 * pi * RADIUS) / 2
     first = Line(Pose(MOUTH, -pi / 2), MOUTH.y - 700)
     lap: list[Curve] = [first]
     extend(lap, pi * RADIUS, RADIUS)
-    extend(lap, TANGENT)
+    extend(lap, straight)
     extend(lap, pi * RADIUS, RADIUS)
-    extend(lap, TANGENT - first.length)
-    return check_lap(lap)
+    extend(lap, straight - first.length)
+    return check_lap(lap, lap_run)
 
 
 def south_mouth_lap() -> list[Curve]:
@@ -125,10 +126,10 @@ def south_mouth_lap() -> list[Curve]:
     return check_lap(lap)
 
 
-def check_lap(lap: list[Curve]) -> list[Curve]:
+def check_lap(lap: list[Curve], lap_run: float = RUN) -> list[Curve]:
     check_join(lap[-1], lap[0])
-    if abs(sum(curve.length for curve in lap) - RUN) > 1e-8:
-        raise ValueError("The helix lap must run 4,500 mm")
+    if abs(sum(curve.length for curve in lap) - lap_run) > 1e-8:
+        raise ValueError(f"The helix lap must run {lap_run:,.0f} mm")
     return lap
 
 
@@ -379,25 +380,32 @@ def check_join(first: Curve, second: Curve) -> None:
         raise ValueError("Discontinuous tangent at approach or lap boundary")
 
 
-def analyse(upper_curves: list[Curve], mode: str, reference: Reference) -> dict:
+def analyse(
+    upper_curves: list[Curve],
+    mode: str,
+    reference: Reference,
+    *,
+    lap_run: float = RUN,
+    grade: float = GRADE,
+) -> dict:
     length = sum(curve.length for curve in upper_curves)
     if mode == "live":
 
         def high(s: float) -> float:
-            return -GRADE * easing(s - LIVE_LEVEL)
+            return -grade * easing(s - LIVE_LEVEL)
     elif mode == "wall":
 
         def high(s: float) -> float:
-            return -GRADE * easing(s - 150)
+            return -grade * easing(s - 150)
     else:
 
         def high(s: float) -> float:
-            return -DEFAULTS["mouth_below_r13_mm"] + GRADE * (
+            return -DEFAULTS["mouth_below_r13_mm"] + grade * (
                 UPPER_HOLD + EASING / 2 - easing(s - RAW_STAGE)
             )
 
     mouth = high(length)
-    core = (south_mouth_lap() if mode == "wall" else loop()) * 3
+    core = (south_mouth_lap() if mode == "wall" else loop(lap_run)) * 3
     lower = east_lower() if mode == "wall" else arrange_lower()
     hold = LONG_HOLD if mode == "wall" else HOLD
     curves = upper_curves + core + lower
@@ -417,9 +425,10 @@ def analyse(upper_curves: list[Curve], mode: str, reference: Reference) -> dict:
     verify_upper(
         upper_rows, {"cassette": None, "live": "UP", "wall": "DOWN"}[mode], reference.tracks
     )
-    core_rows = sample(core, "core", lambda s: mouth - GRADE * s)
+    core_run = 3 * lap_run
+    core_rows = sample(core, "core", lambda s: mouth - grade * s)
     low_rows = sample(
-        lower, "lower", lambda s: mouth - 3 * RUN * GRADE - GRADE * rolling_down(s, hold), 3 * RUN
+        lower, "lower", lambda s: mouth - core_run * grade - grade * rolling_down(s, hold), core_run
     )
     core_and_lower = core_rows + low_rows[1:]
     return {
@@ -472,11 +481,96 @@ def validate_trial(options: dict) -> None:
         raise ValueError("The trial no longer yields the reviewed clearance outcomes")
 
 
+def cassette_preset(
+    label: str,
+    description: str,
+    stack_mm: float,
+    *,
+    lap_run: float = RUN,
+    grade: float = GRADE,
+    route: dict | None = None,
+) -> dict:
+    straight = (lap_run - 2 * pi * RADIUS) / 2
+    preset = {
+        "label": label,
+        "description": description,
+        "stack_mm": stack_mm,
+        "rise_mm": 3 * lap_run * grade,
+        "pitch_mm": lap_run * grade,
+        "grade_percent": 100 * grade,
+        "footprint_mm": [1300, 1300 + straight],
+        "core_run_mm": 3 * lap_run,
+    }
+    if route is not None:
+        preset["route"] = route
+    return preset
+
+
+def cassette_variants(upper: list[Curve], reference: Reference, original: dict) -> dict[str, dict]:
+    # Increase the lap pitch with either more grade in the original footprint
+    # or more developed length at the original 2% grade.
+    higher_pitch = 95
+    steeper_grade = higher_pitch / RUN
+    longer_run = higher_pitch / GRADE
+    standard_stack = DEFAULTS["stack_mm"]
+    presets = {
+        "original": cassette_preset(
+            "Original clearance trial",
+            "90 mm pitch, 2% core and the original 12 mm effective deck stack.",
+            standard_stack,
+        ),
+        "thin": cassette_preset(
+            "8 mm effective deck stack",
+            "Keeps the alignment and levels. Verify the whole railhead-to-underside assembly, "
+            "including fixings, joints and brackets, at each close pass.",
+            8,
+        ),
+        "pitch": cassette_preset(
+            "95 mm pitch · steeper grade",
+            "Keeps the oval footprint. Three laps now rise 285 mm. "
+            "Test haulage and braking at 2.11% on R600 with the intended train.",
+            standard_stack,
+            grade=steeper_grade,
+            route=analyse(upper, "cassette", reference, grade=steeper_grade),
+        ),
+        "longer": cassette_preset(
+            "95 mm pitch · longer oval",
+            "Adds 125 mm towards the north and retains the 2% grade. "
+            "The entry lead reaches farther over the core, where the clearance now limits.",
+            standard_stack,
+            lap_run=longer_run,
+            route=analyse(upper, "cassette", reference, lap_run=longer_run),
+        ),
+    }
+    required = DEFAULTS["stock_mm"] + DEFAULTS["reserve_mm"]
+    for name, preset in presets.items():
+        route = preset.get("route", original)
+        core_drop = route["core"][0][3] - route["core"][-1][3]
+        lower_easement_drop = (HOLD + EASING / 2) * preset["grade_percent"] / 100
+        if (
+            route["upper_board"]
+            or route["mouth"] != original["mouth"]
+            or route["lower_stage_start"] != original["lower_stage_start"]
+            or route["lower_stage_end"] != original["lower_stage_end"]
+            or abs(core_drop - preset["rise_mm"]) > 0.001
+            or abs(route["core"][-1][2] - preset["core_run_mm"]) > 0.001
+            or abs(route["lower"][-1][3] - (route["mouth"] - core_drop - lower_easement_drop))
+            > 0.001
+        ):
+            raise ValueError(f"The {name} cassette preset misses a reviewed landing or profile")
+        shelf = -max(band["max_z"] for band in route["board"]) - DEFAULTS["board_mm"]
+        new_deck = min(pair["pitch"] for pair in route["local"].values()) - preset["stack_mm"]
+        if name != "original" and min(shelf, new_deck) - required < 5:
+            raise ValueError(f"The {name} cassette preset must provide at least 5 mm trial margin")
+    return presets
+
+
 def build_study() -> dict:
     reference = accepted_reference()
     feed = RAW_STAGE + EASING + UPPER_HOLD
+    cassette_upper = [Line(pt(1450, MOUTH.y + feed, -pi / 2), feed)]
     options = {
-        "cassette": analyse([Line(pt(1450, MOUTH.y + feed, -pi / 2), feed)], "cassette", reference),
+        "cassette": analyse(cassette_upper, "cassette", reference),
         "live": analyse(live_lead(reference.tracks), "live", reference),
         "wall": analyse(wall_lead(), "wall", reference),
     }
@@ -495,6 +589,7 @@ def build_study() -> dict:
         "defaults": DEFAULTS,
         "clearance_model": {"stock_half": STOCK_HALF, "deck_half": DECK_HALF, "sample_step": STEP},
         "options": options,
+        "cassette_options": cassette_variants(cassette_upper, reference, options["cassette"]),
         "features": {key: compact(reference.features[key]) for key in FEATURES_TO_DRAW},
         "tracks": {key: compact(path) for key, path in reference.tracks.items()},
     }

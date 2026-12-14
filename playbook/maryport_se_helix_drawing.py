@@ -147,6 +147,38 @@ def profile_view(option: dict, left: int, board: float, point: list) -> str:
     return "".join(result)
 
 
+def cassette_comparison(trial: dict, board: float, required: float) -> str:
+    parts = [
+        panel(36, 906, 1288, 158),
+        label(58, 939, "Cassette feed clearance options", "heading"),
+        label(58, 960, "Margin after stock height and vertical allowance", "small"),
+    ]
+    for index, variant in enumerate(trial["cassette_options"].values()):
+        x = 58 + index * 315
+        route = variant.get("route", trial["options"]["cassette"])
+        shelf = -max(contact["max_z"] for contact in route["board"]) - board
+        interdeck = (
+            min(contact["pitch"] for contact in route["local"].values()) - variant["stack_mm"]
+        )
+        margin = min(shelf, interdeck) - required
+        east_west, north_south = variant["footprint_mm"]
+        parts.extend(
+            (
+                label(x, 991, variant["label"], "label"),
+                label(
+                    x,
+                    1014,
+                    f"{variant['pitch_mm']:g} mm pitch · {variant['grade_percent']:.2f}% · "
+                    f"{variant['stack_mm']:g} mm stack",
+                    "small",
+                ),
+                label(x, 1037, f"{north_south:,.0f} × {east_west:,.0f} mm deck", "small"),
+                label(x + 282, 1037, f"{margin:+.1f} mm", "label", "end"),
+            )
+        )
+    return "".join(parts)
+
+
 def study_svg(trial: dict) -> str:
     defaults = trial["defaults"]
     board = defaults["board_mm"]
@@ -208,14 +240,15 @@ def study_svg(trial: dict) -> str:
     )
     return document(
         SHEET_WIDTH,
-        907,
+        1086,
         "Maryport R13 · south-east oval approaches",
         "R600 oval running north–south · 270 mm core rise at 2% · three upper approaches",
-        "".join(parts),
+        "".join(parts) + cassette_comparison(trial, board, stock + reserve),
         description=(
             "Matched Maryport room plans and developed railhead profiles for a separate cassette "
             "feed, an east Up-main approach and a long wall-side Down-main approach. The fixed "
             "railway is grey, the upper lead is copper, the helix is green and the lower lead "
-            "is blue. The cassette feed has a 1.5 millimetre conditional margin in the default trial."
+            "is blue. A comparison below the plans shows the clearance gains for a shallower "
+            "deck stack and greater pitch on the original or lengthened cassette oval."
         ),
     )
