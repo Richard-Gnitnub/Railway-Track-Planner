@@ -4,7 +4,7 @@ Keep the Maryport viewing well free of tracks, staging and cassettes. The new li
 
 ![Matched-scale Maryport R13 plans comparing a west-wall elevator, the R600 helix and the longer oval](../../playbook/assets/maryport-wall-routes.svg)
 
-Open the [offline wall-side checker](../../playbook/assets/maryport-wall-routes.html). Switch between elevators and helices. Each option shows the fixed shelf, viewing well, trial footprint and the checks for that position.
+Open the [offline wall-side checker](../../playbook/assets/maryport-wall-routes.html). Switch between east lift connections, elevators and helices. Each option shows the fixed shelf, viewing well, trial footprint and the checks for that position.
 
 ## Fit a train elevator beneath the shelf
 
@@ -20,7 +20,25 @@ All three trials use an upper railhead **130 mm below R13** and lower railhead *
 
 The reach trial allows 350 mm from the fascia to the far side of stock. The west and shortened east trials leave just **2.3 mm** and **7.1 mm** under that limit. The edge figures include the entire 200 mm lift guide reservation and both stacked road footprints.
 
-The roads stay fixed in operation. Plan to load and recover stock through fascia access. No cassette or drawer travels into the well. This is an independent feed below R13, with no rail connection to the accepted mains in the study. Measure the longest actual consist before reducing berth length. Survey existing legs and braces, the lowest underside, the guide mounting space and how far a hand must reach to the far side of stock at both rail heights. The projected clearance at the door uses the accepted sweep. Check the whole leaf and any furniture or services at the lower levels on site. [Original lift operation and movement checks](PB-009-maryport-train-elevator.md#dock-transfer-and-recover)
+The independent wall-lift trials use fixed roads below R13. Plan to load and recover stock through fascia access. No cassette or drawer travels into the well. Measure the longest actual consist before reducing berth length. Survey existing legs and braces, the lowest underside, the guide mounting space and how far a hand must reach to the far side of stock at both rail heights. The projected clearance at the door uses the accepted sweep. Check the whole leaf and any furniture or services at the lower levels on site. [Original lift operation and movement checks](PB-009-maryport-train-elevator.md#dock-transfer-and-recover)
+
+## Connect the east lift to R13
+
+The preferred link **extends the open end of the existing headshunt**. Move the proposed lift to x = 2,420 mm, with its south dock at y = 905.1 mm, and raise its upper dock to the R13 railhead. A 41.2 mm tangent and R600 curve give a 743.3 mm level extension to the dock. The extension starts on the accepted end bearing. The accepted headshunt and both main lines stay in place. The lift needs a new aperture in the shelf beside the mains, with guides and deck support designed around the opening. It travels **415 mm** between the R13 railhead and the lower berth. [Headshunt feed in the checker](../../playbook/assets/maryport-wall-routes.html#east-headshunt-connection)
+
+![Three matched Maryport plans showing a headshunt extension, an in-line Up-main lift and a rejected direct ramp](../../playbook/assets/maryport-east-lift-r13.svg)
+
+1. **Reverse clear of XO3.** Approach from the Up main via XO3, stand wholly in the goods siding, then reverse towards the headshunt. The nominal turnout model supplies two separate moves. The screened section of goods siding gives about **2,208 mm** to stand clear, subject to checking the real fouling point and actual stock. The normal headshunt requirement remains a locomotive and stopping room. The full train passes through the headshunt to the lift, without using it as a standing berth. [R13 turnout topology](../../layouts/maryport/operations.md#turnout-facing)
+2. **Load at the top dock.** Continue north onto the 1,240 mm tray. The 1,210 mm usable tray holds the full 1,173.644 mm reference train with **16.4 mm** spare after the 20 mm stopping allowance. Secure the whole train and protect both throats before releasing the dock.
+3. **Unload under the shelf.** Reverse south at the lower dock onto a fixed 1,210 mm usable road. It follows the curve in plan, then runs under the headshunt towards the yard. There is **zero** viewing-well intrusion and no cassette movement. The screened geometry leaves **20 mm** to the edge of the fixed shelf and about **590 mm** to the door sweep. The tightest new approach is only **4.3 mm** clear of the Up main's trial stock envelope after allowing for both trains. Mock up that passing clearance, dock alignment and the lower berth before drilling or cutting.
+
+| Other route | Finding |
+| --- | --- |
+| [In-line Up-main lift](../../playbook/assets/maryport-wall-routes.html#east-inline-up) | A narrow 1,240 mm tray fits on the exact accepted Up tangent. Install two indexed joints in the Up rail and a shelf aperture. The lower train continues south along a fixed road under the Up curve. The 45 mm tray leaves only 3 mm to the adjacent Down stock envelope. Protect both Up ends and hold Down clear during a transfer. |
+| [Direct ramp to the offset lift](../../playbook/assets/maryport-wall-routes.html#east-offset-ramp) | A 742 mm trial fits in plan, with only 8.8 mm of drop at 2% with eased ends. The 130 mm descent to the unchanged upper dock would need 6.80 m. |
+| [Reuse the north-east door insert](../../playbook/assets/maryport-wall-routes.html#east-door-insert) | The existing Up and Down spans carry 833.1 mm and 881.8 mm of rail. A full reference train with allowance needs 1,193.6 mm. The insert still has to be removed to open the door. |
+
+Both level connections are planning proposals. Survey the underside, board opening, adjacent stock, staging reach and protection before building either arrangement. Use TrackTemplate for the detailed geometry.
 
 ## Measure what each helix puts into the well
 

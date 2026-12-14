@@ -8,6 +8,7 @@ from illustrations import COPPER, TEAL, document, label, panel, rail
 BASE = "#718276"
 LIFT = "#197368"
 STAGE = "#366387"
+APPROACH = "#634f83"
 GUIDE = "#8e7451"
 WELL = "#fcfaef"
 
@@ -37,22 +38,23 @@ def option_overlay(option: dict, project: Project) -> str:
         "deck": ("#83bca8", LIFT),
         "guide": ("#dbca9f", GUIDE),
         "staging": ("#a1bfd7", STAGE),
-        "approach": ("#a1bfd7", STAGE),
+        "approach": ("none", APPROACH),
         "rail": ("none", TEAL),
         "intrusion": ("#e0a079", COPPER),
     }
     layers = []
-    for shape in option["shapes"]:
+    for shape in sorted(option["shapes"], key=lambda shape: shape["kind"] == "approach"):
         fill, edge = colours[shape["kind"]]
         points = shape["points"]
         if shape["closed"]:
             layers.append(filled(points, project, fill, edge, 0.50))
         else:
-            layers.append(rail(path(points, project), edge, 1.8))
+            dash = "4 3" if shape["kind"] == "approach" else ""
+            layers.append(rail(path(points, project), edge, 1.8, dash=dash))
     return "".join(layers)
 
 
-def plan(study: dict, option: dict, left: int, title: str) -> str:
+def plan(study: dict, option: dict, left: int, title: str, caption: str | None = None) -> str:
     features = study["features"]
     y_north = max(y for _, y in features["ROOM"])
 
@@ -71,7 +73,9 @@ def plan(study: dict, option: dict, left: int, title: str) -> str:
             option_overlay(option, project),
         )
     )
-    for index, line in enumerate(wrap(option["summary"], width=47, max_lines=4, placeholder="…")):
+    for index, line in enumerate(
+        wrap(caption or option["summary"], width=47, max_lines=4, placeholder="…")
+    ):
         parts.append(label(left + 22, 611 + index * 17, line, "small"))
     return "".join(parts)
 
@@ -96,4 +100,42 @@ def comparison_svg(study: dict) -> str:
             "small",
         ),
         description="Compare a west-wall elevator, R600 circle and longer oval against the accepted R13 shelves.",
+    )
+
+
+def east_lift_svg(study: dict) -> str:
+    options = {option["id"]: option for option in study["options"]}
+    return document(
+        1188,
+        760,
+        "Maryport R13 · feed the east lift",
+        "Matched north-up plans · lift, feeds and standing roads stay over or below the existing shelves",
+        plan(
+            study,
+            options["east-headshunt-connection"],
+            36,
+            "Extend the headshunt",
+            "Run level from the headshunt onto the tray. At the lower stop, reverse onto the fixed south berth.",
+        )
+        + plan(
+            study,
+            options["east-inline-up"],
+            415,
+            "Lift on the Up main",
+            "Follow the accepted Up rail at the top dock. Continue south under the existing curve at the lower dock.",
+        )
+        + plan(
+            study,
+            options["east-offset-ramp"],
+            794,
+            "Direct ramp · fails grade",
+            "This approach drops 8.8 mm at 2% with eased ends. The offset upper dock needs a 130 mm drop.",
+        )
+        + label(
+            45,
+            728,
+            "Grey · accepted R13   Green · moving tray   Dashed purple · approach   Blue · staging   Ochre · guide frame",
+            "small",
+        ),
+        description="Compare a level extension beyond the R13 headshunt, a lift on the accepted Up tangent, and the rejected ramp to the offset lift.",
     )
