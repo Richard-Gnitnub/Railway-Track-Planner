@@ -1,5 +1,7 @@
 # PB-008 — Maryport room incline
 
+For a concentrated alternative to an around-room route, see the [south-east oval and approach study](PB-007-maryport-se-helix.md).
+
 Maryport can gain **169 mm on one door-clear run** at a 2% grade. A single full lap gains 199 mm at the same grade and crosses the doorway. Reaching the example 270 mm rise at 2% or less takes two laps in the drawn corridor. The two-lap option passes the grade test at 1.33%, with two levels of track through the doorway.
 
 ![Maryport room plan showing the proposed open run, full-lap connection, door sweep and relative incline profiles](../../playbook/assets/room-incline.svg)

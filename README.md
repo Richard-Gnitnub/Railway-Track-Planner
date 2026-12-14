@@ -15,6 +15,7 @@ Railway Track Planner keeps a model railway’s accepted geometry in version-con
 | Track arrangement playbook | Eight Futers studies and five Minories arrangements | Compare track centres, swept body clearance, standing lengths, staging depth and shared turnout routes. [Futers arrangements](docs/playbooks/PB-002-three-point.md#compare-the-futers-arrangements) · [Minories permutations](docs/playbooks/PB-001-minories-permutations.md) |
 | Birmingham Moor Street | Five curved arrangements | Compare push-pull working, locomotive release, a short bay, and two ways to model the wagon lift. [Moor Street options](docs/playbooks/PB-006-moor-street-variants.md) |
 | Helices and Maryport room incline | Grade and footprint compared | Four single-track helices, a two-track helix and three R13 room routes. The two-lap room route fits the grade trial. The doorway still needs a height survey. [Helix options](docs/playbooks/PB-007-helices.md) · [Maryport incline](docs/playbooks/PB-008-room-incline.md) |
+| Maryport south-east oval | Three approaches checked | The separate cassette feed passes the nominal clearance trial by 1.5 mm. The live main-line approaches remain provisional. [Worked study](docs/playbooks/PB-007-maryport-se-helix.md) · [Download clearance checker](playbook/assets/maryport-se-helix.html) |
 | Project skills | Available | [Maryport skills review](docs/skills-review.md) · [Git scope](.agents/skills/railway-git-scope/SKILL.md) |
 
 ## Maryport R13 nominal operation
@@ -60,6 +61,10 @@ Fisherrow’s 50 mm centres leave 10.4 mm between the swept test bodies. The 110
 ![Four single-track helix options with their footprints, running grades and deck spacing](playbook/assets/single-track-helix.svg)
 
 [Single- and two-track examples](docs/playbooks/PB-007-helices.md)
+
+![Three matched Maryport plans and profiles comparing a separate cassette feed and two main-line approaches to the south-east oval helix](playbook/assets/maryport-se-helix.svg)
+
+[South-east oval study](docs/playbooks/PB-007-maryport-se-helix.md) · [Download the offline clearance checker](playbook/assets/maryport-se-helix.html)
 
 ![Maryport room plan and incline options showing the doorway and the consequences of taking one or two laps](playbook/assets/room-incline.svg)
 

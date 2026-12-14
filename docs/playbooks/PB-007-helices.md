@@ -55,3 +55,5 @@ Assign the outer road to uphill trains when the approach routes permit it. Two o
 4. **Fit the detailed geometry.** Record the mouth positions, bearings, railhead heights, grade limits and obstruction envelopes. Use these datums for the detailed TrackTemplate drawings and CAD.
 
 Regenerate the drawings with `.venv/bin/python playbook/helix_comparison.py`. Add `--check` to verify both committed SVGs.
+
+The [worked Maryport south-east oval](PB-007-maryport-se-helix.md) tests three approaches against the accepted R13 board outline. Its interactive checker compares stock and support heights at the closest passes.
