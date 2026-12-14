@@ -20,6 +20,7 @@ Railway Track Planner keeps a model railway’s accepted geometry in version-con
 | Maryport full-train elevator | Level transfer and staging access studied | A 1,250 mm usable tray carries the reference train 285 mm between stacked roads. The upper road is an independent cassette feed. [Elevator study](docs/playbooks/PB-009-maryport-train-elevator.md) |
 | Maryport wall-side transfers | Viewing well protected | Compare under-shelf lifts with wall-side circles and ovals. The checker shows the extent of each helix projection and checks the lift berths. [Wall-side study](docs/playbooks/PB-010-maryport-wall-transfers.md) |
 | Maryport east lift feed | Two level connections screened | The headshunt extension avoids new joints in the mains. The checker compares it with an in-line Up-main lift, a steep ramp and the existing door insert. [East lift connection](docs/playbooks/PB-010-maryport-wall-transfers.md#connect-the-east-lift-to-r13) |
+| Maryport east coastal shelf | 500 mm shelf trial | Compare single- and double-track seafront scenes on the same widened shelf. Both keep the twin-track lift on the east straight. [Coastal shelf study](docs/playbooks/PB-010-maryport-wall-transfers.md#widen-the-east-shelf-for-the-coastal-pair) |
 | Project skills | Available | [Maryport skills review](docs/skills-review.md) · [Git scope](.agents/skills/railway-git-scope/SKILL.md) |
 
 ## Maryport R13 nominal operation
@@ -89,6 +90,10 @@ Fisherrow’s 50 mm centres leave 10.4 mm between the swept test bodies. The 110
 ![East wall lift connections over the fixed R13 plan, comparing headshunt extension, Up-main lift and rejected ramp](playbook/assets/maryport-east-lift-r13.svg)
 
 [East lift connection study](docs/playbooks/PB-010-maryport-wall-transfers.md#connect-the-east-lift-to-r13) · [Try the headshunt feed in the checker](playbook/assets/maryport-wall-routes.html#east-headshunt-connection)
+
+![Wider east shelf plan and section with seafront double track in front of a cliff and the hidden lift behind](playbook/assets/maryport-coastal-shelf.svg)
+
+[Double-track coast](playbook/assets/maryport-wall-routes.html#east-coastal-shelf-500) · [Single-track coast](playbook/assets/maryport-wall-routes.html#east-coastal-shelf-500-single)
 
 ## Run locally
 

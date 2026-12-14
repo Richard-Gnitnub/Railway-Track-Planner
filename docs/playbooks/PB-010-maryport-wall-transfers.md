@@ -4,7 +4,7 @@ Keep the Maryport viewing well free of tracks, staging and cassettes. The new li
 
 ![Matched-scale Maryport R13 plans comparing a west-wall elevator, the R600 helix and the longer oval](../../playbook/assets/maryport-wall-routes.svg)
 
-Open the [offline wall-side checker](../../playbook/assets/maryport-wall-routes.html). Switch between east lift connections, elevators and helices. Each option shows the fixed shelf, viewing well, trial footprint and the checks for that position.
+Open the [offline wall-side checker](../../playbook/assets/maryport-wall-routes.html). Switch between the east coastal shelf, east lift connections, elevators and helices. Each option shows the fixed shelf, viewing well, trial footprint and the checks for that position.
 
 ## Fit a train elevator beneath the shelf
 
@@ -39,6 +39,34 @@ The preferred link **extends the open end of the existing headshunt**. Move the 
 | [Reuse the north-east door insert](../../playbook/assets/maryport-wall-routes.html#east-door-insert) | The existing Up and Down spans carry 833.1 mm and 881.8 mm of rail. A full reference train with allowance needs 1,193.6 mm. The insert still has to be removed to open the door. |
 
 Both level connections are planning proposals. Survey the underside, board opening, adjacent stock, staging reach and protection before building either arrangement. Use TrackTemplate for the detailed geometry.
+
+## Widen the east shelf for the coastal pair
+
+Widen the straight east shelf from **450 to 500 mm** in the coastal proposal. Keep the wall edge fixed and move the scenic fascia **50 mm** towards the viewing well. The full-width panel runs from y = 1,050 to 2,325 mm. The widening tapers from y = 925 mm and back to the accepted edge at y = 2,450 mm. The proposal overlay preserves the accepted R13 board and track records. [Coastal shelf in the checker](../../playbook/assets/maryport-wall-routes.html#east-coastal-shelf-500)
+
+![Maryport plan and cross-section showing the wider east shelf, seafront pair, fixed cliff and hidden train lift](../../playbook/assets/maryport-coastal-shelf.svg)
+
+| At y = 1,695 mm | Accepted edge | Widened trial |
+| --- | ---: | ---: |
+| Shelf depth | 450 mm | 500 mm |
+| Cross-aisle width between fascias | 1,807.4 mm | 1,757.4 mm |
+| Space from fascia to the nearest stock envelope on the proposed scenic track | 23 mm | 73 mm |
+
+The width comparison uses a 27 mm half-width for the trial stock. The visible tracks run on a gentle curve at **60 mm centres**. The seafront side has space for a sea wall and a strip of water. The fixed cliff sits between the visible pair and the **52.5 mm** centres of the straight hidden pair. The proposed extension stays about **319 mm** short of the door sweep in plan. Keep the supports within the existing footprint if the as-built frame can carry the overhang.
+
+The 1,240 mm hidden tray fits the shared 1,286 mm accepted tangent, leaving about **46 mm** of straight in total beyond its ends. The north and south junctions therefore need space beyond the shared straight. The drawn blue rails test the coastal scene only. At each end the roads alternate Up, Down, Up, Down from the fascia to the wall. Splitting both mains into those pairs with separate flat routes needs a crossing or a different throat arrangement. Fit both throats before counting the coastal pair as a bypass. Keep the approximate **400 mm** drop as a trial until the lower roads are fitted.
+
+The wider edge also increases horizontal reach. At the section shown, the far side of stock on the outer hidden road would be about **400 mm** from the fascia, beyond the **350 mm** recovery trial. Make the cliff or its roof removable and verify an actual recovery route before the scenic face is fixed. At the hidden pair's existing centres, two 27 mm trial half-widths overlap by 1.5 mm. Check real stock before planning to load both roads at once.
+
+### Single-track alternative inspired by Avalanche Alley
+
+Near Parton the Cumbrian Coast Line follows the sea wall on the single-track section known as Avalanche Alley. The model option uses that arrangement for the visible scene, with the twin-track lift behind the cliff. [Railway and Canal Historical Society route notes](https://www.rchs.org.uk/wp-content/uploads/2017/01/RCHS-NW-GROUP-2016-RAIL-TOUR-NOTES-final.pdf#page=12)
+
+![Matched plan and shelf section showing one visible line by the water and the same two hidden lift roads](../../playbook/assets/maryport-coastal-single.svg)
+
+On the same **500 mm** shelf, keep the cliff-side scenic road and use the space vacated by the foreground road for the shore and sea wall. At the comparison section, the available width outside the stock envelope rises from **73 to 133 mm**. The fixed cliff, door clearance and two hidden lift roads retain their trial positions. [Single-track coastal option in the checker](../../playbook/assets/maryport-wall-routes.html#east-coastal-shelf-500-single)
+
+The single coastal route takes one train at a time. Hold an opposing train at its approach until the first one clears the route. The ends need a route into the single line from the relevant main and a way back onto the correct main. The throat work still has to establish turnout positions, any crossover or crossing, and stopping space before the single line can serve as the bypass.
 
 ## Measure what each helix puts into the well
 
