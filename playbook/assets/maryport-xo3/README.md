@@ -1,6 +1,6 @@
 # Maryport XO3 study assets
 
-Use these files with the [worked example](../../maryport-xo3-worked-example.md) and [full crossover fit](../../maryport-xo3-full-fit.md).
+Use these files with the [worked example](../../maryport-xo3-worked-example.md), [full crossover fit](../../maryport-xo3-full-fit.md) and [timbering chapter](../../timbering.md).
 
 | Asset | Use |
 | --- | --- |
@@ -11,6 +11,8 @@ Use these files with the [worked example](../../maryport-xo3-worked-example.md) 
 | [Full fit diagram](full-fit.svg) | Inspect the whole crossover, the common yard host and the measured overlap at the frozen yard cut. |
 | [Full fit record](full-fit.json) | Compare native branch and host fits, settings, connector cuts, the raised-track assumption and export hashes. |
 | [Full fit overlay](full-fit-overlay.dxf) | Import the trial centreline layers and frozen comparison lines into Templot. Templot imported 3,919 shapes. |
+| [Crossover timbering diagram](timbering-overlay.svg) | See the two native turnout timber sets against frozen R13, with three overlaps highlighted. |
+| [Timber overlap record](timbering-overlay.json) | Read the measured timber-body intersections, DXF precision and pinned source hashes. |
 
 The DXF is a cropped reference at the original room coordinates. Import at 100% with zero shifts. No background track segment is translated, scaled or refitted. Templot5 5.62.a imported all 5,010 LINE entities. Its first shape readback ran from (1092.000, 235.000) to (1091.650, 235.000), matching the DXF coordinates. The toe and cut marks identify distinct datums. The file contains no construction rail template.
 
