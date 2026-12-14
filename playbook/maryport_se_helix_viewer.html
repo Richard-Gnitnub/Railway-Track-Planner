@@ -15,6 +15,7 @@ svg text{font:13px system-ui,sans-serif;fill:var(--ink)} svg .note{font-size:11.
 #cassette-comparison{margin:0 0 16px}#cassette-comparison table{min-width:570px}th small,td small{display:block;color:var(--muted);font-weight:400}
 .tablewrap:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 #access-study{margin:0 0 16px}.study-controls{display:flex;flex-wrap:wrap;gap:10px 14px;margin-bottom:12px}.study-controls label{flex:1 1 180px}.study-controls label[hidden],.legend[hidden]{display:none}.study-controls input[aria-invalid="true"]{border-color:var(--bad)}#support-table table{min-width:460px}.jump{background:#f0f1e7;border:1px solid #819184;border-radius:6px;color:var(--teal);font:inherit;font-weight:650;padding:7px 12px;cursor:pointer}.jump:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#circle-comparison{margin:0 0 16px}#circle-comparison table{min-width:670px}#circle-support-table table{min-width:360px}#circle-stage-table table{min-width:540px}.circle-axis{display:block;margin-top:13px}.view-top{margin-top:1rem}.circle-select{margin-top:.65rem}
 @media(max-width:1020px){.views{grid-template-columns:1fr 1fr}.controls{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:740px){main{padding:18px 13px}.views{grid-template-columns:1fr}.controls{grid-template-columns:repeat(2,1fr)}.controls label:first-child{grid-column:1/-1}.summary{grid-template-columns:1fr}}
 </style>
@@ -23,15 +24,16 @@ svg text{font:13px system-ui,sans-serif;fill:var(--ink)} svg .note{font-size:11.
 <h1>Maryport R13 · south-east helix approaches</h1>
 <p class="lead" id="core-description">R600 oval running north–south</p>
 <div class="controls" role="group" aria-label="Clearance assumptions">
-<label>Upper approach<select id="option"><option value="cassette">Separate upper cassette road</option><option value="live">Short east Up-main approach</option><option value="wall">Long wall-side Down-main approach</option></select></label>
+<label>Study<select id="option"><option value="cassette">Oval · separate upper cassette road</option><option value="live">Oval · short east Up-main approach</option><option value="wall">Oval · long wall-side Down-main approach</option><option value="circles">South-east circular comparison</option></select></label>
 <label>Upper mouth below R13 (mm)<input id="mouth" type="number" min="0" max="350" step="any" value="115" required aria-describedby="input-error"></label>
 <label>R13 railhead to underside (mm)<input id="board" type="number" min="0" max="150" step="any" value="40" required aria-describedby="input-error"></label>
 <label>New deck stack (mm)<input id="stack" type="number" min="0" max="50" step="any" value="12" required aria-describedby="input-error"></label>
 <label>Stock height (mm)<input id="stock" type="number" min="1" max="160" step="any" value="70" required aria-describedby="input-error"></label>
 <label>Extra allowance (mm)<input id="reserve" type="number" min="0" max="35" step="any" value="5" required aria-describedby="input-error"></label>
 </div>
-<p class="tip">R13 railhead is the 0 mm trial datum. Change the inputs to test your stock, board underside or brackets. Select a clearance row to locate it.</p>
+<p class="tip">R13 railhead is the 0 mm trial datum. Change the inputs to test your stock, board underside or brackets.</p>
 <p class="input-error" id="input-error" role="status" hidden></p>
+<div id="oval-page">
 <div class="summary" id="summary" aria-live="polite"></div>
 <section class="card" id="cassette-comparison" aria-labelledby="cassette-heading">
 <h2 id="cassette-heading">Cassette clearance options</h2>
@@ -91,12 +93,57 @@ svg text{font:13px system-ui,sans-serif;fill:var(--ink)} svg .note{font-size:11.
 <p>The existing board underside is a trial obstruction across the accepted board outline. Measure the lowest actual support, joint or wiring and model any continuous opening before fitting track. The 27 mm half-width trial represents the earlier long vehicle on R600. A measured vehicle and finished support drawing are needed to certify the fit.</p>
 <p class="foot">Accepted R13 source SHA-256 <span class="data" id="sha"></span>. Overlay only. Approaches use tangent arcs or straights and 300 mm linear vertical easements. Clearance uses a nominal sampled review at 3 mm maximum station intervals. Any live takeoff needs detailed turnout geometry, fouling checks and TrackTemplate drawings.</p>
 </section>
+</div>
+<div id="circular-page" hidden>
+<section class="card" id="circle-comparison" aria-labelledby="circle-heading">
+<h2 id="circle-heading">South-east circular comparisons</h2>
+<p class="sub">Independent feeds and lower staging trials over fixed R13. The grade target is 2.00% and the reach limit below is a trial dimension.</p>
+<div class="study-controls" role="group" aria-label="Circular study settings">
+<label>Working reach from fascia (mm)<input id="circle-reach" type="number" min="0" max="2000" step="any" value="350" required aria-describedby="circle-error"></label>
+<label>Measured R13 rail height above floor (mm)<input id="circle-floor" type="number" min="1" max="3500" step="any" placeholder="Optional" aria-describedby="circle-error"></label>
+</div>
+<p class="input-error" id="circle-error" role="status" hidden></p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Scrollable circular comparison">
+<table><thead><tr><th scope="col">Circle</th><th scope="col">Core grade</th><th scope="col">Vertical margin</th><th scope="col">Far-side staging reach</th></tr></thead><tbody id="circle-rows"></tbody></table>
+</div>
+<p class="tip" id="circle-note" style="margin-top:.85rem" aria-live="polite"></p>
+</section>
+<div class="views">
+<section class="card" id="circle-plan-card">
+<h2>Room plan</h2><p class="sub" id="circle-plan-note"></p>
+<div class="study-controls" role="group" aria-label="Circular plan view">
+<label>Show on plan<select id="circle-layer"><option value="supports">Support positions</option><option value="staging">Lower staging access</option><option value="drawer">Draw-out tray trial</option><option value="clearance">Vertical clearance point</option></select></label>
+<label id="circle-track-label" hidden>Developed profile<select id="circle-track"></select></label>
+</div>
+<svg id="circle-plan" class="graph" viewBox="0 0 560 565" role="img" aria-label="Maryport room plan showing the selected circular helix and reserved access positions"></svg>
+<div class="legend"><span style="--swatch:#7e8980">R13 centreline</span><span style="--swatch:#13645b">Helix</span><span style="--swatch:#9c4c2d">Upper lead</span><span style="--swatch:#345d87">Lower lead</span><span style="--swatch:#5a527e">Trial posts</span></div>
+</section>
+<section class="card">
+<h2>Developed profile and access</h2><p class="sub" id="circle-profile-note">A separate view of the selected track. The vertical scale is exaggerated.</p>
+<svg id="circle-profile" class="graph" viewBox="0 0 650 350" role="img" aria-label="Proposed circular helix railhead profile and fixed R13 underside intervals"></svg>
+<div class="tablewrap" id="circle-stage-table" tabindex="0" role="region" aria-label="Scrollable lower staging dimensions">
+<table><thead><tr><th scope="col">Lower staging</th><th scope="col">Usable</th><th scope="col">Far-side reach</th><th scope="col">Railhead</th></tr></thead><tbody id="circle-stage-rows"></tbody></table>
+</div>
+<p class="tip circle-axis" id="circle-stage-note"></p>
+<div class="tablewrap" id="circle-support-table" tabindex="0" role="region" aria-label="Scrollable circular support coordinates">
+<table><thead><tr><th scope="col">Position on plan</th><th scope="col">Coordinates (mm)</th><th scope="col">Plan clearance</th></tr></thead><tbody id="circle-support-rows"></tbody></table>
+</div>
+<p class="tip circle-axis" id="circle-support-note" aria-live="polite"></p>
+</section>
+</div>
+<section class="card notes">
+<h2>Site checks</h2>
+<p>Plan clearances reserve space for stock, a working reach and supports. Survey actual legs, floor access and the lowest local brackets. Confirm grade performance, alignment, load and deflection before building. Railhead heights use fixed R13 as the datum.</p>
+<p class="foot">Accepted R13 source SHA-256 <span class="data" id="circle-sha"></span>. The projections and clearance values describe the planning trial.</p>
+</section>
+</div>
 </main>
 <script id="data" type="application/json">@DATA@</script>
 <script>
 const data=JSON.parse(document.querySelector("#data").textContent);
 const get=id=>document.getElementById(id);
 const cassetteOptions=data.cassette_options;
+const circularStudy=data.circular_study??{};
 const C={ink:"#20342f",line:"#dce2d6",base:"#7e8980",teal:"#13645b",blue:"#345d87",copper:"#9c4c2d",ok:"#12624e",bad:"#992d29",board:"#957c67"};
 const floorInfo = {
   cassette:{
@@ -119,6 +166,9 @@ let selected=null;
 let cassetteId="original";
 let renderedMode;
 let selectedSupport=null;
+let circleId="r750";
+let selectedCircleTrack=0;
+let selectedCircleSupport=null;
 const path=(points,f)=>"M "+points.map(p=>f(p).map(v=>v.toFixed(2)).join(",")).join(" L ");
 const stroke=(d,color,width=2,extra="")=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" '+extra+'/>';
 const text=(x,y,v,k="",anchor="start")=>'<text x="'+x+'" y="'+y+'" class="'+k+'" text-anchor="'+anchor+'">'+v+'</text>';
@@ -149,22 +199,25 @@ function getValue(){
     mouthField.value=cassetteMouth;
   }
   mouthField.disabled=mode!=="cassette";
-  const error=get("input-error");
-  const invalid=inputs.filter(field=>!field.disabled&&!field.validity.valid);
-  for(const field of inputs)field.setAttribute("aria-invalid",String(invalid.includes(field)));
+  const values=validInputs(inputs,"input-error");
+  if(!values)return null;
+  const shift=mode==="cassette"?-values.mouth-p.mouth:0;
+  return {mode,p,shift,...values,preset,
+          footprint:preset?.footprint_mm??data.shape,coreRun:preset?.core_run_mm??data.core_run,
+          rise:preset?.rise_mm??data.core_rise,grade:preset?.grade_percent??data.grade};
+}
+function validInputs(fields,errorId){
+  const error=get(errorId);
+  const invalid=fields.filter(field=>!field.disabled&&!field.validity.valid);
+  for(const field of fields)field.setAttribute("aria-invalid",String(invalid.includes(field)));
   error.hidden=!invalid.length;
   if(invalid.length){
     const field=invalid[0];
-    const label=field.labels[0].textContent;
-    error.textContent="Set "+label+" from "+field.min+" to "+field.max+". Results show the last valid settings.";
+    error.textContent="Set "+field.labels[0].textContent+" from "+field.min+" to "+field.max+". Results show the last valid settings.";
     return null;
   }
   error.textContent="";
-  const {mouth,board,stack,stock,reserve}=Object.fromEntries(inputs.map(field=>[field.id,field.valueAsNumber]));
-  const shift=mode==="cassette"?-mouth-p.mouth:0;
-  return {mode,p,shift,board,stack,stock,reserve,preset,
-          footprint:preset?.footprint_mm??data.shape,coreRun:preset?.core_run_mm??data.core_run,
-          rise:preset?.rise_mm??data.core_rise,grade:preset?.grade_percent??data.grade};
+  return Object.fromEntries(fields.map(field=>[field.id,field.valueAsNumber]));
 }
 function calculations({p,shift,board,stack,stock,reserve,mode}){
   const need=stock+reserve;
@@ -396,7 +449,7 @@ function drawPlan(v, active,overlay){
   g.push(stroke("M 76,542 h 73 M 76,538 v 8 M 149,538 v 8",C.ink,1.15),text(157,546,"500 mm","axis"));
   get("plan").innerHTML=g.join("");
 }
-function drawProfile(v, active, result){
+function drawProfile(v, active, result, target="profile"){
   const {p,shift,board}=v;
   const x0=62,x1=615,y0=35,y1=291;
   const start=-p.length, end=p.lower.at(-1)[2], zMin=Math.floor((p.lower.at(-1)[3]+shift-45)/50)*50;
@@ -408,7 +461,7 @@ function drawProfile(v, active, result){
     out.push(stroke("M "+x0+" "+y(z)+" H "+x1,z===0?"#78867c":C.line,1),
              text(x0-10,y(z)+4,z===0?"0":z+"","axis","end"));
   }
-  const lap=v.coreRun/3;
+  const lap=v.coreRun/(v.turns??3);
   for(const [s,t] of [[0,"Upper mouth"],[lap,"Lap 1"],[2*lap,"Lap 2"],[v.coreRun,"Lower mouth"]]){
     out.push(stroke("M "+x(s)+" "+y0+" V "+y1,C.line,1,polarStyle),
              text(x(s),y1+20,t,"axis","middle"));
@@ -419,16 +472,18 @@ function drawProfile(v, active, result){
   }
   out.push(stroke(path(p.upper,f),C.copper,3),stroke(path(p.core,f),C.teal,3),
            stroke(path(p.lower,f),C.blue,3));
-  const pz=active.point[3]+shift;
-  const xx=x(active.point[2]), yy=y(pz), top=y(active.lid);
-  const color=active.room>=result.need?C.ok:C.bad;
-  out.push(stroke("M "+xx+" "+yy+" V "+top,color,2),dot(xx,yy,color,5));
-  const tm=(top+yy)/2;
-  const align=xx>x1-100?"end":"start";
-  out.push(text(xx+(align==="end"?-12:12),tm-5,fmt(active.room)+" mm","pole",align));
+  if(active){
+    const pz=active.point[3]+shift;
+    const xx=x(active.point[2]), yy=y(pz), top=y(active.lid);
+    const color=active.room>=result.need?C.ok:C.bad;
+    out.push(stroke("M "+xx+" "+yy+" V "+top,color,2),dot(xx,yy,color,5));
+    const tm=(top+yy)/2;
+    const align=xx>x1-100?"end":"start";
+    out.push(text(xx+(align==="end"?-12:12),tm-5,fmt(active.room)+" mm","pole",align));
+  }
   out.push(text(x0,18,"Railhead height relative to R13 (mm)","note"),
            text(x1,333,((end-start)/1000).toFixed(2)+" m developed route","note","end"));
-  get("profile").innerHTML=out.join("");
+  get(target).innerHTML=out.join("");
 }
 function drawCassetteComparison(v){
   const table=get("cassette-rows");
@@ -464,7 +519,216 @@ function drawCassetteComparison(v){
   const manual=v.stack===v.preset.stack_mm?"":" Current view uses a custom "+fmt(v.stack)+" mm deck stack.";
   get("cassette-note").textContent=v.preset.description+manual;
 }
+function circleTrackTrial(track, v){
+  const p=track.route;
+  if(!p)return {track,p,point:null,margin:null};
+  const shift=-v.mouth-p.mouth;
+  const roof=[...p.upper_board,...p.board].sort((a,b)=>b.max_z-a.max_z)[0];
+  const closest=Object.values(p.local).sort((a,b)=>a.pitch-b.pitch)[0];
+  const clearance=[
+    roof?{room:-roof.max_z-shift-v.board,point:roof.point,lid:-v.board,label:"R13 shelf overlap"}:null,
+    closest?{room:closest.pitch-v.stack,point:closest.a[3]<closest.b[3]?closest.a:closest.b,
+      lid:Math.max(closest.a[3],closest.b[3])+shift-v.stack,label:"New deck overlap"}:null
+  ].filter(Boolean);
+  const point=clearance.sort((a,b)=>a.room-b.room)[0]??null;
+  return {track,p,shift,point,margin:point?point.room-v.stock-v.reserve:null};
+}
+function circleComparison(v){
+  const trials=Object.entries(circularStudy).map(([id,course])=>{
+    const checks=course.tracks.map(track=>circleTrackTrial(track,v));
+    const margins=checks.map(check=>check.margin).filter(Number.isFinite);
+    const grades=course.tracks.map(track=>track.grade_percent);
+    const reaches=(course.access?.staging??[]).map(stage=>stage.far_side_reach_mm).filter(Number.isFinite);
+    const pairPitch=course.paired?.min_cross_level_pitch_mm;
+    const pairedMargin=Number.isFinite(pairPitch)?pairPitch-v.stack-v.stock-v.reserve:null;
+    const margin=margins.length===checks.length?Math.min(...margins,pairedMargin??Infinity):null;
+    return {id,course,checks,grades,margin,pairedMargin,reach:reaches.length?Math.max(...reaches):null};
+  });
+  const table=get("circle-rows"),focused=document.activeElement?.dataset.circle;
+  const reading=(value,format)=>value===null?"Unresolved":format(value);
+  table.innerHTML=trials.map(({id,course,grades,margin,reach})=>{
+    const active=id===circleId;
+    return "<tr class='"+(active?"active":"")+"'><th scope='row'><button data-circle='"+escapeHtml(id)+
+      "' aria-pressed='"+active+"'>"+escapeHtml(course.label)+"</button><small>Ø "+
+      dimension(2*course.deck_radius)+" mm</small></th><td class='"+(grades.some(g=>g>2.0001)?"fail":"pass")+"'>"+
+      grades.map(grade=>grade.toFixed(2)+"%").join(" / ")+"</td><td class='"+(margin<0?"fail":"caution")+"'>"+
+      reading(margin,value=>signed(value)+" mm")+"</td><td class='"+(reach>v["circle-reach"]?"fail":"caution")+"'>"+
+      reading(reach,value=>fmt(value)+" mm")+"</td></tr>";
+  }).join("");
+  for(const button of table.querySelectorAll("button"))button.addEventListener("click",()=>setLocation("circles",button.dataset.circle));
+  if(focused)table.querySelector('[data-circle="'+focused+'"]')?.focus({preventScroll:true});
+  return trials.find(trial=>trial.id===circleId);
+}
+function drawCirclePlan(course, check){
+  const map=([x,y])=>[75+x*.146,40+(3340-y)*.146];
+  const f=data.features;
+  const layer=get("circle-layer").value;
+  const [cx,cy]=map(course.centre);
+  function outline(r){return "M "+(cx-r)+" "+cy+" a "+r+" "+r+" 0 1 0 "+(2*r)+
+                          " 0 a "+r+" "+r+" 0 1 0 "+(-2*r)+" 0 Z";}
+  const answer=[polygon(f.ROOM,map,"#f9f8ed","#9ca799"),
+    polygon(f["FIXED-BOARD"],map,"#edf0e5"),polygon(f["NE-LIFT-OUT"],map,"#d8e1d0"),
+    polygon(f["NE-DOOR-SWING"],map,"#ead3c2","#ba876b"),polygon(f.PLATFORM,map,"#dcd4bc"),
+    '<path d="'+outline(course.deck_radius*.146)+' '+outline(course.inner_deck_radius*.146)+
+      '" fill="#b6d7c4" opacity=".8" fill-rule="evenodd"/>',stroke(path(f.FASCIA,map),"#a7afa3",1)];
+  for(const line of Object.values(data.tracks))answer.push(stroke(path(line,map),C.base,1));
+  if(layer==="drawer"&&course.drawer?.sweep_polygon){
+    answer.push(polygon(course.drawer.sweep_polygon,map,"#d4e9e8",planColours.tray),
+      polygon(course.drawer.open_polygon,map,"#a9d0d4",planColours.tray));
+  }
+  for(const track of course.tracks){
+    const p=track.route;
+    const chosen=track===check.track;
+    const r=track.radius*.146;
+    answer.push(stroke(outline(r),C.teal,chosen?2.7:1.65));
+    if(p?.upper?.length)answer.push(stroke(path(p.upper,map),C.copper,chosen?2.5:1.65));
+    if(p?.lower?.length)answer.push(stroke(path(p.lower,map),C.blue,chosen?2.5:1.65));
+  }
+  if(layer==="supports"){
+    for(const post of course.access?.supports??[]){
+      if(post.shoe)answer.push(polygon(post.shoe,map,planColours.shoe));
+      answer.push(polygon(post.footprint,map,planColours.post));
+    }
+    const selected=(course.access?.supports??[]).find(post=>post.id===selectedCircleSupport);
+    const failed=course.access?.failed_case;
+    if(selected){
+      const [x,y]=map(selected.center);
+      answer.push('<circle cx="'+x+'" cy="'+y+'" r="8" fill="none" stroke="'+planColours.post+'" stroke-width="2"/>',
+        text(x+10,y-8,escapeHtml(selected.id),"pole"));
+    }else if(failed&&failed.id===selectedCircleSupport){
+      answer.push(polygon(failed.shoe,map,"#dba89b",planColours.bad));
+    }
+  }
+  if(layer==="staging"){
+    for(const stage of course.access?.staging??[]){
+      if(stage.fascia_point&&stage.reach_point){
+        answer.push(stroke(path([stage.fascia_point,stage.reach_point],map),planColours.tray,2.5,'stroke-dasharray="4 3"'));
+      }
+    }
+  }
+  if(check.p){
+    const high=check.p.mouth_xy, low=check.p.lower_mouth_xy??high;
+    const shared=Math.hypot(high[0]-low[0],high[1]-low[1])<1;
+    answer.push(dot(...map(high),C.copper,4));
+    if(!shared)answer.push(dot(...map(low),C.blue,4));
+    const [xh,yh]=map(high),[xl,yl]=map(low);
+    answer.push(text(xh+7,yh-9,shared?"Stacked mouths":"Upper mouth","note"));
+    if(!shared)answer.push(text(xl-7,yl-9,"Lower mouth","note","end"));
+  }
+  if(layer==="clearance"&&check.point){
+    const [x,y]=map(check.point.point);
+    answer.push('<circle cx="'+x+'" cy="'+y+'" r="8" fill="none" stroke="#8f392c" stroke-width="2"/>');
+    if(course.paired?.limiting_points?.length===2){
+      answer.push(stroke(path(course.paired.limiting_points,map),planColours.bad,1.65,'stroke-dasharray="3 3"'));
+    }
+  }
+  answer.push(text(75,27,"North up · room 2,750 × 3,340 mm","note"),
+              stroke("M 76,542 h 73 M 76,538 v 8 M 149,538 v 8",C.ink,1.15),text(157,546,"500 mm","axis"));
+  get("circle-plan").innerHTML=answer.join("");
+}
+function circleStageSummary(course, v){
+  const supportLayer=get("circle-layer").value==="supports";
+  const access=course.access;
+  const stages=access?.staging??[];
+  const stageRailhead=stage=>stage.railhead_mm-v.mouth-
+    (course.tracks[0].route?.mouth??-data.defaults.mouth_below_r13_mm);
+  get("circle-stage-rows").innerHTML=stages.map(stage=>{
+    const rail=stageRailhead(stage);
+    const relativeFloor=rail+v["circle-floor"];
+    const floor=Number.isFinite(relativeFloor)?"<small class='"+(relativeFloor<0?"fail":"")+"'>"+
+      fmt(Math.abs(relativeFloor))+" mm "+(relativeFloor<0?"below":"above")+" floor</small>":"";
+    const margin=v["circle-reach"]-stage.far_side_reach_mm;
+    const direct=stage.direct_frontage!==false;
+    return "<tr><th scope='row'>"+escapeHtml(stage.label)+"</th><td>"+fmt(stage.usable_mm)+
+      " mm</td><td class='"+(margin<0||!direct?"fail":"caution")+"'>"+fmt(stage.far_side_reach_mm)+" mm<small>"+
+      (direct?signed(margin)+" mm reach margin":"Frontage breaks along the road")+"</small></td><td>"+
+      fmt(rail)+" mm relative to R13"+floor+"</td></tr>";
+  }).join("");
+  get("circle-stage-table").hidden=!stages.length;
+  let note=stages.length?"The fixed shelf trial gives "+fmt(Math.min(...stages.map(stage=>-v.board-stageRailhead(stage))))+
+      " mm above the lower rail. Reach includes the trial stock envelope.":"Lower staging access is unresolved for this route.";
+  const drawer=course.drawer;
+  if(get("circle-layer").value==="drawer"&&drawer){
+    note=drawer.note??note;
+    if(Number.isFinite(drawer.travel_mm))note+=" "+fmt(drawer.travel_mm)+" mm trial draw · "+
+        signed(drawer.behind_fascia_mm)+" mm fascia clearance · "+signed(drawer.opposite_fascia_gap_mm)+" mm opposite fascia gap.";
+    if(Number.isFinite(drawer.deck_opening_mm)&&!note.includes("above the moving railhead"))
+      note+=" At the 12 mm stack, "+fmt(drawer.deck_opening_mm)+" mm under the helix over the tray.";
+    if(drawer.post_conflicts?.length)note+=" Post conflicts: "+drawer.post_conflicts.join(", ")+".";
+    if(drawer.door_sweep_overlap&&!note.toLowerCase().includes("door"))note+=" The tray crosses the modelled door sweep.";
+    if(Number.isFinite(drawer.reserved_projection_gap_mm))note+=" With the tray out, "+
+      signed(drawer.reserved_projection_gap_mm)+" mm to the conflicting projection in plan.";
+  }
+  get("circle-stage-note").textContent=note;
+  const supports=access?.supports??[];
+  get("circle-support-table").hidden=!supportLayer||!supports.length;
+  get("circle-support-note").hidden=!supportLayer;
+  if(!supportLayer||!supports.length){
+    get("circle-support-note").textContent=supportLayer?"Support positions remain unresolved for this case.":"";
+    return;
+  }
+  const active=document.activeElement?.dataset.circularSupport;
+  const options=[...supports,...(access.failed_case?[access.failed_case]:[])];
+  get("circle-support-rows").innerHTML=options.map(post=>{
+    const state=post.id===selectedCircleSupport;
+    const gap=post.clearance_mm??Math.min(post.support_clearance_mm,post.shoe_clearance_mm);
+    const coord=post.center?post.center.map(fmt).join(", "):"Trial shoe intrusion";
+    return "<tr class='"+(state?"active":"")+"'><th scope='row'><button data-circular-support='"+escapeHtml(post.id)+
+      "' aria-pressed='"+state+"'>"+escapeHtml(post.id)+"</button></th><td>"+coord+"</td><td class='"+
+      (gap<0?"fail":"caution")+"'>"+signed(gap)+" mm</td></tr>";
+  }).join("");
+  for(const button of get("circle-support-rows").querySelectorAll("button")){
+    button.addEventListener("click",()=>{selectedCircleSupport=button.dataset.circularSupport;refreshCircles();});
+  }
+  if(active)get("circle-support-rows").querySelector('[data-circular-support="'+active+'"]')?.focus({preventScroll:true});
+  const gap=access.max_bearing_gap_mm;
+  get("circle-support-note").textContent="Positions reserve space in plan. "+(Number.isFinite(gap)?
+    "The longest gap between bearing positions is "+fmt(gap)+" mm along the circular road.":"");
+}
+function refreshCircles(){
+  const mouthField=get("mouth");
+  if(mouthField.disabled)mouthField.value=cassetteMouth;
+  mouthField.disabled=false;
+  const shared=validInputs(inputs,"input-error");
+  const local=validInputs([get("circle-reach"),get("circle-floor")],"circle-error");
+  if(!shared||!local)return;
+  const v={...shared,...local};
+  const selected=circleComparison(v);
+  if(!selected)return;
+  const {course,checks,margin,grades}=selected;
+  const trackSelect=get("circle-track");
+  get("circle-track-label").hidden=checks.length<2;
+  if(trackSelect.dataset.case!==circleId){
+    trackSelect.innerHTML=checks.map(({track},index)=>'<option value="'+index+'">'+escapeHtml(track.label)+"</option>").join("");
+    trackSelect.dataset.case=circleId;
+  }
+  trackSelect.value=selectedCircleTrack;
+  const check=checks[selectedCircleTrack]??checks[0];
+  const reasons=[];
+  if(grades.some(grade=>grade>2.0001))reasons.push("Over the 2.00% grade target.");
+  if(margin!==null&&margin<0)reasons.push("Vertical clearance shortfall at the selected settings.");
+  if(selected.reach!==null&&selected.reach>v["circle-reach"])reasons.push("Staging exceeds the trial reach.");
+  if(course.access?.staging?.some(stage=>stage.direct_frontage===false))reasons.push("The staging frontage breaks along the road.");
+  get("circle-note").textContent=[course.note,...reasons].filter(Boolean).join(" ");
+  get("core-description").textContent="Circular helices · "+course.label+" · Ø "+dimension(course.deck_radius*2)+" mm deck";
+  get("circle-plan-note").textContent="Trial supports and staging positions are measured from the room’s west and south walls.";
+  const paired=selected.pairedMargin===null?"":" Cross-level paired margin "+signed(selected.pairedMargin)+
+    " mm. Minimum plan spacing "+fmt(course.paired.min_plan_centres_mm)+" mm.";
+  get("circle-profile-note").textContent=(check.point?check.track.label+" · "+fmt(check.track.pitch_mm)+
+    " mm lap pitch · "+check.point.label+" · "+signed(check.margin)+" mm margin.":
+    "Developed clearance remains unresolved for this route.")+paired;
+  const profile=get("circle-profile");
+  profile.hidden=!check.p;
+  if(check.p){
+    const coreRun=check.p.core.at(-1)[2];
+    drawProfile({p:check.p,shift:check.shift,board:v.board,coreRun,turns:check.track.turns},check.point,
+      {need:v.stock+v.reserve},"circle-profile");
+  }
+  circleStageSummary(course,v);
+  drawCirclePlan(course,check);
+}
 function refresh(){
+  if(get("option").value==="circles")return refreshCircles();
   const v=getValue();
   if(!v)return;
   const result=calculations(v);
@@ -512,11 +776,21 @@ function refresh(){
   drawProfile(v,active,result);
 }
 get("sha").textContent=data.source;
+get("circle-sha").textContent=data.source;
+const hasCircles=Object.hasOwn(circularStudy,"r750");
+get("option").querySelector('[value="circles"]').hidden=!hasCircles;
 function openModeFromHash(){
   const token=location.hash.slice(1);
-  const [name,id]=token.startsWith("cassette-")?["cassette",token.slice(9)]:[token];
-  const mode=Object.hasOwn(data.options,name)?name:"cassette";
+  const [name,id]=token.startsWith("cassette-")?["cassette",token.slice(9)]:
+      token.startsWith("circles-")?["circles",token.slice(8)]:[token];
+  const mode=(name==="circles"&&hasCircles)||Object.hasOwn(data.options,name)?name:"cassette";
   const next=Object.hasOwn(cassetteOptions,id)?id:"original";
+  const nextCircle=Object.hasOwn(circularStudy,id)?id:"r750";
+  if(mode==="circles"&&nextCircle!==circleId){
+    circleId=nextCircle;
+    selectedCircleTrack=0;
+    selectedCircleSupport=null;
+  }
   if(mode!==renderedMode||(mode==="cassette"&&next!==cassetteId))selected=null;
   if(mode==="cassette"&&(mode!==renderedMode||next!==cassetteId)){
     get("stack").value=cassetteOptions[next].stack_mm;
@@ -526,20 +800,29 @@ function openModeFromHash(){
   }
   renderedMode=mode;
   get("option").value=mode;
+  get("oval-page").hidden=mode==="circles";
+  get("circular-page").hidden=mode!=="circles";
   get("cassette-comparison").hidden=mode!=="cassette";
   refresh();
 }
 function setLocation(mode,id){
-  const hash=mode==="cassette"&&id!=="original"?"cassette-"+id:mode;
+  const hash=mode==="cassette"&&id!=="original"?"cassette-"+id:mode==="circles"&&id?"circles-"+id:mode;
   if(location.hash==="#"+hash)openModeFromHash();
   else location.hash=hash;
 }
 for(const field of inputs)field.addEventListener("input",refresh);
 for(const field of accessFields)field.addEventListener("input",refresh);
+for(const key of ["circle-reach","circle-floor"])get(key).addEventListener("input",refresh);
+get("circle-layer").addEventListener("change",refresh);
+get("circle-track").addEventListener("change",()=>{
+  selectedCircleTrack=Number(get("circle-track").value);
+  refreshCircles();
+});
 get("study-view").addEventListener("change",refresh);
 get("show-plan").addEventListener("click",()=>get("plan-card").scrollIntoView({block:"nearest"}));
 get("option").addEventListener("change",()=>{
-  setLocation(get("option").value,cassetteId);
+  const mode=get("option").value;
+  setLocation(mode,mode==="circles"?circleId:cassetteId);
 });
 window.addEventListener("hashchange",openModeFromHash);
 openModeFromHash();

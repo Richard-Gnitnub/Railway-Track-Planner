@@ -432,3 +432,104 @@ def support_access_svg(trial: dict) -> str:
             "shows the existing shelf, lower railhead, reach and tray movement."
         ),
     )
+
+
+def circular_access_svg(trial: dict) -> str:
+    """Draw equivalent ground plans for the four south-east circle trials."""
+    features = trial["features"]
+    s = 0.078
+    card_width = 292
+    parts = []
+    for i, case in enumerate(trial["circular_study"].values()):
+        left = 31 + 304 * i
+        map_left = left + (card_width - 2750 * s) / 2
+
+        def coordinates(point: Sequence[float]) -> tuple[float, float]:
+            return map_left + point[0] * s, 185 + (3340 - point[1]) * s
+
+        cx, cy = coordinates(case["centre"])
+        r1, r2 = case["inner_deck_radius"] * s, case["deck_radius"] * s
+        centres = []
+        for track in case["tracks"]:
+            radius = track["radius"] * s
+            centres.append(
+                f'<circle cx="{cx:.2f}" cy="{cy:.2f}" r="{radius:.2f}" fill="none" '
+                f'stroke="{TEAL}" stroke-width="1.8"/>'
+            )
+        parts.extend(
+            (
+                panel(left, 109, card_width, 459),
+                label(left + 14, 143, case["label"], "label"),
+                label(left + 14, 165, f"Ø {2 * case['deck_radius']:,.0f} mm deck", "small"),
+                filled(features["ROOM"], coordinates, "#faf8ef", "#a3b0a0"),
+                filled(features["FIXED-BOARD"], coordinates, "#e9ede1"),
+                filled(features["NE-LIFT-OUT"], coordinates, "#d4dfcd"),
+                filled(features["NE-DOOR-SWING"], coordinates, "#e9d2be", "#bc896d"),
+                rail(path(features["FASCIA"], coordinates), "#a5ae9e", 0.9),
+                f'<path d="{capsule(cx, cy, 0, r2)} {capsule(cx, cy, 0, r1)}" '
+                'fill="#b2d5c3" fill-rule="evenodd" opacity=".9"/>',
+                *(
+                    rail(path(points, coordinates), FIXED_TRACK, 0.7)
+                    for points in trial["tracks"].values()
+                ),
+                *centres,
+            )
+        )
+        for track in case["tracks"]:
+            route = track["route"]
+            for key, colour in (("upper", COPPER), ("lower", BLUE)):
+                parts.append(rail(path(route[key], coordinates), colour, 1.6))
+            for point, colour in ((route["mouth_xy"], COPPER), (route["lower_mouth_xy"], BLUE)):
+                x, y = coordinates(point)
+                parts.append(dot(round(x), round(y), colour, 3))
+        for support in case["access"]["supports"]:
+            parts.append(filled(support["footprint"], coordinates, "#dcb37f", "#795627"))
+        grades = " / ".join(f"{track['grade_percent']:.2f}%" for track in case["tracks"])
+        reach = max(
+            (stage["far_side_reach_mm"] for stage in case["access"]["staging"]), default=None
+        )
+        reach_text = (
+            f"{reach:.0f} mm to far side of stock"
+            if reach is not None
+            else "Fixed reach needs a stage fit"
+        )
+        tray_text = (
+            "Draw-out screen passes"
+            if case["drawer"]["clear"]
+            else "Draw-out screen flags an obstruction"
+        )
+        parts.extend(
+            (
+                label(left + 14, 485, f"Core grade · {grades}", "label"),
+                label(left + 14, 512, reach_text, "small"),
+                label(left + 14, 537, tray_text, "small"),
+            )
+        )
+    for x, colour, caption in (
+        (38, FIXED_TRACK, "R13 track and shelf"),
+        (243, COPPER, "Upper lead"),
+        (389, TEAL, "Circle and track"),
+        (569, BLUE, "Lower lead and staging"),
+        (793, "#795627", "Trial post footprint"),
+    ):
+        parts.extend((rail(f"M {x} 594 h 24", colour, 2), label(x + 32, 599, caption, "small")))
+    parts.append(
+        label(
+            38,
+            624,
+            "Matched north-up plans · 50 mm south setback · 50 mm east for the singles, 60 mm for the pair",
+            "small",
+        )
+    )
+    return document(
+        1260,
+        642,
+        "Maryport R13 · circular helix access",
+        "Four south-east trials · earlier circular grades and diameters · proposed lower leads and supports",
+        "".join(parts),
+        description=(
+            "Four comparable Maryport room plans show the single-track R600, R750 and R950 circles "
+            "and the R750/R810 twin-track circle. Existing track is grey, with proposed upper leads, "
+            "lower staging and inboard support reservations."
+        ),
+    )

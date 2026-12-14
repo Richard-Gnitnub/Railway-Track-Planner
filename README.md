@@ -16,6 +16,7 @@ Railway Track Planner keeps a model railway’s accepted geometry in version-con
 | Birmingham Moor Street | Five curved arrangements | Compare push-pull working, locomotive release, a short bay, and two ways to model the wagon lift. [Moor Street options](docs/playbooks/PB-006-moor-street-variants.md) |
 | Helices and Maryport room incline | Grade and footprint compared | Four single-track helices, a two-track helix and three R13 room routes. The two-lap room route fits the grade trial. The doorway still needs a height survey. [Helix options](docs/playbooks/PB-007-helices.md) · [Maryport incline](docs/playbooks/PB-008-room-incline.md) |
 | Maryport south-east oval | Clearance, support positions and staging access compared | The longer 95 mm oval keeps the 2% grade and leaves 5.9 mm nominal margin. Its support layout and two access options are ready to survey. [Support and access study](docs/playbooks/PB-007-maryport-se-helix.md#support-the-longer-oval-and-reach-the-lower-staging) · [Download clearance checker](playbook/assets/maryport-se-helix.html) |
+| Maryport circular helix trials | Four south-east candidates compared | The R750 single fits the 2% grade and the 350 mm staging reach trials. The R950 and twin circle need different east-side access. [Circular support and access](docs/playbooks/PB-007-maryport-circular-access.md) |
 | Project skills | Available | [Maryport skills review](docs/skills-review.md) · [Git scope](.agents/skills/railway-git-scope/SKILL.md) |
 
 ## Maryport R13 nominal operation
