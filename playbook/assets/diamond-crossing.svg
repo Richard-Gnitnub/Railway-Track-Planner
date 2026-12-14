@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 512" role="img" aria-labelledby="title description">
+<title id="title">Where the four diamond crossings sit</title>
+<desc id="description">Where the four diamond crossings sit. Gauge lines shown in plan. Two roads continue through one another. Original schematic without construction dimensions.</desc>
+<style>
+    text {font-family: 'DejaVu Sans', 'Liberation Sans', sans-serif; fill: #20342f}
+    .title {font-size: 40px; font-weight: 700; letter-spacing: -1px}
+    .subtitle {font-size: 18px; fill: #42564d}
+    .heading {font-size: 23px; font-weight: 700}
+    .label {font-size: 17px; font-weight: 600}
+    .note {font-size: 15px; fill: #42564d}
+    .small {font-size: 13px; fill: #42564d}
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 Z" fill="context-stroke"/></marker></defs>
+<rect width="1200" height="512" fill="#f8f5ec"/>
+<text x="44" y="58" class="title" text-anchor="start">Where the four diamond crossings sit</text>
+<text x="45" y="87" class="subtitle" text-anchor="start">Gauge lines shown in plan. Two roads continue through one another.</text>
+<g transform="translate(44 111)"><rect x="0" y="0" width="1112" height="377" rx="16" fill="#fffdf6" stroke="#dbdfd0"/><path d="M 70 166 H 1042 M 70 242 H 1042" fill="none" stroke="#20342f" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/><text x="70" y="148" class="note" text-anchor="start">Road 1</text><text x="815" y="49" class="note" text-anchor="start">Road 2</text><path d="M 320 261.90 L 792 63.66" fill="none" stroke="#11665c" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 320 344.34 L 792 146.10" fill="none" stroke="#11665c" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="367" cy="242" r="6" fill="#a64b2e"/><circle cx="745" cy="166" r="6" fill="#a64b2e"/><circle cx="548" cy="166" r="6" fill="#20342f"/><circle cx="564" cy="242" r="6" fill="#20342f"/><path d="M 367 242 L 299 289 H 160" fill="none" stroke="#a64b2e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="150" y="294" class="label" text-anchor="end">V-crossing</text><path d="M 745 166 L 808 117 H 911" fill="none" stroke="#a64b2e" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="923" y="122" class="label" text-anchor="start">V-crossing</text><path d="M 548 166 V 123" fill="none" stroke="#42564d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="548" y="110" class="label" text-anchor="middle">K-crossing</text><path d="M 564 242 V 280" fill="none" stroke="#42564d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="564" y="301" class="label" text-anchor="middle">K-crossing</text></g>
+</svg>

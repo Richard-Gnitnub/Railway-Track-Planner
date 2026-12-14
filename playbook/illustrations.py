@@ -1,6 +1,7 @@
 """Generate the original planning schematics with the Python standard library."""
 
 from html import escape
+from math import atan, cos, degrees, hypot, pi
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -390,9 +391,230 @@ def configurations() -> None:
     )
 
 
+def track_slew() -> None:
+    run_mm = 320
+    offset_mm = 10
+    start_x, end_x = 90, 1018
+    base_y, rise = 248, 104
+
+    def plot_x(station_mm: int) -> float:
+        return start_x + (end_x - start_x) * station_mm / run_mm
+
+    body = [
+        panel(0, 0, 1112, 335),
+        rail(f"M 36 {base_y} H 1076 M 36 {base_y - rise} H 1076", LINE, 1.3, dash="4 5"),
+        rail(f"M 36 {base_y} H {start_x} M {end_x} {base_y - rise} H 1076", INK, 4),
+        label(36, 236, "Near approach", "note"),
+        label(1076, 109, "Far approach", "note", "end"),
+        label(1076, 133, f"+{offset_mm} mm", "note", "end"),
+        label(1076, 236, "0 mm", "note", "end"),
+    ]
+    for station in (0, 80, 240, run_mm):
+        x = round(plot_x(station))
+        body.extend(
+            (
+                rail(f"M {x} 91 V 270", LINE, 1.3, dash="4 5"),
+                label(x, 292, f"{station}", "note", "middle"),
+            )
+        )
+    for length, colour, dash, legend_x in (
+        (run_mm, TEAL, "", 94),
+        (run_mm // 2, COPPER, "8 6", 570),
+    ):
+        start = (run_mm - length) // 2
+        points = []
+        for station in range(0, run_mm + 1, 4):
+            fraction = min(1.0, max(0.0, (station - start) / length))
+            y = base_y - rise * (1 - cos(pi * fraction)) / 2
+            points.append(f"{plot_x(station):.2f},{y:.2f}")
+        minimum_radius = 2 * length**2 / (pi**2 * offset_mm)
+        body.extend(
+            (
+                rail(f"M {legend_x - 58} 37 H {legend_x - 12}", colour, 4, dash=dash),
+                label(
+                    legend_x,
+                    43,
+                    f"{length} mm slew · min. radius ≈ {minimum_radius:,.0f} mm",
+                    "note",
+                ),
+                rail("M " + " L ".join(points), colour, 4, dash=dash),
+                dot(round(plot_x(start)), base_y, colour),
+                dot(round(plot_x(start + length)), base_y - rise, colour),
+            )
+        )
+    body.append(label(554, 317, "Distance along approach direction (mm)", "small", "middle"))
+    write(
+        "track-slew.svg",
+        1200,
+        471,
+        "Same 10 mm slew, different radii",
+        "Both centre-lines meet the same fixed approaches and headings. Sideways offset exaggerated.",
+        group(44, 111, "".join(body)),
+    )
+
+
+def timber_equalising() -> None:
+    ratio = 7.10
+    vee_angle = degrees(atan(1 / ratio))
+    half_angle = vee_angle / 2
+    cards = (
+        ("Square-on", 0.0, "Square to the main leg"),
+        ("Equalised at the vee", half_angle, f"{half_angle:.1f}° off square to each leg"),
+        ("Angled-on", vee_angle, "Square to the turnout leg"),
+    )
+    body = []
+    for index, (title, skew, note) in enumerate(cards):
+        body.append(
+            group(
+                44 + 377 * index,
+                112,
+                "".join(
+                    (
+                        panel(0, 0, 358, 207),
+                        label(22, 35, title, "heading"),
+                        label(22, 60, f"{skew:.1f}° from square-on", "note"),
+                        '<rect x="177" y="77" width="13" height="92" rx="3" '
+                        f'fill="#ead0ba" stroke="{COPPER}" stroke-width="1.6" '
+                        f'transform="rotate({-skew:.5f} 183.5 123)"/>',
+                        rail("M 31 139 H 324", INK, 3),
+                        rail(f"M 31 139 L 324 {139 - (324 - 31) / ratio:.4f}", TEAL, 3),
+                        label(22, 189, note, "label"),
+                    )
+                ),
+            )
+        )
+    body.extend(
+        (
+            rail("M 46 355 H 77", INK, 3),
+            label(87, 360, "Main leg", "note"),
+            rail("M 186 355 H 217", TEAL, 3),
+            label(227, 360, "Turnout leg", "note"),
+            rail("M 348 355 H 379", COPPER, 4),
+            label(389, 360, "Timber axis", "note"),
+        )
+    )
+    write(
+        "timbering-equalising.svg",
+        1200,
+        383,
+        "What equalising a timber angle means",
+        f"Straight 1:{ratio:.2f} RAM vee with an {vee_angle:.1f}° included angle.",
+        "".join(body),
+    )
+
+
+def diamond_crossing() -> None:
+    centre_x, centre_y = 556, 204
+    half_gauge, slope = 38, 0.42
+    upper, lower = centre_y - half_gauge, centre_y + half_gauge
+    diagonal_offset = half_gauge * hypot(1, slope)
+    left, right = 320, 792
+
+    def diagonal_y(x: int, offset: float) -> float:
+        return centre_y - slope * (x - centre_x) + offset
+
+    def intersection_x(y: int, offset: float) -> int:
+        return round(centre_x + (centre_y + offset - y) / slope)
+
+    left_vee = intersection_x(lower, -diagonal_offset)
+    right_vee = intersection_x(upper, diagonal_offset)
+    upper_k = intersection_x(upper, -diagonal_offset)
+    lower_k = intersection_x(lower, diagonal_offset)
+    body = [
+        panel(0, 0, 1112, 377),
+        rail(f"M 70 {upper} H 1042 M 70 {lower} H 1042", INK, 3.7),
+        label(70, 148, "Road 1", "note"),
+        label(815, 49, "Road 2", "note"),
+    ]
+    for offset in (-diagonal_offset, diagonal_offset):
+        body.append(
+            rail(
+                f"M {left} {diagonal_y(left, offset):.2f} "
+                f"L {right} {diagonal_y(right, offset):.2f}",
+                TEAL,
+                3.7,
+            )
+        )
+    body.extend(
+        (
+            dot(left_vee, lower, COPPER, 6),
+            dot(right_vee, upper, COPPER, 6),
+            dot(upper_k, upper, INK, 6),
+            dot(lower_k, lower, INK, 6),
+            rail(f"M {left_vee} {lower} L 299 289 H 160", COPPER, 1.4),
+            label(150, 294, "V-crossing", anchor="end"),
+            rail(f"M {right_vee} {upper} L 808 117 H 911", COPPER, 1.4),
+            label(923, 122, "V-crossing"),
+            rail(f"M {upper_k} {upper} V 123", MUTED, 1.4),
+            label(upper_k, 110, "K-crossing", anchor="middle"),
+            rail(f"M {lower_k} {lower} V 280", MUTED, 1.4),
+            label(lower_k, 301, "K-crossing", anchor="middle"),
+        )
+    )
+    write(
+        "diamond-crossing.svg",
+        1200,
+        512,
+        "Where the four diamond crossings sit",
+        "Gauge lines shown in plan. Two roads continue through one another.",
+        group(44, 111, "".join(body)),
+    )
+
+
+def crossing_gauges() -> None:
+    vee, wing, check, running = 230, 313, 817, 900
+    rail_heads = (
+        (vee - 68, vee, "Vee", INK),
+        (wing, wing + 68, "Wing rail", TEAL),
+        (check - 68, check, "Check rail", TEAL),
+        (running, running + 68, "Running rail", INK),
+    )
+    body = [panel(0, 0, 1112, 343)]
+    for left, right, name, colour in rail_heads:
+        body.extend(
+            (
+                f'<rect x="{left}" y="62" width="{right - left}" height="35" rx="3" fill="{colour}"/>',
+                label((left + right) // 2, 47, name, anchor="middle"),
+            )
+        )
+    for face, depth in ((vee, 308), (wing, 208), (check, 258), (running, 308)):
+        body.append(rail(f"M {face} 101 V {depth}", "#a9b1a1", 1.2, dash="4 5"))
+
+    spans = (
+        (vee, wing, 158, "Crossing flangeway", COPPER),
+        (check, running, 158, "Check-rail gap", COPPER),
+        (wing, check, 208, "Check span", TEAL),
+        (vee, check, 258, "Check gauge", INK),
+        (vee, running, 308, "Track gauge", INK),
+    )
+    for start, end, y, name, colour in spans:
+        body.extend(
+            (
+                rail(
+                    f"M {start} {y} H {end} M {start} {y - 5} v 10 M {end} {y - 5} v 10",
+                    colour,
+                    1.8,
+                ),
+                label((start + end) // 2, y - 10, name, "note", "middle"),
+            )
+        )
+    write(
+        "crossing-gauges.svg",
+        1200,
+        478,
+        "Five distances across one crossing road",
+        "Railhead faces across a V-crossing. Gaps exaggerated for clarity.",
+        group(44, 111, "".join(body)),
+    )
+
+
 if __name__ == "__main__":
     ASSETS.mkdir(exist_ok=True)
     anatomy()
     curving()
     crossing_types()
     configurations()
+    track_slew()
+    timber_equalising()
+    diamond_crossing()
+    crossing_gauges()

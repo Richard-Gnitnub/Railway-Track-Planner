@@ -8,10 +8,11 @@ Copy this schedule for each throat or crossover. Use model-space units consisten
 | --- | --- |
 | Accepted plan revision and drawing frame | |
 | Scale, nominal gauge and complete wheel-and-track standard | |
+| Limiting wheelsets, rail section and chair system | |
 | Fixed running lines, adjacent track centres and interface bearings | |
 | Board joints, supports, doorways and access under the layout | |
 | Minimum radius by route and restrictions on reverse curvature | |
-| Longest coach, wagon or locomotive, coupled train length and clearances | |
+| Limiting vehicles, body and pivot dimensions, coupled train length and clearances | |
 | Required platform, siding and headshunt clear lengths | |
 
 ## Trace the required moves
@@ -32,12 +33,16 @@ Keep the fixed roads, controlling stock and move schedule the same. Change one p
 | --- | --- | --- |
 | Turnout ID, toe and two exit datums | | |
 | Hand, facing and switch family/size | | |
+| Switch entry angle, lead length and actual or virtual lead datum | | |
 | Crossing ratio and RAM/CLM convention | | |
 | Regular, generic, curviform or parallel vee | | |
+| Diamond V and K angles or added slip/tandem route, when applicable | | |
 | Main-road curvature and minimum travelled radius | | |
+| End positions and tangents, spacing through curves or transitions | | |
 | Opposite bends, intervening length and coupled-stock result | | |
 | Worst swept clearance and least usable train length | | |
 | Switch drive, turnout support and board-joint fit | | |
+| Check gauge, flangeway, check span and working check-face coverage | | |
 | Checks outstanding or reason rejected | | |
 
-Before adopting an arrangement, trace the move you expect to fail. Try a prohibited normal-to-branch movement, a train fouling a reversal or two simultaneous trains using the same route. Save the template, the move list, the radius and clearance results, and a plan of the fitted footprint together. Use the [configuration examples](configurations.md) and [modelling verification matrix](modelling-adaptations.md) to pick further checks.
+Before adopting an arrangement, trace the move you expect to fail. Try a prohibited normal-to-branch movement, a train fouling a reversal or two simultaneous trains using the same route. Hand TrackTemplate the accepted drawing frame, fixed datums, routes, candidate parameters and limiting stock. Save the returned drawing, measured joins, minimum radii, swept clearances and fitted footprint with the move list. Use the [configuration examples](configurations.md) and [modelling verification matrix](modelling-adaptations.md) to pick further checks.

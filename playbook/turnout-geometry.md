@@ -1,6 +1,6 @@
 # Turnout geometry
 
-A turnout has a common approach and two onward routes. The switch selects the route. The closure rails lead towards the V-crossing, where a rail of the turnout road crosses a rail of the main road. The main road is the reference route for describing the turnout, even where that road curves. A plan can represent these two paths as centrelines, with the detailed rail geometry carried by the track template. [Templot Companion turnout basics](https://85a.uk/templot/companion/making_a_start.php)
+A turnout has a common approach and two onward routes. The switch selects the route. The closure rails lead towards the V-crossing, where a rail of the turnout road crosses a rail of the main road. The main road is the reference route for describing the turnout, even where that road curves. The plan carries the route centrelines. TrackTemplate develops the detailed rail geometry and construction drawings. [Templot Companion turnout basics](https://85a.uk/templot/companion/making_a_start.php)
 
 ## Read the turnout from the toe
 
@@ -39,6 +39,18 @@ Templot uses RAM by default. Keep the convention attached to a number taken from
 
 **Measurement example.** Draw two straight gauge-line tangents from a common fine point. If one line is 10 mm away measured perpendicular to the other at a station 70 mm along the other, the crossing is 1 in 7 RAM. Its included angle is **8.130°**. A 10 mm total separation measured at 70 mm along the bisector instead gives 1 in 7 CLM and **8.171°**. The same printed number can therefore set a different angle and lead. [Martin Wynne on crossing-angle measurement](https://85a.uk/templot/archive/topics/topic_359.php)
 
+### Switch form and toe deflection
+
+| Switch form | Diverging blade alignment on a straight host |
+| --- | --- |
+| Straight | Straight from toe to the heel datum. |
+| Semi-curved, such as REA | Straight through the tapered section, then curved at the switch radius to the heel. |
+| Curved, such as later GWR flexible switches | Curved from the toe through the taper to the heel. |
+
+The closure curve meets the switch tangentially at the heel. A **natural turnout** uses the same radius on both sides of that join in a curved or semi-curved switch. The loose-heel or flexible description identifies how the blade moves. Some straight switches use flexible blades. [Templot Companion, switch forms](https://85a.uk/templot/companion/real_track.php) · [Martin Wynne, straight switches with flexible blades](https://85a.uk/templot/archive/topics/topic_1225.php)
+
+Check the stock against the toe deflection as well as the closure radius. Templot illustrates a three-axle chassis with 68 mm between its outer axles. At the toe, its simplified estimate of centre-axle sideplay is about **0.71 mm** with the 1:24 deflection of an REA A switch, or **0.53 mm** with the 1:32 deflection of a B switch. Use the actual wheelbase, sideplay and track standard to assess stock. [Templot Companion, A or B switch?](https://85a.uk/templot/companion/a_or_b_switch.php)
+
 ## Curving the two routes
 
 ![Turnout curving schematic comparing a straight host, similar flexure and contraflexure](assets/turnout-curving.svg)
@@ -51,6 +63,12 @@ There can be several radii on one template. The **host radius** describes the ma
 - **Parallel V-crossing.** This is a regular form with a return curve beyond the crossing that brings the turnout road parallel to the main road. [Templot Companion crossing forms](https://85a.uk/templot/companion/real_track.php)
 
 In **similar flexure** the host bends towards the turnout side. In **contraflexure** it bends away from that side. Templot describes these as positive and negative curving relative to the turnout hand. For a curvature check on the plan, choose a travel direction and use a spatial sign convention such as positive for a left bend along that traversal. Reversing the travel direction reverses all curvature signs. An S-bend is a change of sign **within** one traversal. Check the full route through the switch, crossing and approach. A contraflexure regular turnout can have a sign change on the turnout road where its turnout curve hands over to the host-direction curve at the crossing. [Templot Companion on contraflexure](https://85a.uk/templot/companion/real_track.php) · [Martin Wynne’s curved-turnout example](https://85a.uk/templot/archive/topics/topic_1192.php) · [Templot example of positive main-road curving](https://85a.uk/templot/old/tut5_text.htm)
+
+### Lead and minimum radius
+
+On a straight host, keep the switch and V-crossing angle fixed and lengthen the regular crossing’s entry straight. The toe-to-vee lead gets shorter and the closure curve gets tighter. Reducing the entry length towards zero, the generic case, lengthens the lead and eases the closure curve. When fitting a fixed approach and exit, compare the lead, tightest radius and join positions and headings together. [Martin Wynne, changing closure distance](https://85a.uk/templot/archive/topics/topic_2936.php)
+
+A catalogue **substitution radius** describes a constant-radius approximation of the whole turnout road. Record the tightest travelled centreline radius on each route and the segment where it occurs. Templot's overall minimum can come from the main road in contraflexure. Report a rail gauge-face radius separately when it matters to the detail. [Martin Wynne, turnout information sheet](https://85a.uk/templot/archive/topics/topic_1102.php) · [Martin Wynne, minimum radius by route](https://85a.uk/templot/archive/topics/topic_1256.php)
 
 ## Checks before fixing a turnout position
 
