@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 722" role="img" aria-labelledby="title desc">
+  <title id="title">Three compact Futers arrangements</title>
+  <desc id="desc">Curved operating schematics. Fisherrow Yard transfers wagons between two locomotives. Ashleigh has a far-end release crossover beside its cattle dock. A Glen Bogle study combines a loop and two goods roads with a three-road traverser.</desc>
+  <style>
+    text { font-family: "DejaVu Sans", "Liberation Sans", sans-serif; fill: #20342f }
+    .title { font-size: 32px; font-weight: 700 }
+    .heading { font-size: 23px; font-weight: 700 }
+    .label { font-size: 15px; font-weight: 600 }
+    .note { font-size: 15px; fill: #42564d }
+    .card { fill: #fffdf6; stroke: #d5dccd }
+    .track, .alternate, .staging, .buffers { fill: none; stroke-linecap: round; stroke-linejoin: round }
+    .track, .alternate, .staging { stroke-width: 3.6 }
+    .track, .buffers { stroke: #20342f }
+    .alternate { stroke: #11665c }
+    .staging { stroke: #66776b; stroke-dasharray: 7 7 }
+    .buffers { stroke-width: 2.4 }
+    .points { fill: #11665c; stroke: #fffdf6; stroke-width: 1.3 }
+  </style>
+  <rect width="1100" height="722" fill="#f8f5ec"/>
+  <text x="30" y="44" class="title">Three compact Futers arrangements</text>
+  <text x="32" y="69" class="note">Schematic centre-lines. Dots mark turnouts. Dashed lines show staging or the traverser.</text>
+
+  <g transform="translate(30 89)">
+    <rect class="card" width="1040" height="179" rx="14"/>
+    <text x="22" y="34" class="heading">Fisherrow Yard</text>
+    <text x="1018" y="34" text-anchor="end" class="note">Two locomotives exchange wagons</text>
+    <path class="track" d="M 52 86 C 270 64 573 68 760 100 C 810 107 858 114 900 123 C 916 126 932 130 948 134"/>
+    <path class="track" d="M 760 100 C 702 90 665 108 610 114 C 430 133 257 104 52 122"/>
+    <path class="alternate" d="M 900 123 C 857 114 818 116 778 112 C 713 105.5 667 119 602 128"/>
+    <path class="alternate" d="M 52 160 C 242 144 432 151 602 128 C 706 114 830 139 946 168"/>
+    <path class="staging" d="M 948 134 C 967 139 984 144 1000 149"/>
+    <path class="buffers" d="M 52 80 v 12 M 52 116 v 12 M 52 154 v 12 M 948 162 l -4 12"/>
+    <circle class="points" cx="900" cy="123" r="4.5"/>
+    <circle class="points" cx="760" cy="100" r="4.5"/>
+    <circle class="points" cx="602" cy="128" r="4.5"/>
+    <text x="62" y="73" class="label">Goods 1</text>
+    <text x="62" y="110" class="label">Goods 2</text>
+    <text x="62" y="148" class="label">X · Exchange</text>
+    <text x="899" y="105" class="label">T1</text>
+    <text x="750" y="84" class="label">T2</text>
+    <text x="585" y="151" class="label">T3</text>
+    <text x="1018" y="123" text-anchor="end" class="label">C · Staging</text>
+    <text x="852" y="165" text-anchor="end" class="label">H · Loco pocket</text>
+  </g>
+
+  <g transform="translate(30 282)">
+    <rect class="card" width="1040" height="176" rx="14"/>
+    <text x="22" y="34" class="heading">Ashleigh</text>
+    <text x="1018" y="34" text-anchor="end" class="note">A release crossover beside the cattle dock</text>
+    <path class="staging" d="M 52 114 Q 107 110 158 106"/>
+    <path class="track" d="M 158 106 C 189 104 220 102 250 100 C 306 96 362 93 413 90 C 575 81 705 79 852 83 C 905 84.5 952 87 994 91"/>
+    <path class="track" d="M 250 100 C 340 94 374 63 482 58 C 557 54.5 638 55 715 57"/>
+    <path class="alternate" d="M 413 90 C 479 86 492 130 575 133 C 622 135 676 131 721 129 C 814 125 913 128 994 135"/>
+    <path class="alternate" d="M 721 129 C 778 126.5 789 81.3 852 83"/>
+    <path class="buffers" d="M 715 51 v 12 M 994 85 v 12 M 994 129 v 12"/>
+    <circle class="points" cx="250" cy="100" r="4.5"/>
+    <circle class="points" cx="413" cy="90" r="4.5"/>
+    <circle class="points" cx="721" cy="129" r="4.5"/>
+    <circle class="points" cx="852" cy="83" r="4.5"/>
+    <text x="54" y="99" class="label">C · Staging</text>
+    <text x="568" y="47" class="label">Goods siding</text>
+    <text x="586" y="107" class="label">P · Platform</text>
+    <text x="584" y="156" class="label">R · Bypass</text>
+    <text x="988" y="77" text-anchor="end" class="label">H · Release lead</text>
+    <text x="988" y="158" text-anchor="end" class="label">D · Cattle dock</text>
+  </g>
+
+  <g transform="translate(30 472)">
+    <rect class="card" width="1040" height="228" rx="14"/>
+    <text x="22" y="34" class="heading">Glen Bogle</text>
+    <text x="1018" y="34" text-anchor="end" class="note">Four-turnout study with a three-road traverser</text>
+    <rect x="51" y="70" width="133" height="71" rx="4" fill="#e8efe5" stroke="#cbd7c9"/>
+    <path class="staging" d="M 62 84 H 174 M 62 105 H 174 M 62 126 H 174"/>
+    <path class="track" d="M 184 105 C 223 100 268 96 313 94 C 491 86 690 89 867 110 C 911 115 951 122 994 130"/>
+    <path class="alternate" d="M 313 94 C 399 90 427 119 494 126 C 511 128 532 129 554 129 C 647 131 726 147 780 137 C 816 130 829 105.5 867 110"/>
+    <path class="track" d="M 554 129 C 623 130.5 664 146 730 156 C 821 170 913 170 994 187"/>
+    <path class="track" d="M 730 156 C 786 164.5 807 190 874 197 C 914 201.3 955 205 994 214"/>
+    <path class="buffers" d="M 995 124 l -2 12 M 995 181 l -2 12 M 995 208 l -2 12"/>
+    <circle class="points" cx="313" cy="94" r="4.5"/>
+    <circle class="points" cx="867" cy="110" r="4.5"/>
+    <circle class="points" cx="554" cy="129" r="4.5"/>
+    <circle class="points" cx="730" cy="156" r="4.5"/>
+    <text x="61" y="62" class="label">Traverser</text>
+    <text x="211" y="87" class="label">C · Approach</text>
+    <text x="528" y="75" class="label">P · Platform</text>
+    <text x="505" y="152" class="label">R · Bypass</text>
+    <text x="986" y="96" text-anchor="end" class="label">H · Release lead</text>
+    <text x="986" y="171" text-anchor="end" class="label">G1 · Goods</text>
+    <text x="896" y="220" text-anchor="end" class="label">G2 · Goods</text>
+  </g>
+</svg>

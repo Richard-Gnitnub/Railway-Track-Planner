@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" role="img" aria-labelledby="title description">
+  <title id="title">Two adaptations of Futers’s termini</title>
+  <desc id="description">Original curved planning schematics. East Surrey’s double-track Victoria Park has two staging approaches, a crossover and a separate pilot spur. Chris Mears’s Haymarket tram terminal uses a symmetrical fork on the centre approach. Distances and angles are illustrative.</desc>
+  <style>
+    text { font-family: 'DejaVu Sans', 'Liberation Sans', sans-serif; fill: #20342f; }
+    .title { font-size: 38px; font-weight: 700; letter-spacing: -0.8px; }
+    .heading { font-size: 25px; font-weight: 700; }
+    .label { font-size: 16px; font-weight: 600; }
+    .note { font-size: 16px; fill: #42564d; }
+    .small { font-size: 14px; fill: #42564d; }
+    .added { fill: #955626; }
+    .panel { fill: #fffdf6; stroke: #dbdfd0; }
+    .track { fill: none; stroke: #20342f; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+    .staging { stroke: #64766b; stroke-dasharray: 7 6; }
+    .boundary { fill: none; stroke: #b3bead; stroke-dasharray: 3 5; }
+    .route { stroke: #11665c; }
+    .point { fill: #11665c; stroke: #fffdf6; stroke-width: 1.4; }
+    .new-point { fill: #a86332; }
+    .stop { fill: none; stroke: #20342f; stroke-width: 2; }
+  </style>
+  <rect width="1200" height="680" fill="#f8f5ec"/>
+  <text x="44" y="55" class="title">Two adaptations of Futers’s termini</text>
+  <text x="46" y="83" class="note">Operating schematics · Distances and angles are illustrative</text>
+
+  <g transform="translate(44 108)">
+    <rect width="1112" height="255" rx="16" class="panel"/>
+    <text x="25" y="36" class="heading">Victoria Park · double-track approach</text>
+    <text x="25" y="61" class="note">East Surrey N Gauge · Extend the old pilot road into staging. Add a separate pilot spur.</text>
+    <path d="M 154 93 V 215" class="boundary"/>
+    <path d="M 54 146 C 91 146 121 146 154 145 M 54 208 C 92 208 121 205 154 201" class="track staging"/>
+    <path d="M 154 145 C 187 144 228 140 251 137 C 288 132 325 126 373 120 C 430 113 471 111 520 111 C 642 111 681 119 766 127 C 873 138 974 138 1060 138
+             M 251 137 C 296 131 328 99 397 98 H 456
+             M 520 111 C 610 111 625 78 735 83 C 858 89 969 92 1060 92
+             M 154 201 C 266 186 408 163 570 168 C 684 171 757 180 844 188 C 933 196 998 196 1060 196" class="track"/>
+    <path d="M 373 120 C 445 111 468 165 570 168" class="track route"/>
+    <path d="M 456 91 V 105 M 1060 85 V 99 M 1060 131 V 145 M 1060 189 V 203" class="stop"/>
+    <circle cx="251" cy="137" r="6" class="point new-point"/>
+    <circle cx="373" cy="120" r="6" class="point"/>
+    <circle cx="520" cy="111" r="6" class="point"/>
+    <circle cx="570" cy="168" r="6" class="point"/>
+    <text x="55" y="134" class="label">C1</text>
+    <text x="55" y="195" class="label">C2</text>
+    <text x="244" y="121" class="small added">T4</text>
+    <text x="365" y="143" class="small">T1</text>
+    <text x="513" y="95" class="small">T2</text>
+    <text x="562" y="190" class="small">T3</text>
+    <text x="397" y="86" class="label" text-anchor="middle">Pilot spur</text>
+    <text x="1059" y="80" class="label" text-anchor="end">Parcels</text>
+    <text x="1059" y="126" class="label" text-anchor="end">P2 · Two-car face</text>
+    <text x="1059" y="184" class="label" text-anchor="end">P3 · Three-car face</text>
+    <text x="25" y="237" class="small">C2 reaches P3. A crossover move from C1 to P3 also uses T3.</text>
+  </g>
+
+  <g transform="translate(44 382)">
+    <rect width="1112" height="243" rx="16" class="panel"/>
+    <text x="25" y="36" class="heading">Newcastle Haymarket · tram terminal</text>
+    <text x="25" y="61" class="note">Chris Mears · A symmetrical fork gives the centre approach access to both berths.</text>
+    <path d="M 154 85 V 205" class="boundary"/>
+    <path d="M 54 112 H 154 M 54 156 H 154 M 54 200 H 154" class="track staging"/>
+    <path d="M 154 112 H 628 C 779 112 881 93 1060 93
+             M 154 200 H 628 C 779 200 881 181 1060 181
+             M 154 156 H 320" class="track"/>
+    <path d="M 320 156 C 418 156 491 112 628 112 M 320 156 C 418 156 491 200 628 200" class="track route"/>
+    <path d="M 1060 86 V 100 M 1060 174 V 188" class="stop"/>
+    <circle cx="628" cy="112" r="6" class="point"/>
+    <circle cx="628" cy="200" r="6" class="point"/>
+    <circle cx="320" cy="156" r="6" class="point"/>
+    <text x="54" y="100" class="label">Outer lead</text>
+    <text x="54" y="143" class="label">C</text>
+    <text x="54" y="188" class="label">Outer lead</text>
+    <text x="310" y="143" class="small">T3</text>
+    <text x="627" y="97" class="small">T1</text>
+    <text x="627" y="185" class="small">T2</text>
+    <text x="1059" y="81" class="label" text-anchor="end">P1 · Tram berth</text>
+    <text x="1059" y="169" class="label" text-anchor="end">P2 · Tram berth</text>
+    <text x="25" y="226" class="small">Reverse clear of T3 on C to move a tram between P1 and P2.</text>
+  </g>
+
+  <g transform="translate(54 652)">
+    <path d="M 0 0 H 34" class="track staging"/>
+    <text x="47" y="5" class="small">Approach or staging beyond the scene</text>
+    <circle cx="351" cy="0" r="6" class="point"/>
+    <text x="365" y="5" class="small">Turnout</text>
+    <circle cx="459" cy="0" r="6" class="point new-point"/>
+    <text x="473" y="5" class="small">Added Victoria Park turnout</text>
+  </g>
+</svg>

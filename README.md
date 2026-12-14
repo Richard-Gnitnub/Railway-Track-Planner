@@ -12,7 +12,7 @@ Railway Track Planner keeps a model railway’s accepted geometry in version-con
 | Maryport XO3 native fit | Both vee forms tested | The regular 1:7.10 automatic-entry pair fits the frozen connector best. The raised-track build uses the board seam as a drawing reference. Switch and crossing detail remains open. [Illustrated fit](playbook/maryport-xo3-full-fit.md) |
 | Barrow R17 | Native source verified | Approved FreeCAD source and independent constraints retained. Planner port mapping remains open. [Barrow source](layouts/barrow/README.md) |
 | Pointwork planning playbook | Illustrated planning and build checks | Switch and crossing geometry, slews, complex formations, wheel and rail compatibility, and timbering. [Pointwork playbook](playbook/README.md) · [Timbering chapter](playbook/timbering.md) · [Worked Maryport XO3 example](playbook/maryport-xo3-worked-example.md) |
-| Track arrangement playbook | Curved Futers studies | See how Victoria Park and Newcastle Haymarket fit on gradual curves within 600 mm overall depth. [Three-turnout arrangements](docs/playbooks/PB-002-three-point.md) · [Two curved termini](docs/playbooks/PB-002-curved-terminals.md) |
+| Track arrangement playbook | Three dimensioned curved studies and five schematic studies | Compare passenger, parcels and goods workings, including Gallowgate’s concealed loco release. [Futers arrangement guide](docs/playbooks/PB-002-three-point.md#compare-the-futers-arrangements) · [Victoria Park and Haymarket](docs/playbooks/PB-002-curved-terminals.md) · [Gallowgate](docs/playbooks/PB-002-gallowgate-worked.md) |
 | Project skills | Available | [Maryport skills review](docs/skills-review.md) · [Git scope](.agents/skills/railway-git-scope/SKILL.md) |
 
 ## Maryport R13 nominal operation
@@ -40,6 +40,12 @@ Query the two operating states after setup.
 ```
 
 Use `--lift-out fitted --door open` to report the attempted-opening clashes. To query an individual insert span, add `--from-port NE-UP.east.deck --to-port NE-UP.west.deck` or use the corresponding `NE-DOWN` ports. [Maryport operating model](layouts/maryport/operations.md)
+
+## Gallowgate on a curve
+
+![Worked curved Gallowgate planning example showing the platform, bypass and concealed sector plate](playbook/assets/futers-gallowgate.svg)
+
+Three fixed turnouts serve the scene. Beyond the platform, the concealed sector plate transfers the uncoupled engine to the bypass so it can run round the standing stock. [Dimensions and movement checks](docs/playbooks/PB-002-gallowgate-worked.md) · [Other arrangements](docs/playbooks/PB-002-three-point.md#compare-the-futers-arrangements)
 
 ## Run locally
 

@@ -14,6 +14,7 @@ Use the geometry and construction checks here to choose a formation and set its 
 | [Timbering straight track, turnouts and crossovers](timbering.md) | Read sleeper spacing at a panel joint, compare equalised and other turnout timber angles, and check shared chair support against the XO3 example. |
 | [Worked Maryport XO3 comparison](maryport-xo3-worked-example.md) | Compare regular and curviform yard-side vees against an exact, fixed layout reference. |
 | [Full Maryport XO3 fit](maryport-xo3-full-fit.md) | Compare both native two-turnout assemblies and measured joins against the frozen R13 connector. |
+| [Futers track arrangements](../docs/playbooks/PB-002-three-point.md#compare-the-futers-arrangements) | Compare how pilot pockets, release roads, staging and a sector plate change the moves a compact layout can make. |
 | [Layout planning worksheet](planning-worksheet.md) | Record fixed alignment, required movements, candidate templates and the checks that decide between them. |
 
 ## Use it on a layout
