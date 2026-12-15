@@ -7,7 +7,7 @@ Railway Track Planner keeps a model railway’s accepted geometry in version-con
 | Workstream | Status | Evidence and next milestone |
 | --- | --- | --- |
 | Local editing and regression | Verified | The synthetic edit reproduces from the accepted hash and preserves fixed geometry. [Before/after evidence](docs/evidence/demo/README.md) |
-| Maryport R13 | Accepted nominal alignment | The source hash resolves to R13. The historical XO3 replay reproduced the geometry and report byte-for-byte. [Accepted state](layouts/maryport/state.json) · [Replay](layouts/maryport/historical-xo3/README.md) |
+| Maryport R13 | Accepted nominal alignment | Inspect nine track elements, eight turnout toes and the radius schedule. [Interactive plan](playbook/assets/maryport-r13-plan.html) · [Accepted state](layouts/maryport/state.json) · [Replay](layouts/maryport/historical-xo3/README.md) |
 | Maryport turnout and lift-out operation | Modelled on R13 | Eight turnout toes connect explicit routes. Both main lines cross the fitted insert with the door closed. Removing the insert blocks both spans and clears the nominal door sweep. [Review](docs/evidence/maryport-r13/README.md) |
 | Maryport XO3 native fit | Both vee forms tested | The regular 1:7.10 automatic-entry pair fits the frozen connector best. The raised-track build uses the board seam as a drawing reference. Switch and crossing detail remains open. [Illustrated fit](playbook/maryport-xo3-full-fit.md) |
 | Barrow R17 | Native source verified | Approved FreeCAD source and independent constraints retained. Planner port mapping remains open. [Barrow source](layouts/barrow/README.md) |
@@ -23,6 +23,18 @@ Railway Track Planner keeps a model railway’s accepted geometry in version-con
 | Maryport east coastal shelf | 500 mm shelf trial | Compare single- and double-track seafront scenes on the same widened shelf. Both keep the twin-track lift on the east straight. [Coastal shelf study](docs/playbooks/PB-010-maryport-wall-transfers.md#widen-the-east-shelf-for-the-coastal-pair) |
 | Maryport Class 37 and three Mk3s | North wall-side comparison | One turnout replaces XO2, with the wall-side Up to Carlisle as its main road. Compare with the previous inner approach and the double-access trial. [North-board study](docs/playbooks/PB-010-maryport-wall-transfers.md#keep-the-wall-side-road-on-the-north-board) |
 | Project skills | Available | [Maryport skills review](docs/skills-review.md) · [Git scope](.agents/skills/railway-git-scope/SKILL.md) |
+
+## Maryport R13 track plan
+
+[Download the interactive plan](playbook/assets/maryport-r13-plan.html) · [Two-sheet labelled plan (PDF)](playbook/assets/maryport-r13-labelled-plan.pdf)
+
+On GitHub, choose **Download raw file** on the HTML page. Open the saved file in a browser to use it offline. Select a road, turnout or radius to zoom to it. Try **Roads → XO3 → Crossover connector** to inspect the curve between the two turnouts. Bookmark any selection to return to it.
+
+[![Maryport R13 roads, crossovers and curve radii on the north-up room plan](playbook/assets/maryport-r13-overview.png)](playbook/assets/maryport-r13-plan.html)
+
+**Radii** lists 33 curved sections and eight straights in model millimetres. **Min** indicates the tightest radius on a variable curve. **≈** marks an estimate. The pins locate sections and may sit away from the tightest point.
+
+The accepted plan shows the doorway insert fitted and the original XO2 crossover. The coastal lift studies are separate investigations.
 
 ## Maryport R13 nominal operation
 
