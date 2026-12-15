@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maryport R13 · Interactive track plan</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f5f4ee;
+  --card: #fffefa;
+  --ink: #192f39;
+  --muted: #50646a;
+  --accent: #12695f;
+  --edge: #d4dcd5;
+  --soft: #e8f1ec;
+  --map-h: clamp(540px, calc(100dvh - 252px), 820px);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; color: var(--ink); background: var(--paper);
+  font: 15px/1.45 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+main { max-width: 1400px; margin: auto; padding: 26px clamp(16px, 4vw, 56px); }
+h1, h2, h3, p, dl, dd { margin: 0; }
+button, select, input { color: inherit; font: inherit; accent-color: var(--accent); }
+button, select { cursor: pointer; touch-action: manipulation; }
+button { border: 0; background: transparent; padding: 0; }
+button:disabled { opacity: .36; cursor: default; }
+button:hover:not(:disabled), .entry:hover { background: var(--soft); }
+:focus-visible { outline: 3px solid #248375; outline-offset: -3px; }
+header, .tools, .switches, .map-key, .entry, footer { display: flex; align-items: center; }
+header { justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 19px; }
+.eyebrow, .group-title {
+  font-size: .74rem; font-weight: 730; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted);
+}
+.eyebrow { display: flex; align-items: center; gap: 9px; color: var(--accent); }
+.eyebrow::before { content: ""; width: 29px; height: 3px; background: var(--accent); }
+h1 { font-size: clamp(2rem, 3.1vw, 2.8rem); letter-spacing: -.045em; line-height: 1.1; margin-top: 5px; }
+.meta { display: flex; gap: 26px; }
+.meta dt { font-size: .81rem; color: var(--muted); }
+.meta dd { font-weight: 650; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) clamp(361px, 33vw, 446px); gap: 16px; }
+.map-card, aside { background: var(--card); border: 1px solid var(--edge); border-radius: 15px; min-width: 0; overflow: hidden; }
+.tools, .map-key { justify-content: space-between; gap: 10px; padding: 11px 15px; }
+.tools { min-height: 61px; border-bottom: 1px solid var(--edge); }
+select, .zoom { border: 1px solid #bdccc6; border-radius: 8px; background: var(--card); }
+select { padding: 8px; font-size: .9rem; max-width: 45%; font-weight: 600; min-width: 0; }
+.switches { gap: 16px; }
+.switches label { display: flex; align-items: center; gap: 5px; font-size: .86rem; cursor: pointer; }
+.switches input { margin: 0; width: 16px; height: 16px; }
+.zoom { display: flex; overflow: hidden; }
+.zoom button { min-width: 37px; height: 35px; padding: 0 9px; font-size: 1.25rem; line-height: 1; }
+.zoom button + button { border-left: 1px solid var(--edge); }
+#fit { font-size: .84rem; font-weight: 640; }
+#plan {
+  display: block; width: 100%; height: var(--map-h); cursor: grab; touch-action: none;
+  user-select: none; background: radial-gradient(#dce3df .8px, transparent .9px) 0 0 / 15px 15px, #f9faf6;
+}
+#plan.dragging { cursor: grabbing; }
+#plan [data-pick] { cursor: pointer; }
+#plan text { pointer-events: none; }
+#plan .tag:hover rect { fill: var(--soft); stroke-width: 2; }
+#plan .toe:hover circle { stroke-width: 3; }
+#plan .hit:hover { stroke: var(--road); stroke-opacity: .18; }
+#plan .rail:hover { filter: brightness(.72); }
+.map-key { border-top: 1px solid var(--edge); color: var(--muted); font-size: .8rem; min-height: 47px; }
+#scale-bar { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+#ruler { height: 7px; border: solid var(--muted); border-width: 0 1px 2px; }
+#map-hint { text-align: right; }
+aside { display: flex; flex-direction: column; height: calc(var(--map-h) + 110px); }
+nav { display: flex; border-bottom: 1px solid var(--edge); padding: 0 11px; }
+nav button {
+  flex: 1; font-weight: 640; font-size: .94rem; color: var(--muted);
+  padding: 0 6px; height: 60px; border-bottom: 3px solid transparent;
+}
+nav button[aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+#list, #details { padding: 17px 20px 20px; overflow: auto; scrollbar-width: thin; }
+#list { flex: 1; }
+[hidden] { display: none !important; }
+.entry {
+  width: 100%; text-align: left; gap: 10px; min-height: 49px;
+  padding: 10px 3px; border-bottom: 1px solid #e1e6de;
+}
+.entry::after { content:""; width: 6px; height: 6px; flex: none; border: solid #768882; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); margin-right: 4px; }
+.entry:hover::after { border-color: var(--accent); }
+.entry .primary { flex: 1; font-weight: 560; min-width: 0; font-size: .94rem; }
+.entry .value { color: var(--muted); font-size: .85rem; }
+.entry .value.radius { color: var(--accent); font-weight: 650; }
+.entry small { display: block; color: var(--muted); font-size: .8rem; font-weight: 450; }
+.entry .marker { flex: none; width: 17px; height: 4px; border-radius: 4px; background: var(--road); }
+.entry .marker.toe { width: 11px; height: 11px; border: 2px solid var(--road); border-radius: 50%; background: white; }
+.group-title { margin: 20px 0 4px; }
+.group-title:first-child { margin-top: 0; }
+#list > p, .description { font-size: .9rem; line-height: 1.55; color: var(--muted); }
+#back { margin-bottom: 14px; color: var(--accent); font-weight: 650; font-size: .91rem; padding: 4px 5px 4px 0; }
+#details h2 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.025em; margin-bottom: 11px; }
+#details .heading { padding-left: 12px; border-left: 4px solid var(--road); }
+#details dl { margin: 15px 0; }
+#details dl div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: .91rem; }
+#details dt { color: var(--muted); }
+#details dd { font-weight: 620; text-align: right; }
+.measurement { color: var(--accent); font-size: 1.25rem; font-weight: 670; margin: 15px 0 5px; }
+footer { gap: 7px 20px; flex-wrap: wrap; justify-content: space-between; color: var(--muted); font-size: .8rem; padding: 14px 1px; }
+footer details { max-width: 100%; overflow-wrap: anywhere; }
+footer summary { cursor: pointer; font-weight: 640; }
+footer code { display: block; padding-top: 5px; }
+@media (max-width: 975px) {
+  .workspace { grid-template-columns: minmax(0, 1fr) 332px; gap: 11px; }
+  main { padding: 18px 14px; }
+  .tools { padding: 9px; }
+  .switches { gap: 8px; }
+  #list, #details { padding: 15px; }
+  .entry { gap: 8px; }
+  .entry .primary { font-size: .89rem; }
+}
+@media (max-width: 780px) {
+  :root { --map-h: clamp(345px, min(117vw, 60dvh), 665px); }
+  main { padding: 14px 10px; }
+  header { gap: 10px; margin: 0 3px 14px; }
+  h1 { font-size: 1.95rem; }
+  .meta { gap: 20px; width: 100%; }
+  .meta div { white-space: nowrap; }
+  .meta dt, .meta dd { font-size: .79rem; }
+  .workspace { grid-template-columns: 1fr; }
+  aside { height: auto; }
+  nav button { height: 48px; }
+  #list, #details { overflow: visible; }
+  .map-key { font-size: .76rem; min-height: 39px; padding: 7px 10px; }
+  .tools { min-height: 50px; flex-wrap: wrap; gap: 7px; }
+  .zoom button { min-width: 33px; height: 34px; }
+  .switches label, select { font-size: .82rem; }
+  select { max-width: calc(100% - 188px); }
+  .entry { min-height: 46px; }
+}
+@media (max-width: 380px) {
+  .tools { padding: 7px; }
+  .switches { flex: 1; justify-content: space-between; }
+  select { max-width: 100%; width: 100%; }
+  .meta { gap: 13px; flex-wrap: wrap; }
+  .meta dt, .meta dd { font-size: .74rem; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><div class="eyebrow">Railway Track Planner</div><h1>Maryport R13</h1></div>
+    <dl class="meta">
+      <div><dt>Room</dt><dd>2,750 × 3,340 mm</dd></div>
+      <div><dt>Gauge</dt><dd>OO · 16.5 mm</dd></div>
+      <div><dt>Lift-out</dt><dd>Fitted</dd></div>
+    </dl>
+  </header>
+  <noscript>Enable JavaScript to inspect this plan. The labelled PDF is also available in the repository.</noscript>
+  <div class="workspace">
+    <section class="map-card" aria-label="Accepted track plan">
+      <div class="tools">
+        <select id="plan-view" aria-label="Plan view">
+          <option value="full">Whole room</option>
+          <option value="north">Carlisle end</option>
+          <option value="south">Workington end</option>
+          <option value="west">Maryport station</option>
+          <option value="ne">North-east lift-out</option>
+          <option value="se">South-east return</option>
+          <option value="custom" disabled>Detail view</option>
+        </select>
+        <div class="switches">
+          <label><input type="checkbox" id="labels" checked>Labels</label>
+          <div class="zoom">
+            <button id="zoom-out" aria-label="Zoom out">−</button>
+            <button id="fit" title="Fit the whole room">Fit</button>
+            <button id="zoom-in" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+      </div>
+      <svg id="plan" tabindex="0" aria-label="North-up track plan. Drag or use the arrow keys to pan. Plus and minus zoom. Choose any feature in the index.">
+        <g id="geometry"></g>
+        <g id="pins"></g>
+        <g id="annotations"></g>
+        <g transform="translate(21 27)" fill="#365750" pointer-events="none">
+          <text text-anchor="middle" y="-7" font-size="11" font-weight="700">N</text>
+          <path d="M 0 -2 L 6 16 L 0 12 L -6 16 Z"/>
+        </g>
+      </svg>
+      <div class="map-key">
+        <span id="scale-bar"><span id="ruler"></span><span id="scale"></span></span>
+        <span id="map-hint">Select a line or turnout · Drag to pan</span>
+      </div>
+    </section>
+    <aside id="index" aria-label="Track index">
+      <nav aria-label="Inspect by">
+        <button id="roads" aria-pressed="true">Roads</button>
+        <button id="turnouts" aria-pressed="false">Turnouts</button>
+        <button id="radii" aria-pressed="false">Radii</button>
+      </nav>
+      <section id="list"></section>
+      <section id="details" hidden>
+        <button id="back"></button>
+        <div id="record" aria-live="polite"></div>
+      </section>
+    </aside>
+  </div>
+  <footer>
+    <span>Accepted nominal geometry · North up · All dimensions in model millimetres</span>
+    <details><summary>R13 source</summary>
+      <p>South-west room origin. The fitted lift-out carries both main lines with the door closed.</p>
+      <code>layouts/maryport/revisions/R13.json</code>
+      <code>layouts/maryport/operations-r13.json</code>
+      <code id="source"></code>
+    </details>
+  </footer>
+</main>
+<script id="plan-data" type="application/json">@DATA@</script>
+<script>
+"use strict";
+const get = id => document.getElementById(id);
+const data = JSON.parse(get("plan-data").textContent);
+const {roads, turnouts, features} = data;
+const plan = get("plan");
+const view = get("plan-view");
+const geometry = get("geometry");
+const colours = {
+  DOWN: "#263d53", UP: "#007b80", "PLATFORM-LINE": "#735391", "GOODS-SIDING": "#91622c",
+  "YARD-TANGENT": "#91622c", HEADSHUNT: "#66712b", XO1: "#b14c30", XO2: "#b14c30", XO3: "#b32650"
+};
+const order = Object.keys(colours);
+const sections = new Map();
+for (const road of order) {
+  for (const row of roads[road].radii) sections.set(row.id, {...row, road});
+}
+const presets = {
+  full: [0, 0, 2750, 3340], north: [130, 2470, 1770, 3340], south: [150, 0, 2140, 890],
+  west: [0, 495, 660, 2845], ne: [1520, 2190, 2750, 3340], se: [1660, 0, 2750, 1130]
+};
+const mapLayers = new Map();
+const format = value => value.toLocaleString("en-GB", {maximumFractionDigits: 1});
+const mm = value => format(value) + " mm";
+const title = key => roads[key].name.replace(" (nominal R13)", "");
+const radiusText = row => row.radius === null ? "Straight" :
+  (row.kind === "estimate" ? "≈R" : "R") + format(row.radius) + (row.kind === "arc" ? "" : " min");
+let category = "roads";
+let selected = "";
+let camera = {x: 1375, y: 1670, scale: 1};
+let savedFrame = presets.full;
+let savedScroll = 0;
+get("source").textContent = "SHA-256 " + data.source;
+
+function html(tag, text, className) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text) node.textContent = text;
+  return node;
+}
+
+function svg(tag, attrs, label) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+  if (label) node.textContent = label;
+  return node;
+}
+
+function roadOf(id) {
+  if (Object.hasOwn(roads, id)) return id;
+  if (Object.hasOwn(turnouts, id)) return turnouts[id].branch;
+  return sections.get(id)?.road;
+}
+
+function rowButton(key, label, value, subtitle) {
+  const button = html("button", "", "entry");
+  button.dataset.pick = key;
+  button.style.setProperty("--road", colours[roadOf(key)]);
+  const caption = html("span", label, "primary");
+  if (subtitle) caption.append(html("small", subtitle));
+  const marker = html("span", "", turnouts[key] ? "marker toe" : "marker");
+  button.append(marker, caption);
+  if (value) button.append(html("span", value, sections.has(key) ? "value radius" : "value"));
+  return button;
+}
+
+function roadButton(key) {
+  if (key.startsWith("XO")) {
+    return rowButton(key, key, mm(roads[key].length), title(key).replace(" " + key, ""));
+  }
+  return rowButton(key, title(key), mm(roads[key].length));
+}
+
+function toeButton(key) {
+  const toe = turnouts[key];
+  const branch = toe.branch === "PLATFORM-LINE" ? "Platform" : toe.branch;
+  return rowButton(key, key, null, title(toe.host) + " · " + branch);
+}
+
+function rowList(parent, name, entries) {
+  if (!entries.length) return;
+  parent.append(html("h3", name, "group-title"), ...entries);
+}
+
+function radiusRows(road) {
+  return roads[road].radii.map(row => rowButton(row.id, row.label, radiusText(row)));
+}
+
+function renderIndex() {
+  const list = get("list");
+  list.replaceChildren();
+  if (category === "roads") {
+    rowList(list, "Roads · centreline length", order.slice(0, 6).map(roadButton));
+    rowList(list, "Crossovers", order.slice(6).map(roadButton));
+  } else if (category === "turnouts") {
+    rowList(list, "Platform turnouts", ["T1", "T2"].map(toeButton));
+    rowList(list, "Crossover turnouts", Object.keys(turnouts).filter(id => id.startsWith("XO")).map(toeButton));
+  } else {
+    list.append(html("p", "Radii in mm. Min marks the tightest point on a variable curve. ≈ indicates an estimate."));
+    for (const key of order) rowList(list, title(key), radiusRows(key));
+  }
+}
+
+function facts(entries) {
+  const table = html("dl");
+  for (const [name, value] of entries) {
+    const row = html("div");
+    row.append(html("dt", name), html("dd", value));
+    table.append(row);
+  }
+  return table;
+}
+
+function renderRecord(key) {
+  const road = roadOf(key);
+  const record = get("record");
+  const section = sections.get(key);
+  const toe = turnouts[key];
+  const name = section ? section.label : toe ? key : title(key);
+  record.style.setProperty("--road", colours[road]);
+  record.replaceChildren(html("h2", name, "heading"));
+  get("back").textContent = "‹  All " + (category === "radii" ? "radii" : category);
+  if (section) {
+    const kind = {arc: "Radius", minimum: "Minimum radius", estimate: "Approx. minimum radius"};
+    const radius = section.radius ? kind[section.kind] + " " + mm(section.radius) : "Straight";
+    record.append(html("p", title(road), "description"),
+      html("p", radius, "measurement"),
+      html("p", section.note, "description"));
+    if (section.kind === "estimate" || section.kind === "minimum") {
+      record.append(html("p", "The pin locates this section. Its tightest point may lie elsewhere along it.", "description"));
+    }
+    rowList(record, "View full road", [roadButton(road)]);
+    rowList(record, "Other sections", radiusRows(road).filter(item => item.dataset.pick !== key));
+  } else if (toe) {
+    const [x, y] = toe.point;
+    record.append(html("p", "The common leg connects to either the host continuation or the diverging road.", "description"));
+    record.append(facts([["Toe east / north", format(x) + " / " + mm(y)],
+                         ["Host chainage", mm(toe.station)], ["Common leg", toe.common + " toe*"]]));
+    record.append(html("p", "*Along increasing chainage on the stored host line.", "description"));
+    if (key === "XO3-YARD") record.append(html("p", "Reaching the headshunt from XO3 requires a reversal in the goods siding.", "description"));
+    rowList(record, "Host road", [roadButton(toe.host)]);
+    rowList(record, "Diverging road", [roadButton(toe.branch)]);
+  } else {
+    record.append(facts([["Centreline length", mm(roads[road].length)]]));
+    const mates = Object.keys(turnouts).filter(id => [turnouts[id].host, turnouts[id].branch].includes(road));
+    rowList(record, "Sections · radius in mm", radiusRows(road));
+    rowList(record, "Turnouts", mates.map(toeButton));
+    if (road === "XO3") record.append(html("p", "Nominal alignment. Detailed switch and vee geometry require fitting in TrackTemplate.", "description"));
+  }
+}
+
+// The camera changes the shared transform, leaving every source vertex intact.
+function trace(points, attributes) {
+  return svg("path", {
+    d: "M" + points.map(point => point.join(" ")).join("L"),
+    "vector-effect": "non-scaling-stroke", "stroke-linecap": "round",
+    "stroke-linejoin": "round", "fill-rule": "evenodd", ...attributes
+  });
+}
+
+function buildDrawing() {
+  geometry.append(
+    trace(features.ROOM, {fill: "#fffcf4", stroke: "#809488"}),
+    trace(features["FIXED-BOARD"], {fill: "#e1e9dc", stroke: "#a2b4a2"}),
+    trace(features["NE-LIFT-OUT"], {fill: "#d1dfbf", stroke: "#839a75"}),
+    trace(features.PLATFORM, {fill: "#e1dbea", stroke: "#aa9eb8"}),
+    trace(features["PLATFORM-SHELTER"], {fill: "#b8a8c3"})
+  );
+  for (const [feature, points] of Object.entries(features)) {
+    if (feature.startsWith("SEAM-")) {
+      geometry.append(trace(points, {stroke: "#aebfaf", fill: "none", "stroke-dasharray": "3 4"}));
+    }
+  }
+  // Wider transparent paths sit under the rails so the nearer visible line wins a click.
+  for (const key of order) {
+    const line = trace(roads[key].points, {
+      fill: "none", stroke: colours[key], "pointer-events": "stroke", "data-pick": key
+    });
+    line.append(svg("title", {}, title(key)));
+    const surface = line.cloneNode(true);
+    surface.setAttribute("class", "hit");
+    surface.setAttribute("stroke", "transparent");
+    surface.setAttribute("stroke-width", 9);
+    surface.style.setProperty("--road", colours[key]);
+    geometry.append(surface);
+    line.id = "line-" + key;
+    line.setAttribute("class", "rail");
+    mapLayers.set(key, line);
+  }
+  geometry.append(...mapLayers.values());
+}
+
+function fitScale() {
+  // During a reload a hidden SVG can briefly report a zero-sized viewport.
+  return Math.min(Math.max(1, plan.clientWidth - 28) / 2750, Math.max(1, plan.clientHeight - 36) / 3340);
+}
+
+function screen([x, y]) {
+  return [
+    plan.clientWidth / 2 + (x - camera.x) * camera.scale,
+    plan.clientHeight / 2 - (y - camera.y) * camera.scale
+  ];
+}
+
+function bounds(points) {
+  const xs = points.map(point => point[0]);
+  const ys = points.map(point => point[1]);
+  return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+}
+
+function featureFrame(key) {
+  const point = sections.get(key)?.anchor ?? turnouts[key]?.point;
+  if (point) {
+    const [x, y] = point;
+    const span = sections.has(key) ? 365 : 265;
+    return [x - span, y - span, x + span, y + span];
+  }
+  const [x0, y0, x1, y1] = bounds(roads[key].points);
+  return [x0 - 120, y0 - 115, x1 + 120, y1 + 115];
+}
+
+function frame(box) {
+  savedFrame = box;
+  const [x0, y0, x1, y1] = box;
+  const scale = Math.min((plan.clientWidth - 28) / (x1 - x0), (plan.clientHeight - 36) / (y1 - y0));
+  camera = {x: (x0 + x1) / 2, y: (y0 + y1) / 2, scale: Math.max(fitScale(), scale)};
+  view.value = Object.keys(presets).find(id => presets[id] === box) ?? "custom";
+  draw();
+}
+
+// Locations in the well keep the callouts clear of close, parallel centrelines.
+const tags = [
+  ["DOWN", "Down main", "down-east", 2010, 2070],
+  ["UP", "Up main", "up-east", 2060, 1590],
+  ["PLATFORM-LINE", "Platform", "platform-west", 844, 1830],
+  ["GOODS-SIDING", "Goods siding", "goods-west", 925, 1430],
+  ["YARD-TANGENT", "Yard straight", "yard-straight", 1290, 920],
+  ["HEADSHUNT", "Headshunt", "headshunt-end", 2020, 665],
+  ["XO1", "XO1", "xo1-link", 661, 90],
+  ["XO2", "XO2", "xo2-link", 661, 3250],
+  ["XO3", "XO3", "xo3-link", 1300, 90],
+  ["T1", "T1", "T1", 155, 620],
+  ["T2", "T2", "T2", 155, 2720]
+];
+const toeLabels = {
+  "T1": [-145, 75], "T2": [-145, -75],
+  "XO1-DOWN": [405, 280], "XO1-UP": [-85, -155],
+  "XO2-DOWN": [405, -280], "XO2-UP": [-85, 155],
+  "XO3-UP": [390, -155], "XO3-YARD": [385, 305]
+};
+// Leave the other sections as selectable pins to keep the full-room view legible.
+const radiusLabels = [
+  ["down-ne", 2420, 3230], ["up-ne", 1850, 2700],
+  ["down-se", 2380, 97], ["up-se", 1980, 800],
+  ["platform-west", 790, 2180], ["down-west", 940, 1860],
+  ["up-west", 940, 1510], ["goods-west", 1090, 1180],
+  ["xo1-outer", 490, 90], ["xo2-outer", 490, 3250],
+  ["xo3-link", 1300, 70], ["headshunt-end", 1510, 620]
+];
+
+function annotate(key, text, point, location, colour, reserved) {
+  const [ax, ay] = screen(point);
+  const width = plan.clientWidth;
+  const height = plan.clientHeight;
+  if (ax < 0 || ay < 0 || ax > width || ay > height) return;
+  const size = width < 480 ? 11 : 12.5;
+  const group = svg("g", {"data-pick": key, class: "tag"});
+  const caption = svg("text", {"text-anchor": "middle", "font-size": size, "font-weight": 650, fill: colour}, text);
+  group.append(caption);
+  get("annotations").append(group);
+  const half = Math.ceil(caption.getComputedTextLength() / 2) + 8;
+  const x = Math.max(half + 5, Math.min(width - half - 5, location[0]));
+  const y = Math.max(16, Math.min(height - 16, location[1]));
+  const free = [0, -29, 29, -58, 58].map(dy => y + dy).find(cy =>
+    cy >= 15 && cy <= height - 15 &&
+    reserved.every(other => Math.abs(cy - other.y) > 26 || Math.abs(x - other.x) > half + other.half + 4)
+  );
+  if (free === undefined) {
+    group.remove();
+    return;
+  }
+  reserved.push({x, y: free, half});
+  caption.setAttribute("x", x);
+  caption.setAttribute("y", free + size * .35);
+  group.prepend(
+    svg("line", {x1: ax, y1: ay, x2: x, y2: free, stroke: colour, "stroke-width": 1.1, "pointer-events": "none"}),
+    svg("rect", {x: x - half, y: free - 11.5, width: half * 2, height: 23, rx: 6, fill: "#fffefa", stroke: colour})
+  );
+}
+
+function drawLabels() {
+  get("annotations").replaceChildren();
+  const showRadii = category === "radii" && !selected;
+  get("map-hint").textContent = showRadii ? "Select a section pin · Drag to pan" : "Select a line or turnout · Drag to pan";
+  if (!get("labels").checked) return;
+  const reserved = [{x: 18, y: 24, half: 16}];
+  const focus = sections.get(selected);
+  if (focus) {
+    const [x, y] = screen(focus.anchor);
+    annotate(selected, radiusText(focus), focus.anchor, [x + 76, y - 52], colours[focus.road], reserved);
+  }
+  if (!showRadii && (category === "turnouts" || selected || camera.scale > 1.25 * fitScale())) {
+    const ordered = Object.keys(turnouts).sort((a, b) => Number(b === selected) - Number(a === selected));
+    for (const key of ordered) {
+      const toe = turnouts[key];
+      const [x, y] = screen(toe.point);
+      const [dx, dy] = toeLabels[key];
+      const position = [x + Math.sign(dx) * Math.min(94, Math.max(50, Math.abs(dx * camera.scale))),
+                        y - Math.sign(dy) * Math.min(68, Math.max(38, Math.abs(dy * camera.scale)))];
+      annotate(key, key, toe.point, position, colours[toe.branch], reserved);
+    }
+  }
+  if (category === "turnouts" && !selected) return;
+  const labels = showRadii ? radiusLabels.map(([id, x, y]) => [id, radiusText(sections.get(id)), id, x, y]) : tags;
+  for (const [id, name, pin, x, y] of labels) {
+    if (turnouts[id] && (selected || camera.scale > 1.25 * fitScale())) continue;
+    if (selected && id !== roadOf(selected) && id !== turnouts[selected]?.host) continue;
+    if (selected && focus) continue;
+    const point = sections.get(pin)?.anchor ?? turnouts[pin].point;
+    const [ax, ay] = screen(point);
+    const location = screen([x, y]);
+    // Limit leaders when the map is enlarged.
+    const dx = location[0] - ax, dy = location[1] - ay;
+    const factor = Math.min(1, 180 / Math.hypot(dx, dy));
+    annotate(id, name, point, [ax + dx * factor, ay + dy * factor], colours[roadOf(id)], reserved);
+  }
+}
+
+function draw() {
+  const {scale} = camera;
+  const [ox, oy] = screen([0, 0]);
+  geometry.setAttribute("transform", "translate(" + ox + " " + oy + ") scale(" + scale + " " + -scale + ")");
+  const width = Math.max(1.65, Math.min(4.5, 1.8 + (scale - .1) * 2));
+  const selectedRoad = roadOf(selected);
+  for (const [key, layer] of mapLayers) {
+    const active = selectedRoad === key || turnouts[selected]?.host === key;
+    layer.setAttribute("stroke-width", active ? width + 1.45 : width);
+    layer.setAttribute("opacity", selected && !active ? .36 : 1);
+  }
+  const pins = get("pins");
+  pins.replaceChildren();
+  const showRadii = category === "radii" && !selected;
+  for (const [key, toe] of showRadii ? [] : Object.entries(turnouts)) {
+    const [cx, cy] = screen(toe.point);
+    const colour = colours[toe.branch];
+    const pin = svg("g", {"data-pick": key, class: "toe"});
+    pin.append(svg("title", {}, key + " · " + title(toe.host)),
+      svg("circle", {cx, cy, r: Math.min(8, camera.scale * 38), fill: "transparent"}),
+      svg("circle", {cx, cy, r: selected === key ? 6 : 3.4, stroke: colour,
+                     "stroke-width": 1.8, fill: selected === key ? colour : "#fffefa"}));
+    pins.append(pin);
+  }
+  if (sections.has(selected) || showRadii) {
+    const visible = selected ? [sections.get(selected)] : sections.values();
+    for (const row of visible) {
+      const [cx, cy] = screen(row.anchor);
+      const point = svg("circle", {cx, cy, r: selected ? 7 : 3.5, fill: colours[row.road], stroke: "#fff",
+                                    "stroke-width": 1.5, "data-pick": row.id});
+      point.append(svg("title", {}, title(row.road) + " · " + row.label + " · " + radiusText(row)));
+      pins.append(point);
+    }
+  }
+  drawLabels();
+  const length = [500, 200, 100, 50, 20, 10, 5].find(value => value * scale <= plan.clientWidth * .23);
+  get("ruler").style.width = length * scale + "px";
+  get("scale").textContent = mm(length);
+  get("zoom-in").disabled = scale >= fitScale() * 18;
+  get("zoom-out").disabled = scale <= fitScale();
+}
+
+function move(x, y, scale) {
+  const min = fitScale();
+  if (scale <= min) {
+    frame(presets.full);
+    return;
+  }
+  view.value = "custom";
+  savedFrame = null;
+  camera = {
+    x: Math.min(2750, Math.max(0, x)), y: Math.min(3340, Math.max(0, y)),
+    scale: Math.min(min * 18, scale)
+  };
+  draw();
+}
+
+function zoom(factor) {
+  move(camera.x, camera.y, camera.scale * factor);
+}
+
+function select(key, keepFocus = false) {
+  const list = get("list");
+  const details = get("details");
+  if (!selected && key) savedScroll = list.scrollTop;
+  selected = roadOf(key) ? key : "";
+  list.hidden = Boolean(selected);
+  details.hidden = !selected;
+  if (selected) {
+    renderRecord(selected);
+    details.scrollTop = 0;
+    frame(featureFrame(selected));
+    if (keepFocus) {
+      get("back").focus({preventScroll: true});
+      if (window.matchMedia("(max-width: 780px)").matches) plan.scrollIntoView({block: "start"});
+    }
+  } else {
+    renderIndex();
+    list.scrollTop = savedScroll;
+    frame(presets.full);
+  }
+}
+
+function setHash(key) {
+  // hashchange also supports browser back/forward and opening saved feature links.
+  if (location.hash.slice(1) === key) select(key);
+  else location.hash = key;
+}
+
+for (const tab of document.querySelectorAll("nav button")) {
+  tab.addEventListener("click", () => {
+    get(category).setAttribute("aria-pressed", "false");
+    category = tab.id;
+    tab.setAttribute("aria-pressed", "true");
+    savedScroll = 0;
+    if (location.hash) history.replaceState(null, "", location.href.split("#")[0]);
+    select("");
+    get("list").scrollTop = 0;
+  });
+}
+get("back").addEventListener("click", () => {
+  get(category).focus({preventScroll: true});
+  setHash("");
+});
+get("index").addEventListener("click", event => {
+  const button = event.target.closest("[data-pick]");
+  if (button) setHash(button.dataset.pick);
+});
+view.addEventListener("change", () => frame(presets[view.value]));
+get("fit").addEventListener("click", () => frame(presets.full));
+get("labels").addEventListener("change", drawLabels);
+get("zoom-in").addEventListener("click", () => zoom(1.5));
+get("zoom-out").addEventListener("click", () => zoom(1 / 1.5));
+plan.addEventListener("keydown", event => {
+  const step = 65 / camera.scale;
+  if (event.key === "+" || event.key === "=") zoom(1.5);
+  else if (event.key === "-") zoom(1 / 1.5);
+  else if (event.key === "Home") frame(presets.full);
+  else if (event.key === "ArrowUp") move(camera.x, camera.y + step, camera.scale);
+  else if (event.key === "ArrowDown") move(camera.x, camera.y - step, camera.scale);
+  else if (event.key === "ArrowLeft") move(camera.x - step, camera.y, camera.scale);
+  else if (event.key === "ArrowRight") move(camera.x + step, camera.y, camera.scale);
+  else return;
+  event.preventDefault();
+});
+let drag = null;
+plan.addEventListener("pointerdown", event => {
+  if (event.button !== 0 || !event.isPrimary) return;
+  drag = {x: event.clientX, y: event.clientY, start: camera, moved: false};
+});
+plan.addEventListener("pointermove", event => {
+  if (!drag || !event.isPrimary) return;
+  const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+  if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+  if (!drag.moved) plan.setPointerCapture(event.pointerId);
+  drag.moved = true;
+  plan.classList.add("dragging");
+  const {x, y, scale} = drag.start;
+  move(x - dx / scale, y + dy / scale, scale);
+});
+function stopDrag() {
+  drag = null;
+  plan.classList.remove("dragging");
+}
+plan.addEventListener("pointerup", () => {
+  const tap = drag;
+  stopDrag();
+  // A phone can retarget a click several pixels away from the user's finger.
+  if (tap && !tap.moved) pick(document.elementFromPoint(tap.x, tap.y), tap.x, tap.y);
+});
+plan.addEventListener("pointercancel", stopDrag);
+plan.addEventListener("lostpointercapture", stopDrag);
+plan.addEventListener("pointerleave", () => {
+  if (!drag?.moved) stopDrag();
+});
+// Keep activation without a pointer (for example, assistive technology).
+plan.addEventListener("click", event => {
+  if (event.detail === 0) pick(event.target, event.clientX, event.clientY);
+});
+function pick(node, clientX, clientY) {
+  const target = node?.closest("[data-pick]");
+  if (!target || !plan.contains(target)) return;
+  let key = target.dataset.pick;
+  if (target.closest("#pins")) {
+    // Adjacent toes can be only four screen pixels apart on a phone.
+    const rect = plan.getBoundingClientRect();
+    let best = Infinity;
+    for (const pin of get("pins").children) {
+      const id = pin.dataset.pick;
+      const [x, y] = screen(sections.get(id)?.anchor ?? turnouts[id].point);
+      const distance = Math.hypot(clientX - rect.left - x, clientY - rect.top - y);
+      if (distance < best) {
+        best = distance;
+        key = id;
+      }
+    }
+  }
+  setHash(key);
+}
+
+window.addEventListener("hashchange", () => select(location.hash.slice(1), true));
+new ResizeObserver(() => {
+  if (savedFrame) frame(savedFrame);
+  else move(camera.x, camera.y, camera.scale);
+}).observe(plan);
+buildDrawing();
+select(location.hash.slice(1));
+</script>
+</body>
+</html>
